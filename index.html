@@ -497,7 +497,16 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   repeating-linear-gradient(180deg,transparent 0 38px,rgba(0,0,0,.06) 38px 39.5px),
   linear-gradient(180deg,var(--s1),var(--s2))}
 .juego.noche .j-suelo{filter:brightness(.55) saturate(.8)}
-.j-pav{position:absolute;left:-16%;bottom:42%;width:84%;height:auto;display:block}
+.j-pav{position:absolute;left:0;bottom:42%;width:100%;height:36%;display:block}
+.j-pueblo{position:absolute;left:0;bottom:42%;height:32%;display:none;overflow:hidden;right:0}
+.j-pueblo .tira{display:flex;height:100%;width:max-content}
+.j-pueblo svg{height:100%;width:auto;aspect-ratio:400/260;flex:none;display:block}
+.juego.pueblo .j-pueblo{display:block}.juego.pueblo .j-pav{display:none}
+.juego.andando .tira{animation:tira 10s linear infinite}
+@keyframes tira{from{transform:translateX(-50%)}to{transform:none}}
+.j-exc{position:absolute;bottom:calc(42% + 115px);z-index:4;transform:translateX(-50%) scale(0);font:900 44px Figtree,sans-serif;color:#ffd84a;-webkit-text-stroke:2px #231915;text-shadow:3px 3px 0 #231915;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.j-exc.on{transform:translateX(-50%) scale(1) rotate(8deg)}
+.j-act{transition:opacity .6s}
 .j-plaza{position:absolute;left:0;bottom:42%;width:100%;height:auto;display:none}
 .j-bus{overflow:visible;position:absolute;right:-6%;bottom:42%;width:76%;height:auto;display:none}
 .juego.tarde .j-pav,.juego.noche .j-pav{display:none}.juego.tarde .j-plaza,.juego.noche .j-bus{display:block}
@@ -894,6 +903,8 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <linearGradient id="g-sh" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient>
     <radialGradient id="g-sol"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffc77d"/><stop offset="1" stop-color="#ffc77d" stop-opacity="0"/></radialGradient>
+    <pattern id="ladrillo" width="16" height="8" patternUnits="userSpaceOnUse"><rect width="16" height="8" fill="#b8562f"/><path d="M0 0.5H16M0 4.5H16M4 0.5V4.5M12 4.5V8" stroke="#8e3f22" stroke-width=".8"/></pattern>
+    <pattern id="canyis" width="3" height="56" patternUnits="userSpaceOnUse"><rect width="3" height="56" fill="#9a7a50"/><rect width="1" height="56" fill="#6e5234"/></pattern>
     <linearGradient id="g-cristal" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9fc3e6"/><stop offset=".5" stop-color="#4d6f97"/><stop offset="1" stop-color="#2c4566"/></linearGradient>
   </defs></svg>
   <div class="j-cielo"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -902,25 +913,41 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
     <g class="sol"><circle cx="285" cy="360" r="90" fill="url(#g-sol)" opacity=".8"/><circle cx="285" cy="360" r="30" fill="#fff1cf"/></g>
     <g class="nubes" fill="#fff"><g opacity=".55"><ellipse cx="80" cy="120" rx="46" ry="12"/><ellipse cx="104" cy="110" rx="26" ry="14"/></g><g opacity=".4"><ellipse cx="300" cy="190" rx="60" ry="10"/><ellipse cx="282" cy="182" rx="26" ry="11"/></g><g opacity=".35"><ellipse cx="190" cy="250" rx="70" ry="8"/></g></g>
     <path class="m1" d="M0 380 L50 330 L95 360 L160 300 L215 350 L265 315 L320 360 L370 320 L400 340 V500 H0Z"/>
+    <path class="m2" d="M40 420 Q95 330 160 420Z"/><g class="m3"><rect x="90" y="318" width="16" height="38"/><path d="M88 318 h20 v-5 h-3 v3 h-3 v-3 h-3 v3 h-2 v-3 h-3 v3 h-3 v-3 h-3z"/></g>
     <path class="m2" d="M0 420 Q60 380 120 405 T240 395 T400 400 V500 H0Z"/>
     <g class="m3"><path d="M0 500 V455 Q20 430 40 452 Q55 425 75 450 Q95 432 110 455 L130 448 Q150 420 172 452 Q190 438 205 456 Q230 430 250 455 Q270 440 290 458 Q315 428 340 455 Q360 440 380 456 Q392 446 400 452 V500Z"/></g>
   </svg></div>
   <div class="j-suelo"></div>
-  <svg class="j-pav" viewBox="0 0 240 150" aria-hidden="true"><g stroke="#2a1d1a" stroke-width="1.6" stroke-linejoin="round">
-    <path d="M6 30 H234 V150 H6Z" fill="#e9dfcf"/>
-    <g stroke="none" fill="#000" opacity=".06"><rect x="20" y="30" width="2" height="120"/><rect x="40" y="30" width="2" height="120"/><rect x="60" y="30" width="2" height="120"/><rect x="150" y="30" width="2" height="120"/><rect x="170" y="30" width="2" height="120"/><rect x="190" y="30" width="2" height="120"/><rect x="210" y="30" width="2" height="120"/></g>
-    <path d="M6 30 H234 V150 H6Z" fill="url(#g-sh)" stroke="none"/>
-    <path d="M0 22 H240 V32 H0Z" fill="#5b6472"/><path d="M0 22 H240 V25 H0Z" fill="#8a93a1" stroke="none"/>
-    <rect x="14" y="40" width="212" height="22" rx="3" fill="#2f5fd0"/><rect x="14" y="40" width="212" height="8" rx="3" fill="#fff" opacity=".12" stroke="none"/>
-    <text x="120" y="56" text-anchor="middle" fill="#fff" stroke="none" font-family="Figtree,sans-serif" font-weight="800" font-size="11.5" letter-spacing="2.2">PAVELLÓ DE TONA</text>
-    <g fill="url(#g-cristal)"><rect x="14" y="70" width="40" height="16" rx="2"/><rect x="186" y="70" width="40" height="16" rx="2"/></g>
-    <rect x="72" y="80" width="66" height="70" fill="#6f7886"/>
-    <rect x="77" y="85" width="27" height="65" fill="url(#g-cristal)"/><rect x="106" y="85" width="27" height="65" fill="url(#g-cristal)"/>
-    <path d="M82 90 L96 90 L84 120Z M111 90 L125 90 L113 120Z" fill="#fff" opacity=".28" stroke="none"/>
-    <path d="M100 118 v10 M110 118 v10" stroke-width="2.4"/>
-    <path d="M60 150 H150 V146 H60Z" fill="#c9c0b2"/>
-    <g><rect x="170" y="98" width="28" height="22" rx="2" fill="#fff"/><text x="184" y="113" text-anchor="middle" font-size="10" stroke="none" fill="#d1263c" font-family="Figtree,sans-serif" font-weight="800">🏀</text></g>
+  <svg class="j-pav" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g stroke="#2a1d1a" stroke-width="1.4" stroke-linejoin="round">
+    <!-- pabellón verde al fondo, detrás del seto -->
+    <path d="M226 112 H400 V210 H226Z" fill="#5d8d68"/><g stroke="none" fill="#000" opacity=".08"><rect x="240" y="112" width="2" height="98"/><rect x="262" y="112" width="2" height="98"/><rect x="284" y="112" width="2" height="98"/><rect x="306" y="112" width="2" height="98"/><rect x="328" y="112" width="2" height="98"/><rect x="350" y="112" width="2" height="98"/><rect x="372" y="112" width="2" height="98"/></g>
+    <path d="M222 106 H404 V114 H222Z" fill="#7aa884"/><path d="M226 112 H400 V210 H226Z" fill="url(#g-sh)" stroke="none"/>
+    <text x="366" y="150" text-anchor="middle" fill="#f3e9a6" stroke="none" font-family="Figtree,sans-serif" font-weight="800" font-size="9">pavelló</text>
+    <!-- xiprer -->
+    <path d="M330 210 Q316 120 332 52 Q348 120 336 210Z" fill="#2f5a3a"/>
+    <!-- seto y valla de cañizo -->
+    <path d="M150 214 Q152 176 172 178 Q186 166 204 176 Q222 164 240 176 Q258 166 276 178 Q296 166 312 178 Q332 168 350 178 Q370 166 386 178 Q400 172 404 180 V230 H150Z" fill="#4f8048"/>
+    <path d="M150 214 Q152 176 172 178 Q186 166 204 176 Q222 164 240 176 Q258 166 276 178 Q296 166 312 178 Q332 168 350 178 Q370 166 386 178 Q400 172 404 180 V230 H150Z" fill="url(#g-sh)" stroke="none"/>
+    <rect x="150" y="204" width="254" height="56" fill="url(#canyis)"/>
+    <!-- arbres (catalpes) i fanal -->
+    <g><path d="M196 260 Q192 200 200 150" fill="none" stroke="#6b5a48" stroke-width="5"/><circle cx="196" cy="128" r="30" fill="#7fb35a"/><circle cx="218" cy="140" r="22" fill="#6aa24c"/><circle cx="178" cy="142" r="20" fill="#8cc066"/><circle cx="196" cy="128" r="30" fill="url(#g-sh)" stroke="none"/></g>
+    <g><path d="M288 260 Q284 200 292 150" fill="none" stroke="#6b5a48" stroke-width="5"/><circle cx="288" cy="124" r="32" fill="#7fb35a"/><circle cx="312" cy="138" r="22" fill="#6aa24c"/><circle cx="268" cy="140" r="20" fill="#8cc066"/><circle cx="288" cy="124" r="32" fill="url(#g-sh)" stroke="none"/></g>
+    <g><path d="M384 260 Q380 200 388 154" fill="none" stroke="#6b5a48" stroke-width="5"/><circle cx="386" cy="132" r="28" fill="#7fb35a"/><circle cx="366" cy="146" r="18" fill="#8cc066"/><circle cx="386" cy="132" r="28" fill="url(#g-sh)" stroke="none"/></g>
+    <rect x="240" y="120" width="4" height="140" fill="#8b9099"/><path d="M233 120 q9 -12 18 0z" fill="#5b6472"/>
+    <!-- Foment d'Esports -->
+    <path d="M-6 150 L36 126 H124 L160 150Z" fill="#b9643c"/><path d="M8 142 H150 M20 134 H138" stroke="#8a4526" fill="none"/>
+    <rect x="0" y="150" width="152" height="30" fill="#efe4cc"/>
+    <rect x="0" y="180" width="152" height="80" fill="url(#ladrillo)"/>
+    <path d="M0 150 H152 V260 H0Z" fill="url(#g-sh)" stroke="none"/>
+    <rect x="18" y="166" width="84" height="16" fill="#1f4f8a"/><text x="60" y="177.5" text-anchor="middle" fill="#fff" stroke="none" font-family="Figtree,sans-serif" font-weight="900" font-style="italic" font-size="8">FOMENT D'ESPORTS</text>
+    <path d="M96 176 q4 -6 6 -2" stroke="#9be36b" fill="none"/>
+    <rect x="36" y="190" width="48" height="70" fill="#d8d0c2"/><rect x="36" y="190" width="48" height="70" fill="#000" opacity=".25" stroke="none"/>
+    <g fill="none" stroke="#f7f7f7" stroke-width="2"><path d="M24 196 L36 192 V260 L24 258Z M30 194 V259 M24 226 L36 226"/><path d="M96 196 L84 192 V260 L96 258Z M90 194 V259 M84 226 L96 226"/></g>
+    <rect x="108" y="196" width="36" height="12" fill="#e6e6e6"/><path d="M110 200 H142 M110 204 H142" stroke="#aaa" stroke-width=".8"/>
+    <path d="M12 160 l8 4 M136 160 l-8 4" stroke="#5b6472" stroke-width="2"/>
+    <g transform="translate(112 226)"><path d="M0 0 h18 v24 h-18z" fill="#3a2e26"/><path d="M3 5 h12 M3 9 h9 M3 13 h11" stroke="#fff" stroke-width=".8"/></g>
   </g></svg>
+  <div class="j-pueblo" id="j-pueblo"><div class="tira" id="j-tira"></div></div>
   <svg class="j-plaza" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g stroke="#2a1d1a" stroke-width="1.6" stroke-linejoin="round">
     <rect x="22" y="110" width="10" height="150" fill="#6b4a32"/><circle cx="27" cy="92" r="52" fill="#5f9a62"/><circle cx="8" cy="76" r="30" fill="#74b175"/><circle cx="27" cy="92" r="52" fill="url(#g-sh)" stroke="none"/>
     <rect x="368" y="120" width="10" height="140" fill="#6b4a32"/><circle cx="373" cy="100" r="48" fill="#5f9a62"/><circle cx="356" cy="84" r="26" fill="#74b175"/><circle cx="373" cy="100" r="48" fill="url(#g-sh)" stroke="none"/>
@@ -944,6 +971,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   <div class="j-act" id="j-julia"></div>
   <div class="j-act" id="j-marti"><span class="j-gue">🐆💨</span></div>
   <div class="j-luz"></div>
+  <div class="j-exc" id="j-exc">!!</div>
   <div class="j-ostia" id="j-ostia">OSTIA</div>
   <div class="j-mirada"><div class="j-bokeh"></div><div class="j-cara" id="j-cara"></div><p class="j-sub" id="j-sub"></p></div>
   <div class="j-movil" id="j-movil"><div class="pant"><div class="isla"></div><div class="fecha">viernes, 27 de marzo</div><div class="hora" id="j-hora">🔒</div>
@@ -1787,7 +1815,7 @@ function figura(o, vb = '0 0 60 104'){
     ${P('path', torso, o.camiseta)}${o.hood ? `<path d="M20 38 Q30 46 40 38" fill="none"/>` : ''}${o.logo ? `<circle cx="31" cy="50" r="3.2" fill="${o.logo}" stroke="none"/>` : ''}
     ${P('rect', 'x="25" y="32" width="10" height="7"', o.piel)}${P('rect', 'x="17" y="8" width="26" height="26" rx="8"', o.piel)}
     <ellipse cx="23" cy="14" rx="4" ry="2.4" fill="#fff" opacity=".35" stroke="none"/>
-    ${caras[o.cara || 'n']}${peloDelante}${brazo(ax[1])}${bolso}</g></g></svg>`;
+    ${caras[o.cara || 'n']}${peloDelante}${brazo(ax[1])}${bolso}${o.movil ? `<rect x="45" y="55" width="8" height="13" rx="1.6" fill="#1a1a1e"/><rect x="46.5" y="57" width="5" height="9" fill="#8fd0ff" stroke="none" opacity=".85"/>` : ''}</g></g></svg>`;
 }
 const PJ = {
   mati: { piel: '#f0c9a8', gorra: '#2f5fd0', camiseta: '#fbfbf8', manga: 'corta', pantalon: '#4b4b52', zapato: '#f2f2f2', baggy: true, bolso: true },
@@ -1826,9 +1854,9 @@ const callaCaja = () => $('j-caja').classList.add('hidden');
 // mantener pulsado ▶ para salir del pabellón (los tres a la vez)
 function mantener(){
   return new Promise((res, rej) => {
-    const b = $('j-andar'), G = ['j-mati', 'j-marc']; let x = 24, on = false, raf;
+    const b = $('j-andar'), G = ['j-mati', 'j-marc']; let x = 98, on = false, raf;
     const colocar = () => { pos('j-mati', x); pos('j-marc', x - 18); };
-    const paso = () => { if (!on) return; x = Math.min(52, x + .3); colocar(); if (x >= 52) return listo(); raf = requestAnimationFrame(paso); };
+    const paso = () => { if (!on) return; x = Math.max(66, x - .3); colocar(); if (x <= 66) return listo(); raf = requestAnimationFrame(paso); };
     const set = v => { if (v === on) return; on = v; G.forEach(i => $(i).classList.toggle('walk', v)); if (v) paso(); else cancelAnimationFrame(raf); };
     const listo = () => { set(false); b.classList.add('hidden'); res(); };
     b.classList.remove('hidden');
@@ -1852,9 +1880,26 @@ async function corte(txt, escena){
   escena(); c.classList.remove('txt'); await esperar(500); sonido.clic();
   c.classList.remove('on');
 }
+const vestir = (k, o = {}) => { const el = $('j-' + k); el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', figura({ ...PJ[k], ...o })); };
 const sentar = k => { const el = $('j-' + k); el.querySelector('svg')?.remove(); el.insertAdjacentHTML('afterbegin', figura({ ...PJ[k], sentado: true })); };
+// tira de casas de pueblo (Tona) que se repite mientras andan
+function casas(){
+  const C = [['#efe0c2','#b9643c',92,70],['#f4cfc0','#a85634',118,56],['#e9d7a8','#b9643c',80,64],['#f6efe2','#9c4e2e',130,80],['#dfe6d0','#b9643c',104,60],['#f1d9a6','#a85634',96,70]];
+  let x = 0, h = '';
+  for (const [pared, teja, alto, ancho] of C) {
+    const y = 260 - alto;
+    h += `<rect x="${x}" y="${y}" width="${ancho}" height="${alto}" fill="${pared}"/><rect x="${x}" y="${y}" width="${ancho}" height="${alto}" fill="url(#g-sh)" stroke="none"/>
+      <path d="M${x - 4} ${y} h${ancho + 8} l-6 -10 h${-(ancho - 4)}z" fill="${teja}"/>`;
+    for (let py = y + 14; py < 216; py += 40) for (let px = x + 10; px < x + ancho - 16; px += 24)
+      h += `<rect x="${px}" y="${py}" width="14" height="22" fill="#3b4a5c"/><rect x="${px - 5}" y="${py}" width="5" height="22" fill="#3f7a4e"/><rect x="${px + 14}" y="${py}" width="5" height="22" fill="#3f7a4e"/><path d="M${px - 4} ${py + 24} h22" stroke-width="2.2"/>`;
+    h += `<rect x="${x + ancho / 2 - 9}" y="228" width="18" height="32" rx="2" fill="#7a4b2e"/>`;
+    x += ancho;
+  }
+  h += `<rect x="${x - 4}" y="150" width="4" height="110" fill="#5b6472"/><path d="M${x - 10} 150 q8 -10 16 0z" fill="#5b6472"/>`;
+  return `<svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><g stroke="#2a1d1a" stroke-width="1.4" stroke-linejoin="round">${h}</g></svg>`;
+}
 const ACTORES = ['mati', 'xavi', 'marc', 'a2', 'a3', 'marti', 'julia'];
-const fuera = () => ACTORES.forEach(k => pos('j-' + k, 140, false));
+const fuera = () => ACTORES.forEach(k => { pos('j-' + k, 140, false); $('j-' + k).style.opacity = ''; });
 async function subs(lista){
   const sub = $('j-sub');
   for (const t of lista) { sub.classList.remove('on'); await esperar(700); sub.textContent = t; sub.classList.add('on'); await esperar(3300); }
@@ -1874,38 +1919,39 @@ function bug11(next){
 function juego11(fin){
   const jg = $('juego');
   J.fuera = false; J.cancel = [];
-  for (const k of ACTORES) { $('j-' + k).querySelector('svg')?.remove(); $('j-' + k).insertAdjacentHTML('afterbegin', figura(PJ[k])); }
+  for (const k of ACTORES) vestir(k);
   $('j-cara').innerHTML = figura({ ...PJ.mati, cara: 'o' }, '2 0 50 46');
-  fuera(); pos('j-mati', 24); pos('j-marc', 6); pos('j-marti', 118, true); pos('j-julia', 125, true);
+  if (!$('j-tira').children.length) $('j-tira').innerHTML = casas() + casas();
+  fuera(); pos('j-mati', 98, true); pos('j-marc', 80, true);
   $('j-tit').classList.remove('hidden');
   ['j-caja', 'j-andar', 'j-btn'].forEach(i => $(i).classList.add('hidden'));
-  $('j-ostia').classList.remove('on'); $('j-sub').classList.remove('on'); $('j-movil').className = 'j-movil'; $('j-corte').className = 'j-corte';
-  jg.classList.remove('stare', 'feliz', 'tarde', 'noche', 'hidden');
+  $('j-ostia').classList.remove('on'); $('j-sub').classList.remove('on'); $('j-movil').className = 'j-movil'; $('j-corte').className = 'j-corte'; $('j-exc').classList.remove('on');
+  jg.classList.remove('stare', 'feliz', 'tarde', 'noche', 'pueblo', 'andando', 'hidden');
   $('j-mati').classList.remove('llavero'); $('j-marti').classList.remove('guepardo');
   cielo.pausa = true;
   const acabar = () => {
     if (J.fuera) return; J.fuera = true; J.cancel.splice(0).forEach(f => f());
-    memeParar(); jg.classList.add('hidden'); jg.classList.remove('stare', 'feliz');
+    memeParar(); jg.classList.add('hidden'); jg.classList.remove('stare', 'feliz', 'andando');
     fin();
   };
   $('j-saltar').onclick = acabar;
   $('j-jugar').onclick = async () => {
     sonido.init(); sonido.ding(); $('j-tit').classList.add('hidden');
     try {
-      await decir('n', '27 de marzo de 2026. Pabellón de Tona.');
+      await decir('n', '27 de marzo de 2026. Tona, la calle del pabellón.');
       await decir('n', 'Este es Mati: chándal baggy, camiseta blanca, gorra New Era azul hacia atrás y su bolso gris con el llavero de Boba Fett.');
-      await decir('n', 'Va con su amigo Marc. Mantén pulsado ▶ para salir del pabellón.');
+      await decir('n', 'Va con su amigo Marc. Mantén pulsado ▶ para ir calle abajo.');
       callaCaja();
       await mantener();
       await decir('marc', 'Tío, y entonces le dije que…');
       await decir('mati', 'JAKSJ no puede ser');
-      await decir('n', 'Y de repente, algo se acerca a toda velocidad…');
+      await decir('n', 'Y de repente, por detrás, algo se acerca a toda velocidad…');
       callaCaja();
       $('j-marti').classList.add('guepardo'); sonido.zas();
-      andar('j-julia', 87, 1300).catch(() => {});
-      await andar('j-marti', 70, 420);
+      andar('j-julia', 99, 1300).catch(() => {});
+      await andar('j-marti', 84, 420);
       $('j-marti').classList.remove('guepardo'); sonido.golpe();
-      await esperar(500);
+      pos('j-mati', 66, false); await esperar(500);
       await decir('marti', 'وسيكون متروك لكم لتقرر ما إذا كنت تريد…');
       await decir('mati', '(¿Qué? No he entendido nada…)');
       $('j-mati').classList.add('llavero');
@@ -1919,28 +1965,55 @@ function juego11(fin){
       $('j-mati').classList.remove('llavero');
       await decir('marti', '¡Lo sabía! Vale, ¡gracias, adiós!');
       callaCaja();
-      $('j-ostia').style.left = Math.max(2, parseFloat($('j-marc').style.left) - 10) + '%';
+      $('j-ostia').style.left = Math.max(2, parseFloat($('j-marc').style.left) - 12) + '%';
       $('j-ostia').classList.add('on'); sonido.golpe();
-      pos('j-marti', 70, false); pos('j-julia', 87, false);
-      andar('j-julia', 125, 2600).catch(() => {});
-      await andar('j-marti', 120, 2800);
-      await decir('n', 'Y Mati se quedó ahí. Quieto. Mirando cómo se iba con Julia…');
-      callaCaja(); $('j-ostia').classList.remove('on');
-      await boton('👀 Quedarte mirando cómo se va', () => meme(false));
+      // se va calle abajo y se mete en el Foment con Julia
+      pos('j-mati', 66, true);
+      andar('j-julia', 22, 3000).catch(() => {});
+      await andar('j-marti', 15, 2800);
+      $('j-ostia').classList.remove('on');
+      for (const k of ['j-marti', 'j-julia']) { $(k).style.transition = 'opacity .6s'; $(k).style.opacity = 0; }
+      await esperar(700);
+      await decir('n', 'Se metió en el Foment con Julia. Y Mati se quedó ahí. Quieto. Mirando…');
+      callaCaja();
+      await boton('👀 Quedarte mirando', () => meme(false));
       jg.classList.add('stare');
       await subs(['Y ahí me quedé, mirándote.', 'Sin saber que esa chica del llavero…', '…me iba a cambiar la vida.']);
       // Marc le despierta de la hipnosis
       memeParar(); sonido.corte(); $('j-sub').classList.remove('on'); jg.classList.remove('stare');
-      $('j-marc').classList.add('sacude'); await esperar(300);
+      pos('j-marc', 48, false); $('j-marc').classList.add('sacude'); await esperar(300);
       await decir('marc', '¡¡MATI!! ¿Hola? ¡Despierta, tío! 👋');
       $('j-marc').classList.remove('sacude');
       await decir('mati', '¿Eh? Sí, sí… vamos.');
       callaCaja();
-      andar('j-marc', 106, 3000).catch(() => {});
-      await andar('j-mati', 124, 3000);
-      // corte: esa tarde, con los amigos
-      await corte('Más tarde…', () => { jg.classList.add('tarde'); fuera(); pos('j-marc', 16); pos('j-mati', 32); pos('j-xavi', 49); pos('j-a2', 66, true); pos('j-a3', 83, true); });
-      await decir('n', 'Esa tarde quedamos con mis amigos.');
+      pos('j-marc', 48, true);
+      andar('j-marc', -20, 3000).catch(() => {});
+      await andar('j-mati', -10, 3000);
+      // bajando por las calles de Tona: Marc con el móvil
+      await corte('Bajando del pabellón…', () => { fuera(); jg.classList.add('pueblo', 'andando'); vestir('marc', { movil: true });
+        pos('j-marc', 36, true); pos('j-mati', 60, true); $('j-marc').classList.add('walk'); $('j-mati').classList.add('walk'); });
+      await decir('n', 'Por las calles de Tona, Mati no paraba de preguntar. Marc, a lo suyo con el móvil.');
+      await decir('mati', 'Tío, ¿quién era esa?');
+      await decir('marc', 'Ni idea.');
+      await decir('mati', 'Pero en serio, ¿quién era?');
+      await decir('marc', 'Que no lo sé, tío, ¿qué más da?');
+      await decir('mati', 'Ya, pero… ¿quién era?');
+      await decir('marc', 'Creo que es de cuarto.');
+      await decir('marc', 'Y creo que su padre es Xevi.');
+      callaCaja();
+      jg.classList.remove('andando'); ['j-marc', 'j-mati'].forEach(k => $(k).classList.remove('walk'));
+      vestir('mati', { cara: 'o' }); sonido.golpe();
+      const ex = $('j-exc'); ex.style.left = $('j-mati').style.left; ex.classList.add('on');
+      jg.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+      await esperar(1800);
+      ex.classList.remove('on'); vestir('mati');
+      jg.classList.add('andando'); ['j-marc', 'j-mati'].forEach(k => $(k).classList.add('walk'));
+      await decir('n', '…y seguimos caminando.');
+      callaCaja(); await esperar(1200);
+      // corte: más tarde, con los amigos
+      await corte('Más tarde…', () => { jg.classList.remove('pueblo', 'andando'); jg.classList.add('tarde'); ['j-marc', 'j-mati'].forEach(k => $(k).classList.remove('walk')); vestir('marc'); fuera();
+        pos('j-marc', 16); pos('j-mati', 32); pos('j-xavi', 49); pos('j-a2', 66, true); pos('j-a3', 83, true); });
+      await decir('n', 'Más tarde quedamos con mis amigos.');
       await decir('amigos', '¿Y a ti qué te pasa, que estás en las nubes?');
       await decir('marc', 'Que le ha hipnotizado una del llavero JAKSJ');
       await decir('mati', 'Que no… 🙄');
