@@ -465,6 +465,135 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .sheet.s2 .polaroid .cap{font:700 10px Figtree,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--c1);bottom:16px}
 .sheet.s2 .cassette{color:var(--c1)}.sheet.s2 .cassette i{background:linear-gradient(90deg,transparent,var(--c1))}
 
+/* ---------- easter eggs especiales: 1 y 7 de diciembre + temporada 2 ---------- */
+.capa{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .4s;-webkit-user-select:none;user-select:none}
+.capa.on{opacity:1}
+.capa .x{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.capa .cta{margin-top:18px;border:0;border-radius:999px;padding:12px 22px;font:700 15px Figtree,sans-serif;background:#fff;color:#2a1730;cursor:pointer}
+/* nota tipo notificación de iPhone (solo el 1 de diciembre) */
+.ios-nota{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:90;width:min(94vw,400px);transform:translate(-50%,-140%);transition:transform .55s cubic-bezier(.2,1.3,.4,1);
+  padding:12px 14px 13px;border-radius:24px;background:rgba(245,245,250,.78);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);
+  box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 0 0 .5px rgba(255,255,255,.6);color:#111;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Figtree,sans-serif;cursor:pointer;touch-action:none}
+.ios-nota.on{transform:translate(-50%,0)}
+.ios-nota.drag{transition:none}
+.ios-top{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:.02em}
+.ios-app{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:linear-gradient(180deg,#6ef08a,#24c143);color:#fff;font-size:13px;text-transform:none}
+.ios-top b{font-weight:500;flex:1}
+.ios-tit{font-weight:600;font-size:15px;margin:7px 0 2px}
+.ios-txt{font-size:15px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ios-nota.abierta .ios-txt{-webkit-line-clamp:unset}
+.ios-hint{font-size:11px;color:rgba(0,0,0,.4);margin-top:6px;text-align:center}
+.ios-nota::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:rgba(0,0,0,.18);margin:8px auto 0}
+@media (prefers-color-scheme:dark){.ios-nota{background:rgba(40,40,46,.72);color:#fff}.ios-top,.ios-hint{color:rgba(255,255,255,.55)}.ios-nota::after{background:rgba(255,255,255,.25)}}
+/* día 1: el llavero que lo empezó todo */
+.clauer{position:absolute;right:-10px;top:-30px;width:46px;height:78px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 6px;animation:pendulo 3.2s ease-in-out infinite;z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.clauer svg{width:100%;height:100%;overflow:visible}
+@keyframes pendulo{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.capa.dm{background:rgba(8,6,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dm-tel{width:min(92vw,360px);height:min(78vh,620px);border-radius:38px;background:#000;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 2px #333;transform:translateY(30px) scale(.94);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
+.capa.on .dm-tel{transform:none}
+.dm-pan{height:100%;border-radius:30px;background:#0b0b0f;color:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,Figtree,sans-serif}
+.dm-head{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid #222}
+.dm-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);padding:2px}
+.dm-av i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#2a2230;border:2px solid #0b0b0f;font:700 13px Figtree,sans-serif;font-style:normal}
+.dm-head b{font-size:15px;display:block}.dm-head small{font-size:11px;color:#9a9aa5}
+.dm-body{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.dm-fecha{align-self:center;font-size:11px;color:#8a8a95;margin:4px 0 8px}
+.dm-b{max-width:78%;align-self:flex-start;background:#26262c;padding:9px 13px;border-radius:20px;font-size:14.5px;line-height:1.3;animation:dmIn .35s cubic-bezier(.2,1.3,.4,1) both}
+.dm-b.yo{align-self:flex-end;background:linear-gradient(135deg,#7a3cf0,#3d6af5)}
+.dm-b.esc{display:flex;gap:4px;padding:12px 14px}.dm-b.esc i{width:7px;height:7px;border-radius:50%;background:#8a8a95;animation:esc 1s infinite}.dm-b.esc i:nth-child(2){animation-delay:.15s}.dm-b.esc i:nth-child(3){animation-delay:.3s}
+@keyframes esc{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes dmIn{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.dm-fin{align-self:center;text-align:center;margin-top:14px;font:italic 500 19px/1.3 Fraunces,serif;color:#f3dca3;animation:dmIn .8s both}
+/* día 7: la tarta con 16 velas */
+.capa.tarta{background:radial-gradient(120% 90% at 50% 30%,#4a2150,#1a0d22 70%);color:#fff;text-align:center}
+.tt-tit{font:italic 500 clamp(26px,8vw,38px)/1.1 Fraunces,serif;margin-bottom:6px}
+.tt-sub{font-size:14px;opacity:.75;margin-bottom:28px;min-height:20px}
+.tt-tarta{position:relative;width:min(84vw,330px);margin:0 auto;touch-action:none}
+.tt-velas{display:grid;grid-template-columns:repeat(16,1fr);padding:0 19%;position:relative;z-index:2;margin-bottom:-14px}
+.vela{position:relative;justify-self:center;width:7px;height:40px;border-radius:3px 3px 1px 1px;background:repeating-linear-gradient(160deg,#fff 0 6px,#ff8fa0 6px 11px);cursor:pointer}
+.vela:nth-child(even){height:34px}
+.vela::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:7px;margin-left:-1px;background:#3a2a20}
+.vela b{position:absolute;left:50%;bottom:calc(100% + 5px);width:10px;height:18px;margin-left:-5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff 0 18%,#ffe27a 30%,#ff9a2a 62%,transparent 70%);box-shadow:0 0 18px 6px rgba(255,190,80,.45);animation:llama .14s ease-in-out infinite alternate;transform-origin:50% 90%;transition:opacity .25s,transform .25s}
+.vela.off b{opacity:0;transform:scale(.2) translateY(6px)}
+.vela i{position:absolute;left:50%;bottom:calc(100% + 6px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(220,220,230,.5);opacity:0}
+.vela.off i{animation:humo 1.4s ease-out}
+@keyframes llama{to{transform:scaleY(1.12) skewX(3deg)}}
+@keyframes humo{0%{opacity:.7;transform:none}100%{opacity:0;transform:translate(6px,-40px) scale(3)}}
+.tt-cuerpo{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.capa.tarta.soplada{background:radial-gradient(120% 90% at 50% 30%,#2d1636,#0e0814 70%)}
+.tt-deseo{max-width:340px;margin:24px auto 0;font:italic 500 19px/1.45 Fraunces,serif;color:#f3dca3;opacity:0;transition:opacity 1s}
+.tt-deseo.on{opacity:1}
+/* día 7: globos de cumpleaños en la portada */
+.globo{position:fixed;bottom:-120px;z-index:48;width:54px;height:66px;border:0;padding:0;cursor:pointer;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 7%,transparent 18%),radial-gradient(circle at 50% 60%,var(--c),color-mix(in srgb,var(--c) 70%,#000));
+  animation:globo var(--d) linear forwards}
+.globo::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:70px;background:rgba(255,255,255,.45);transform-origin:top}
+.globo::before{content:"";position:absolute;left:50%;top:calc(100% - 2px);width:8px;height:6px;margin-left:-4px;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes globo{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(var(--s),-60vh) rotate(5deg)}100%{transform:translate(calc(var(--s) * -1),-125vh) rotate(-4deg)}}
+/* temporada 2: photocard holográfica que se gira */
+.sheet.s2 .polaroid{transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,1,.3,1);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg)) rotate(1.6deg)}
+.sheet.s2 .polaroid.vuelta{transform:perspective(900px) rotateY(180deg) rotate(-1.6deg)}
+.sheet.s2 .polaroid > *:not(.pc-back){backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sheet.s2 .polaroid::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:color-dodge;opacity:.5;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:radial-gradient(circle at var(--hx,30%) var(--hy,20%),rgba(255,255,255,.65),transparent 38%),
+  linear-gradient(115deg,transparent 15%,rgba(255,0,170,.3) 32%,rgba(0,255,230,.3) 48%,rgba(255,240,0,.3) 64%,transparent 82%) var(--hx,30%) 0/260% 100%}
+.pc-back{display:none}
+.sheet.s2 .pc-back{display:flex;flex-direction:column;position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px 20px;color:#fff;
+  background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.25),transparent 40%),linear-gradient(150deg,var(--c1),color-mix(in srgb,var(--c1) 50%,#000));overflow:hidden}
+.pc-back::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 12px)}
+.pcb-top{font:700 9px Figtree,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:.8}
+.pcb-n{font:800 54px/1 Figtree,sans-serif;margin:12px 0 4px;color:var(--c2)}
+.pcb-rare{align-self:flex-start;font:800 10px Figtree,sans-serif;letter-spacing:.2em;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,#ffd6f0,#c6d6ff,#c8ffe6,#fff4c6);color:#2a1730}
+.pcb-txt{margin-top:auto;font:500 24px/1.25 Caveat,cursive;position:relative}
+.pcb-firma{align-self:flex-end;font:700 30px Caveat,cursive;transform:rotate(-6deg);color:var(--c2);margin-top:6px}
+/* temporada 2: hidden track */
+.alb-cd{cursor:pointer}
+.alb-cd.loca{animation-duration:.35s}
+.capa.ht{background:rgba(5,6,14,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center}
+.ht-card{max-width:360px}
+.ht-cd{width:170px;height:170px;margin:0 auto 22px;border-radius:50%;animation:gira 2.4s linear infinite;box-shadow:0 0 60px rgba(200,180,255,.45);
+  background:radial-gradient(circle,#05060e 0 9%,#fff 10% 11%,transparent 12%),radial-gradient(circle,transparent 30%,rgba(255,255,255,.12) 31% 32%,transparent 33%,transparent 44%,rgba(255,255,255,.1) 45% 46%,transparent 47%),conic-gradient(from 30deg,#1a1a1d,#5b2a86,#d1263c,#f5d90a,#8fe3b0,#2f5f9e,#1a1a1d);
+  -webkit-mask:radial-gradient(circle,#0000 8%,#000 9%);mask:radial-gradient(circle,#0000 8%,#000 9%)}
+.ht-card small{display:block;font:700 10px Figtree,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:.6}
+.ht-card b{display:block;font:800 26px/1.1 Figtree,sans-serif;text-transform:uppercase;margin:6px 0 14px;background:linear-gradient(90deg,#ffd6f0,#c6d6ff,#c8ffe6,#fff4c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ht-card p{font:italic 400 17px/1.55 Fraunces,serif;opacity:.92;margin:0}
+/* temporada 2: concierto con lightstick */
+.capa.concierto{background:radial-gradient(100% 70% at 50% 110%,#2a1640,#06040c 70%);overflow:hidden;cursor:pointer}
+.cc-publico{position:absolute;left:-10%;right:-10%;bottom:0;height:40%;background:radial-gradient(circle,var(--lc,#ff8fa0) 0 2px,transparent 3px) 0 0/22px 18px;opacity:.7;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);animation:publico 1.2s ease-in-out infinite alternate}
+@keyframes publico{to{transform:translateX(11px)}}
+.cc-foco{position:absolute;top:-20%;width:40%;height:130%;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:foco 4s ease-in-out infinite alternate}
+.cc-foco.f2{right:0;animation-delay:-2s}
+@keyframes foco{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.cc-ls{position:relative;width:120px;height:300px;transform-origin:50% 92%;transition:transform .12s;filter:drop-shadow(0 0 40px var(--lc,#ff8fa0))}
+.cc-ls svg{width:100%;height:100%;overflow:visible}
+.cc-coro{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 70px);white-space:nowrap;font:800 clamp(30px,10vw,52px) Figtree,sans-serif;color:var(--lc,#ff8fa0);opacity:.85;text-shadow:0 0 24px var(--lc,#ff8fa0)}
+.cc-coro span{display:inline-block;animation:coro 9s linear infinite}
+@keyframes coro{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cc-pista{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);left:0;right:0;text-align:center;font-size:13px;color:rgba(255,255,255,.65)}
+/* temporada 2: broma del 28 */
+.capa.err{background:#000;color:#fff;font-family:ui-monospace,Menlo,monospace;text-align:center}
+.err-box{max-width:330px;animation:glitch .35s steps(2) infinite}
+.err-box b{display:block;font-size:46px;color:#ff3b5c;margin-bottom:10px;text-shadow:3px 0 #00e5ff,-3px 0 #ff00aa}
+.err-bar{height:6px;border-radius:3px;background:#222;margin:18px 0 8px;overflow:hidden}.err-bar i{display:block;height:100%;width:0;background:#ff3b5c;transition:width 2.2s linear}
+@keyframes glitch{0%{transform:none}50%{transform:translate(2px,-1px) skewX(2deg)}}
+.err-ino{font:900 clamp(40px,13vw,70px)/1 Figtree,sans-serif;color:#9be36b;text-shadow:4px 4px 0 #5b2a86;transform:scale(0) rotate(-12deg);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.err-ino.on{transform:scale(1) rotate(-6deg)}
+/* temporada 2: las 12 uvas */
+.btn-uvas{display:block;margin:0 auto 20px;border:0;border-radius:999px;padding:12px 22px;font:700 15px Figtree,sans-serif;color:#2a1730;background:linear-gradient(90deg,#fff1b8,#b8862b);cursor:pointer;box-shadow:0 8px 20px rgba(184,134,43,.35)}
+.capa.uvas{background:radial-gradient(120% 80% at 50% 0,#2a2050,#07061a 70%);color:#fff;text-align:center}
+.uv-reloj{font:800 clamp(44px,15vw,72px)/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 30px rgba(255,241,184,.5)}
+.uv-txt{min-height:24px;margin:10px 0 26px;font-size:15px;opacity:.85}
+.uv-fila{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:330px;margin:0 auto}
+.uva{width:46px;height:46px;border-radius:50%;border:0;justify-self:center;cursor:pointer;background:radial-gradient(circle at 35% 30%,#e9ffd2 0 10%,#9be36b 32%,#4f8f2b 80%);box-shadow:0 4px 10px rgba(0,0,0,.35);transition:transform .2s,opacity .3s}
+.uva.ya{transform:scale(1.25);box-shadow:0 0 0 3px #fff1b8,0 0 22px #fff1b8}
+.uva.comida{transform:scale(0);opacity:0}
+.uva.tarde{opacity:.25;filter:grayscale(1)}
+.uv-fin{font:italic 500 clamp(26px,8vw,36px)/1.2 Fraunces,serif;color:#fff1b8;margin-top:22px;opacity:0;transition:opacity 1s}
+.uv-fin.on{opacity:1}
+
 /* día 11: bug */
 .bug{position:fixed;inset:0;z-index:55;display:grid;place-items:center;text-align:center;color:#fff;background:rgba(8,4,12,.86);opacity:0;transition:opacity .15s;padding:24px}
 .bug.on{opacity:1}.bug.gone{display:none}
@@ -864,6 +993,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   </button>
   <div class="polaroid"><div class="photo" id="s-photo"></div><span class="stk big" id="s-stk"></span><div class="cap" id="s-cap"></div></div>
   <div class="msg" id="s-msg"></div>
+  <div id="s-extra"></div>
   <button class="btn rejugar hidden" id="rejugar">🎮 Volver a jugar el bug del día 11</button>
   <div class="tkz" id="s-tk"></div>
   <div class="song" id="s-song"></div>
@@ -1145,32 +1275,44 @@ const SECRETOS = {
   bunny:  ['🐰','La conejita','Encontraste a la conejita escondida al final','Unas orejitas blancas esperan debajo de todo'],
   flower: ['💙','La flor azul','Tocaste la flor y llovieron pétalos azules','Hay una flor que se mueve con el viento'],
   telon:  ['🎭','El telón','Mantuviste el dedo sobre el título y el telón volvió a caer','Mantén el dedo sobre tu nombre'],
-  accion: ['🎬','¡Acción!','Tocaste la claqueta de una escena','Toda escena empieza con un clac']
+  accion: ['🎬','¡Acción!','Tocaste la claqueta de una escena','Toda escena empieza con un clac'],
+  clauer: ['🔑','El clauer','Tocaste el llavero del día 1 y volvió aquel primer mensaje','El primer día cuelga algo pequeñito que lo empezó todo'],
+  velas:  ['🎂','16 velas','Soplaste las 16 velas de tu tarta','El día 7 la foto esconde algo dulce'],
+  // temporada 2: solo aparecen después de la escena post-créditos
+  lightstick: ['💡','Lightstick','Tocaste el nombre del álbum como en un concierto y se encendió el lightstick','Toca el nombre del álbum una y otra vez, como en un concierto', 2],
+  holo:       ['✨','Photocard 1/1','Mantuviste el dedo en una photocard y le diste la vuelta','Las photocards tienen algo escrito por detrás', 2],
+  hidden:     ['💿','Hidden track','Tocaste el CD tantas veces que salió una pista oculta','El CD de cada track esconde algo si insistes', 2],
+  inocente:   ['🃏','¡Inocente!','Caíste en la broma del 28 de diciembre','El 28 de diciembre no te fíes de nada', 2],
+  uvas:       ['🍇','Las 12 uvas','Te comiste las uvas con las campanadas','En Nochevieja hay que comer algo al ritmo de las campanadas', 2],
+  fuegos:     ['🎆','IN生 2027','Tocaste la photocard del 1 de enero y el cielo se llenó de fuegos','El primer día del año, toca la photocard', 2]
 };
+const visibles = () => Object.entries(SECRETOS).filter(([, v]) => v[4] !== 2 || secuela);
+const cuenta = () => { const v = visibles(); return [v.filter(([k]) => halladas.has(k)).length, v.length]; };
 let halladas = store.get(KEY + '-secretos');
 function secreto(k){
   const nuevo = !halladas.has(k);
   halladas.add(k); store.set(KEY + '-secretos', halladas); puntos();
-  toast(`${SECRETOS[k][0]} Secreto: ${SECRETOS[k][1]}` + (nuevo ? `  ·  ${halladas.size}/7` : ''));
-  if (nuevo && halladas.size === 7) setTimeout(() => { toast('✦ ¡Encontraste los 7 secretos!'); burst(innerWidth/2, innerHeight/2, {n:40, spread:200}); }, 2800);
+  const [h, t] = cuenta();
+  toast(`${SECRETOS[k][0]} Secreto: ${SECRETOS[k][1]}` + (nuevo ? `  ·  ${h}/${t}` : ''));
+  if (nuevo && h === t) setTimeout(() => { toast(`✦ ¡Encontraste los ${t} secretos!`); burst(innerWidth/2, innerHeight/2, {n:40, spread:200}); }, 2800);
 }
 function puntos(){
   const el = $('secrets'); el.innerHTML = '';
   el.append(document.createTextNode('Secretos '));
-  for (const k of Object.keys(SECRETOS)) { const i = document.createElement('i'); if (halladas.has(k)) i.className = 'on'; el.appendChild(i); }
-  el.append(document.createTextNode(` ${halladas.size}/7`));
+  for (const [k] of visibles()) { const i = document.createElement('i'); if (halladas.has(k)) i.className = 'on'; el.appendChild(i); }
+  const [h, t] = cuenta(); el.append(document.createTextNode(` ${h}/${t}`));
 }
 $('secrets').onclick = () => {
   $('p-title').textContent = 'Secretos';
   const L = $('p-list'); L.innerHTML = '';
-  for (const [k, [ico, nom, hecho, pista]] of Object.entries(SECRETOS)) {
+  for (const [k, [ico, nom, hecho, pista]] of visibles()) {
     const ok = halladas.has(k), li = document.createElement('li'); if (ok) li.className = 'ok';
     const i = document.createElement('span'); i.className = 'p-ico'; i.textContent = ok ? ico : '?';
     const d = document.createElement('div'), b = document.createElement('b'), t = document.createElement('small');
     b.textContent = ok ? nom : 'Secreto escondido'; t.textContent = ok ? hecho : 'Pista: ' + pista;
     d.append(b, t); li.append(i, d); L.appendChild(li);
   }
-  $('p-count').textContent = `${halladas.size} de 7 encontrados`;
+  { const [h, t] = cuenta(); $('p-count').textContent = `${h} de ${t} encontrados`; }
   $('pbg').classList.remove('hidden'); $('panel').classList.remove('hidden');
   requestAnimationFrame(() => requestAnimationFrame(() => { $('pbg').classList.add('show'); $('panel').classList.add('show'); }));
 };
@@ -1294,6 +1436,243 @@ $('title').addEventListener('pointerdown', () => { press = setTimeout(() => { se
 ['pointerup','pointerleave','pointercancel'].forEach(ev => $('title').addEventListener(ev, () => clearTimeout(press)));
 // 7. Claqueta: toca la claqueta de cualquier escena
 $('clap').onclick = () => { const c = $('clap'); c.classList.remove('snap'); void c.offsetWidth; c.classList.add('snap'); secreto('accion'); };
+/* ---------- easter eggs especiales: 1 y 7 de diciembre + temporada 2 ---------- */
+const NOTA1 = "Amor, porfa me podrías volver a dar la goma de cabello recargada, que me la quiero poner JAKSJ 🫶🏼";
+function capa(cls, html){
+  const el = document.createElement('div'); el.className = 'capa ' + cls; el.innerHTML = html; document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on'))); return el;
+}
+const quitar = el => { el.classList.remove('on'); setTimeout(() => el.remove(), 450); };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+// chispas de colores para los fuegos artificiales
+function fuego(x, y, col, n = 28){
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span'); s.className = 'fx'; s.style.cssText = `left:${x}px;top:${y}px;width:5px;height:5px;border-radius:50%;z-index:80;background:${col};box-shadow:0 0 10px ${col}`;
+    document.body.appendChild(s);
+    const a = i / n * Math.PI * 2, d = 70 + Math.random() * 60;
+    s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d + 40}px)) scale(.2)`,opacity:0}],
+      {duration:1300 + Math.random()*500, easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish = () => s.remove();
+  }
+  sonido.pop();
+}
+function fuegos(veces = 7){
+  const cols = ['#ff6b81','#fff1b8','#8fe3b0','#7fb0ec','#b98cff','#ffd38a','#ff8fa0'];
+  for (let i = 0; i < veces; i++) setTimeout(() => fuego(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .35), cols[i % cols.length]), i * 380);
+}
+
+// 1 de diciembre: notificación tipo iPhone, como si le escribiera yo
+function notaIphone(){
+  const n = document.createElement('div'); n.className = 'ios-nota'; n.setAttribute('role', 'alert');
+  n.innerHTML = `<div class="ios-top"><span class="ios-app">♡</span><b>Mensajes</b><span>ahora</span></div><div class="ios-tit">Mati 🫶🏼</div><div class="ios-txt"></div><div class="ios-hint">Toca para leerla entera · desliza hacia arriba para cerrar</div>`;
+  n.querySelector('.ios-txt').textContent = NOTA1;
+  document.body.appendChild(n);
+  setTimeout(() => { n.classList.add('on'); sonido.ding(); }, 2200);
+  const cerrarN = () => { n.classList.remove('on'); setTimeout(() => n.remove(), 600); };
+  let y0 = null, dy = 0;
+  n.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; n.classList.add('drag'); n.setPointerCapture(e.pointerId); });
+  n.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.min(0, e.clientY - y0); n.style.transform = `translate(-50%,${dy}px)`; });
+  n.addEventListener('pointerup', () => { y0 = null; n.classList.remove('drag'); n.style.transform = ''; if (dy < -35) cerrarN(); else n.classList.toggle('abierta'); });
+  n.addEventListener('pointercancel', () => { y0 = null; n.classList.remove('drag'); n.style.transform = ''; });
+}
+
+// 7 de diciembre: 16 globos, uno por cada año
+function globos(){
+  if (reduce) return;
+  const cols = ['#ff6b81','#f3dca3','#8fe3b0','#7fb0ec','#b98cff','#ff8fa0'];
+  let k = 0, rotos = 0;
+  const uno = () => {
+    const g = document.createElement('button'); g.className = 'globo'; g.setAttribute('aria-label', 'Globo de cumpleaños');
+    g.style.cssText = `left:${4 + Math.random() * 80}%;--c:${cols[k++ % cols.length]};--d:${10 + Math.random() * 6}s;--s:${(Math.random() - .5) * 70}px`;
+    g.onclick = () => { const [x, y] = centro(g); burst(x, y, {n:14, html:['✦','♥','·','✿'], spread:70}); sonido.pop(); g.remove();
+      if (++rotos === 16) { toast('🎈 16 de 16, uno por cada año tuyo, felices 16 Amor 🫶🏼'); fuegos(5); } };
+    document.body.appendChild(g); g.addEventListener('animationend', () => g.remove());
+  };
+  toast('🎂 Hoy es tu día, Amor, explota los globos');
+  for (let i = 0; i < 16; i++) setTimeout(uno, 900 + i * 1100);
+}
+
+// día 1: el llavero → vuelve el primer mensaje
+const CLAUER_SVG = `<svg viewBox="0 0 46 78"><g stroke="#2a1d1a" stroke-width="1.6" stroke-linejoin="round">
+  <circle cx="23" cy="7" r="5.5" fill="none" stroke="#b9b9c4" stroke-width="2.4"/><path d="M23 12.5 V22" stroke="#b9b9c4" stroke-width="2" stroke-dasharray="2.4 1.6"/>
+  <circle cx="23" cy="44" r="19" fill="#f4f4f7"/><path d="M10 40 Q23 28 36 40 V50 Q23 58 10 50Z" fill="#3a6fd8"/>
+  <path d="M14 40 Q20 35 26 37" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <rect x="15" y="60" width="16" height="7" rx="2.5" fill="#d1d1da"/><circle cx="37" cy="30" r="3" fill="#ff6b81"/></g></svg>`;
+async function dmReplay(){
+  const c = capa('dm', `<button class="x" aria-label="Cerrar">×</button><div class="dm-tel"><div class="dm-pan">
+    <div class="dm-head"><span class="dm-av"><i>M</i></span><div><b>Marti</b><small>la noia del clauer</small></div></div>
+    <div class="dm-body"><div class="dm-fecha">27 mar 2026 · de noche, en la parada del bus</div></div></div></div>`);
+  let vivo = true; c.querySelector('.x').onclick = () => { vivo = false; quitar(c); };
+  const body = c.querySelector('.dm-body');
+  const msgs = ["Holaaa, Soc la noia del clauer de Boba Fett, perdó si va ser molt random", "És que volia saber si era Boba Fett o el mandalorisn", "MANDALORIAN*"];
+  await espera(900);
+  for (const m of msgs) {
+    if (!vivo) return;
+    const e = document.createElement('div'); e.className = 'dm-b esc'; e.innerHTML = '<i></i><i></i><i></i>'; body.appendChild(e);
+    await espera(m.length > 20 ? 1700 : 900); if (!vivo) return;
+    e.className = 'dm-b'; e.textContent = m; sonido.pop(); navigator.vibrate?.(15); await espera(900);
+  }
+  if (!vivo) return;
+  const f = document.createElement('div'); f.className = 'dm-fin'; f.textContent = 'Y aquí empezó todo, gracias por ser tan random, Amor 🫶🏼'; body.appendChild(f);
+  secreto('clauer');
+}
+
+// día 7: tarta con 16 velas para soplar
+function tarta(){
+  const velas = Array.from({length:16}, () => '<span class="vela"><b></b><i></i></span>').join('');
+  const c = capa('tarta', `<button class="x" aria-label="Cerrar">×</button><div>
+    <div class="tt-tit">Feliz cumpleaños, Amor</div><div class="tt-sub">Desliza el dedo por las velas para soplarlas</div>
+    <div class="tt-tarta"><div class="tt-velas">${velas}</div>
+    <svg class="tt-cuerpo" viewBox="0 0 300 190"><g stroke="#3a1d2a" stroke-width="2" stroke-linejoin="round">
+      <ellipse cx="150" cy="176" rx="146" ry="12" fill="#e9e3f2"/>
+      <path d="M22 96 H278 V168 Q150 184 22 168Z" fill="#f7c6d4"/><path d="M22 96 H278 V112 Q262 124 250 112 Q236 128 222 112 Q206 126 192 112 Q176 128 160 112 Q144 126 130 112 Q114 128 100 112 Q84 126 70 112 Q54 128 40 112 Q30 122 22 112Z" fill="#fff6fa"/>
+      <path d="M48 18 H252 V96 H48Z" fill="#ff8fa0"/><path d="M48 18 H252 V32 Q238 44 226 32 Q212 46 198 32 Q184 44 170 32 Q156 46 142 32 Q128 44 114 32 Q100 46 86 32 Q72 44 60 32 Q52 40 48 32Z" fill="#fff6fa"/>
+      <ellipse cx="150" cy="18" rx="102" ry="9" fill="#fff6fa"/>
+      <g stroke="none"><circle cx="66" cy="84" r="3" fill="#fff"/><circle cx="234" cy="84" r="3" fill="#7fb0ec"/><circle cx="60" cy="140" r="3" fill="#ff6b81"/><circle cx="110" cy="150" r="3" fill="#b98cff"/><circle cx="190" cy="146" r="3" fill="#ffe27a"/><circle cx="246" cy="138" r="3" fill="#8fe3b0"/></g>
+      <text x="150" y="70" text-anchor="middle" font-family="Caveat,cursive" font-size="30" fill="#fff" stroke="none">Marti · 16</text></g></svg></div>
+    <div class="tt-deseo"></div></div>`);
+  c.querySelector('.x').onclick = () => quitar(c);
+  const vs = [...c.querySelectorAll('.vela')]; let quedan = vs.length;
+  const soplar = v => { if (!v || v.classList.contains('off')) return; v.classList.add('off'); sonido.pop(); navigator.vibrate?.(8); if (--quedan === 0) fin(); };
+  const zona = c.querySelector('.tt-tarta');
+  zona.addEventListener('pointerdown', e => { zona.setPointerCapture(e.pointerId); soplar(document.elementFromPoint(e.clientX, e.clientY)?.closest('.vela')); });
+  zona.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') soplar(document.elementFromPoint(e.clientX, e.clientY)?.closest('.vela')); });
+  async function fin(){
+    c.classList.add('soplada'); c.querySelector('.tt-sub').textContent = '';
+    const d = c.querySelector('.tt-deseo'); d.textContent = 'Pide un deseo… 🤫'; d.classList.add('on');
+    fuegos(6); burst(innerWidth / 2, innerHeight / 2, {n:40, html:['♥','✦','✿','♡'], spread:220, dur:1600});
+    await espera(3200); d.classList.remove('on'); await espera(900);
+    d.textContent = 'Que se cumpla, y que el año que viene te las vuelva a encender yo, y el siguiente también JAKSJ 🫶🏼'; d.classList.add('on');
+    secreto('velas');
+  }
+}
+
+// temporada 2: dorso de cada photocard (1/1)
+const DORSO = {
+  25: "Amor, esta photocard es la única que existe en el mundo y es tuya, como yo JAKSJ 🫶🏼",
+  26: "Amor, esta es la versión MAXI de lo que te quiero, y aun así se queda corta 🫶🏼",
+  27: "Amor, no es nada fácil quererte tanto sin explotar, pero me apaño JAKSJ 🫶🏼",
+  28: "Amor, esta photocard no es broma, es lo único serio de todo el día JAKSJ 🫶🏼",
+  29: "Amor, si alguna vez te pierdes aquí tienes la llave para volver, que estoy aquí para ti 🫶🏼",
+  30: "Amor, en esta película tú eres la estrella del rock y yo el fan de primera fila JAKSJ 🫶🏼",
+  31: "Amor, cinco estrellas no le llegan a este año contigo, le pondría seis si me dejaran 🫶🏼",
+  32: "Amor, primer día del año y ya sé lo que quiero que tenga, a ti en todos sus días 🫶🏼"
+};
+let diaAct = 0;
+function extrasDia(d){
+  diaAct = d.dia;
+  const pol = $('sheet').querySelector('.polaroid'), X = $('s-extra');
+  X.innerHTML = ''; pol.classList.remove('vuelta'); pol.style.removeProperty('--rx'); pol.style.removeProperty('--ry');
+  pol.querySelector('.clauer')?.remove(); pol.querySelector('.pc-back')?.remove();
+  $('s-alb').querySelector('.alb-cd').classList.remove('loca');
+  if (d.dia === 1) {
+    const c = document.createElement('button'); c.className = 'clauer'; c.setAttribute('aria-label', 'Llavero'); c.innerHTML = CLAUER_SVG;
+    c.onclick = e => { e.stopPropagation(); dmReplay(); }; pol.appendChild(c);
+  }
+  if (d.dia > 24) {
+    const b = document.createElement('div'); b.className = 'pc-back';
+    b.innerHTML = `<div class="pcb-top"></div><div class="pcb-n">1/1</div><span class="pcb-rare">RARE · TRACK ${track(d.dia)}</span><div class="pcb-txt"></div><div class="pcb-firma">Mati ♡</div>`;
+    b.querySelector('.pcb-top').textContent = `${ALBUM.nombre} · ${ALBUM.version}`; b.querySelector('.pcb-txt').textContent = DORSO[d.dia] || '';
+    pol.appendChild(b);
+  }
+  if (d.dia === 31) { const u = document.createElement('button'); u.className = 'btn-uvas'; u.textContent = '🍇 Las 12 campanadas'; u.onclick = uvas; X.appendChild(u); }
+}
+// photocard: brillo holográfico que sigue el dedo, mantener = darle la vuelta, tocar = sorpresa del día
+{
+  const pol = $('sheet').querySelector('.polaroid'); let t0 = 0, lp;
+  pol.addEventListener('pointerdown', () => { t0 = Date.now(); clearTimeout(lp);
+    if (diaAct > 24) lp = setTimeout(() => { pol.classList.toggle('vuelta'); secreto('holo'); navigator.vibrate?.(25); sonido.pop(); t0 = 0; }, 650); });
+  pol.addEventListener('pointermove', e => {
+    if (diaAct <= 24 || pol.classList.contains('vuelta')) return;
+    const r = pol.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    pol.style.setProperty('--hx', (px * 100).toFixed(1) + '%'); pol.style.setProperty('--hy', (py * 100).toFixed(1) + '%');
+    pol.style.setProperty('--rx', ((px - .5) * 14).toFixed(1) + 'deg'); pol.style.setProperty('--ry', ((.5 - py) * 14).toFixed(1) + 'deg');
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => pol.addEventListener(ev, () => { clearTimeout(lp); pol.style.removeProperty('--rx'); pol.style.removeProperty('--ry'); }));
+  pol.addEventListener('click', e => {
+    if (!t0 || Date.now() - t0 > 600 || e.target.closest('.clauer')) return;
+    if (diaAct === 7) tarta();
+    else if (diaAct === 32) { fuegos(9); secreto('fuegos'); }
+  });
+}
+// temporada 2: toca el CD 5 veces → hidden track
+{
+  let taps = [];
+  $('s-alb').querySelector('.alb-cd').onclick = () => {
+    const cd = $('s-alb').querySelector('.alb-cd'), now = Date.now(); taps = taps.filter(t => now - t < 2500); taps.push(now);
+    cd.classList.add('loca'); sonido.pop();
+    if (taps.length < 5) return; taps = [];
+    setTimeout(() => {
+      const c = capa('ht', `<button class="x" aria-label="Cerrar">×</button><div class="ht-card"><div class="ht-cd"></div><small></small><b>Track 00 · Hidden Track</b><p></p><button class="cta">Volver al álbum</button></div>`);
+      c.querySelector('small').textContent = `${ALBUM.nombre} · ${ALBUM.version}`;
+      c.querySelector('p').textContent = 'Amor, si has llegado hasta aquí es que has tocado el CD como una loca JAKSJ, esta pista no sale en la lista ni en ningún sitio, es solo para ti, para decirte que me encanta cómo eres, cómo te emocionas con lo que te gusta y cómo me lo cuentas, y que estoy aquí para ti, siempre 🫶🏼';
+      c.querySelector('.x').onclick = c.querySelector('.cta').onclick = () => { quitar(c); cd.classList.remove('loca'); };
+      sonido.telon(); secreto('hidden');
+    }, 500);
+  };
+}
+// temporada 2: toca el nombre del álbum 5 veces → concierto con lightstick
+{
+  let taps = [];
+  $('sq-nombre').addEventListener('click', () => {
+    const now = Date.now(); taps = taps.filter(t => now - t < 2500); taps.push(now);
+    const [x, y] = centro($('sq-nombre')); burst(x, y, {n:6, html:['♪','♡'], spread:50, up:30});
+    if (taps.length >= 5) { taps = []; concierto(); }
+  });
+}
+function concierto(){
+  const cols = Object.values(ERAS).map(e => e[2]).concat(['#ff8fa0','#fff1b8']);
+  const coro = 'MARTI ♡ MARTI ♡ '.repeat(8);
+  const c = capa('concierto', `<div class="cc-foco"></div><div class="cc-foco f2"></div><div class="cc-coro"><span>${coro}${coro}</span></div><div class="cc-publico"></div>
+    <div class="cc-ls"><svg viewBox="0 0 120 300"><defs><radialGradient id="ls-g"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="var(--lc,#ff8fa0)"/><stop offset="1" stop-color="var(--lc,#ff8fa0)" stop-opacity=".25"/></radialGradient></defs>
+      <rect x="49" y="150" width="22" height="140" rx="10" fill="#1c1c22" stroke="#3a3a46" stroke-width="2"/><rect x="45" y="146" width="30" height="16" rx="5" fill="#e8e8ef"/>
+      <circle cx="60" cy="182" r="5" fill="var(--lc,#ff8fa0)"/><rect x="55" y="200" width="10" height="60" rx="5" fill="#2b2b33"/>
+      <circle cx="60" cy="88" r="58" fill="url(#ls-g)" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+      <path d="M60 116 C30 94 38 66 60 80 C82 66 90 94 60 116Z" fill="#fff" opacity=".95"/>
+      <circle cx="40" cy="62" r="9" fill="#fff" opacity=".5"/></svg></div>
+    <button class="x" aria-label="Salir del concierto">×</button><div class="cc-pista">Mueve el dedo para agitarlo · toca para cambiar de color</div>`);
+  let i = 0; const color = () => c.style.setProperty('--lc', cols[i++ % cols.length]); color();
+  const ls = c.querySelector('.cc-ls');
+  c.addEventListener('pointermove', e => { ls.style.transform = `rotate(${((e.clientX / innerWidth) - .5) * 50}deg) translateY(${((e.clientY / innerHeight) - .5) * 40}px)`; });
+  c.addEventListener('click', e => { if (e.target.closest('.x')) return; color(); burst(e.clientX, e.clientY, {n:10, html:['♡','♥','✦'], spread:70, up:40}); sonido.pop(); });
+  c.querySelector('.x').onclick = () => quitar(c);
+  secreto('lightstick');
+}
+// temporada 2: el 28 de diciembre el track "se ha borrado"
+async function inocente(fin){
+  const c = capa('err', `<div class="err-box"><b>ERROR 404</b><div>El track 04 no se ha podido cargar porque se ha borrado del álbum</div><div class="err-bar"><i></i></div><small>Intentando recuperarlo…</small></div>`);
+  sonido.bzz?.(); await espera(120); c.querySelector('.err-bar i').style.width = '96%';
+  await espera(2600);
+  c.innerHTML = '<div class="err-ino">¡INOCENTE, AMOR!<br>JAKSJ 🃏</div>'; c.style.background = '#5b2a86';
+  requestAnimationFrame(() => requestAnimationFrame(() => c.querySelector('.err-ino').classList.add('on')));
+  burst(innerWidth / 2, innerHeight / 2, {n:30, html:['🃏','JAKSJ','✦','♥'], spread:200, dur:1500}); sonido.ding(); secreto('inocente');
+  await espera(2200); quitar(c); fin();
+}
+// temporada 2: las 12 uvas de Nochevieja
+async function uvas(){
+  const c = capa('uvas', `<button class="x" aria-label="Cerrar">×</button><div><div class="uv-reloj">23:59:50</div><div class="uv-txt">Prepárate, cuando suene cada campanada toca la uva que brilla</div>
+    <div class="uv-fila">${'<button class="uva" aria-label="Uva"></button>'.repeat(12)}</div><div class="uv-fin"></div></div>`);
+  let vivo = true; c.querySelector('.x').onclick = () => { vivo = false; quitar(c); };
+  const reloj = c.querySelector('.uv-reloj'), txt = c.querySelector('.uv-txt'), us = [...c.querySelectorAll('.uva')];
+  let comidas = 0, activa = -1;
+  us.forEach((u, k) => u.onclick = () => { if (k !== activa || u.classList.contains('comida')) return; u.classList.add('comida'); comidas++; sonido.pop(); navigator.vibrate?.(12); });
+  for (let s = 50; s < 56; s++) { if (!vivo) return; reloj.textContent = `23:59:${s}`; await espera(700); }
+  txt.textContent = 'Los cuartos… atenta';
+  for (let q = 0; q < 4; q++) { if (!vivo) return; sonido.ding(); await espera(650); }
+  txt.textContent = '¡Ahora! una uva por campanada';
+  for (let k = 0; k < 12; k++) {
+    if (!vivo) return;
+    activa = k; us[k].classList.add('ya'); reloj.textContent = `${k + 1}`; sonido.campana(); navigator.vibrate?.(30);
+    await espera(1700);
+    if (!us[k].classList.contains('comida')) us[k].classList.add('tarde'); us[k].classList.remove('ya');
+  }
+  if (!vivo) return;
+  activa = -1; reloj.textContent = '2027'; txt.textContent = `${comidas} de 12 uvas`;
+  const f = c.querySelector('.uv-fin');
+  f.textContent = comidas === 12 ? '¡Las 12! Año de suerte asegurado, feliz 2027 Amor 🫶🏼' : comidas >= 8 ? `${comidas} de 12, casi, cuenta igual, feliz 2027 Amor 🫶🏼` : 'Vale, se te han atragantado JAKSJ, cuenta igual, feliz 2027 Amor 🫶🏼';
+  f.classList.add('on'); fuegos(10); secreto('uvas');
+}
+
 
 /* ---------- casillas ---------- */
 /* ---------- pegatinas de cada regalito (tema) ---------- */
@@ -1391,6 +1770,7 @@ function abrir(n, btn){
   callar(); if (d.cancion) sonido.tapar(true); if (/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(d.cancion || '')) cancion.pre = sonar(d.cancion);
   const v = ytId(d.cancion); if (v && yt.ok) { $('sheet').classList.remove('hidden'); sonarSp(yt.p, v); }
   if (n === 0) entradaPre(() => mostrar(d, nueva));
+  else if (n === 28 && nueva) inocente(() => mostrar(d, nueva)); // easter egg: Santos Inocentes
   else if (n > 24) { sonido.telon(); setTimeout(() => mostrar(d, nueva), reduce ? 0 : 1250); } // el precinto se rompe y el CD sale girando
   else setTimeout(() => mostrar(d, nueva), reduce ? 0 : 520);
 }
@@ -1447,6 +1827,7 @@ function mostrar(d, nueva){
   }));
   $('sheet').scrollTop = 0; $('close').focus({preventScroll:true});
   cerrar.final = d.dia === 24 && nueva;
+  extrasDia(d);
 }
 
 function cerrar(){
@@ -1737,6 +2118,8 @@ const sonido = (function(){
       [72, 76, 79, 84, 88, 91].forEach((n, i) => tono(f(n), t + .5 + i * .07, 1.2, .05, 'sine'));
     },
     beep(){ if (!ac) return; tono(1000, ac.currentTime, .18, .12, 'sine'); },
+    campana(){ if (!ac) return; const t = ac.currentTime; tono(f(57), t, 2.4, .12, 'sine'); tono(f(69), t, 1.6, .05, 'sine'); tono(f(76), t, .9, .025, 'triangle'); },
+    pop(){ if (!ac) return; tono(480 + Math.random() * 260, ac.currentTime, .07, .08, 'triangle'); },
     proyector(seg){ if (!ac) return; const t = ac.currentTime; // traqueteo del proyector
       for (let k = 0; k < seg * 18; k++) { const s = ac.createBufferSource(), g = ac.createGain(), bp = ac.createBiquadFilter(), tk = t + k / 18;
         s.buffer = ruido(); bp.type = 'bandpass'; bp.frequency.value = 1800; env(g, tk, .001, .05, .025); s.connect(bp); bp.connect(g); g.connect(master); s.start(tk, Math.random() * .5); s.stop(tk + .04); } },
@@ -2078,6 +2461,9 @@ if (PRUEBA) {
   $('reset-s').onclick = () => { halladas = new Set(); store.set(KEY + '-secretos', halladas); puntos(); toast('Secretos borrados'); };
 }
 puntos(); pintar();
+// easter eggs con fecha: nota del 1 de diciembre y globos del 7
+if (esHoy(1) || (PRUEBA && params.get('nota'))) notaIphone();
+if (esHoy(7) || (PRUEBA && params.get('globos'))) { const t = setInterval(() => { if ($('theater').classList.contains('gone')) { clearInterval(t); globos(); } }, 600); }
 </script>
 </body>
 </html>
