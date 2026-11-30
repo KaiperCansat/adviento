@@ -80,6 +80,18 @@ const DIAS = [
   { dia: 21, foto: "fotos/21.jpg", mensaje: "Esta es para las noches, para esas en las que no puedes dormir o te pesa todo, quiero que te acuerdes de cuando me dijiste \"Matias quiero estar contigo\", y de aquel día en que no sabías si podríamos y yo te respondí \"Pero y si sí podemos?\", pues sí podemos Amor, y también quiero que te acuerdes del 24 de abril, cuando me dijiste que no te referías a quedarte un día, sino toda la vida, y yo te dije pues compramos una casa y listo JAKSJ, la canción es \"My Universe\", Coldplay con BTS, tus dos mundos juntos en una canción, como tú y yo, y dice justo eso, que tú eres mi universo, mira esta foto, de noche, los dos, la luna está ahí todas las noches aunque a veces no se vea, y yo igual, siempre aquí, aunque no me veas, aunque estemos lejos, en las noches buenas y en las malas, y si no puedes dormir me escribes, a la hora que sea, que aquí estoy para ti, siempre, siempre, siempre 🫶🏼", cancion: "https://www.youtube.com/watch?v=3YqPKLZF_WU&t=23", tema: "luna" },
   { dia: 22, foto: "fotos/22.jpg", mensaje: "23 de abril, Sant Jordi, te di una flor, y esa noche te conté que me había gastado 4,50 € en ella JAKSJ, qué romántico era yo, y al día siguiente todavía no encontraba la tarjeta, pero esa flor fue la primera de muchas, y fíjate, fue en abril, cuando casi ni nos conocíamos, y yo ya sabía que quería regalarte flores toda la vida, hoy te dejo una azul, tu color, una que no se marchita nunca, porque lo que siento por ti tampoco, cada día florece un poquito más, y la canción es \"Forever Young\", la primera que me preguntaste si conocía, el 27 de marzo, el primer día de todos, y desde entonces la tengo guardada como algo nuestro, porque dice eso, que hay cosas que se quedan para siempre, que no envejecen, y eso es lo que quiero contigo, que esto que tenemos no se gaste nunca, que siga siendo nuevo cada vez que te veo, como esta flor, que no pierde ni un pétalo 🫶🏼", cancion: "https://www.youtube.com/watch?v=oNjQXmoxiQ8", tema: "flor" },
   { dia: 23, foto: "fotos/23.jpg", mensaje: "Ya casi es Navidad, y me encanta cómo te ilusionas con todo, la Navidad en el EART, la coreo, el amigo invisible, y cantar \"Snowman\", que por eso suena hoy, para que te la sepas de memoria y la cantes como solo tú sabes, \"don't cry snowman, not in front of me\", y yo ahí en primera fila sin poder dejar de mirarte, y me acuerdo de cuando me dijiste \"Compartimos foto?\" y luego que buscáramos inspo y quedáramos en un año para hacerla, y yo \"en un año? porque tanto\" JAKSJ, pues mira, yo ya estoy buscando inspo, y en un año quiero esa foto, y la siguiente, y la siguiente, quiero un álbum entero contigo, de Navidades, de veranos, de atardeceres, de caras raras, de todo, y abajo tienes un cupón para nuestra sesión de fotos, mira este árbol, el de esta foto, pues así me imagino nuestras Navidades, con lucecitas, con mantas y contigo 🫶🏼", cancion: "https://www.youtube.com/watch?v=gset79KMmt0", tema: "nieve" },
+  /* ---------- TEMPORADA 2 (secuela sorpresa) ----------
+     Estas 8 escenas no se ven hasta que abre el día 24 y aparece la escena post-créditos.
+     Luego se abren por fecha: 25 al 31 de diciembre, y el 32 es el 1 de enero.
+     Rellena foto ("fotos/25.jpg"...), mensaje y cancion como en los demás días. */
+  { dia: 25, foto: "", mensaje: "", cancion: "", tema: "arbol" },
+  { dia: 26, foto: "", mensaje: "", cancion: "", tema: "nieve" },
+  { dia: 27, foto: "", mensaje: "", cancion: "", tema: "carta" },
+  { dia: 28, foto: "", mensaje: "", cancion: "", tema: "zorrito" },   // Santos Inocentes
+  { dia: 29, foto: "", mensaje: "", cancion: "", tema: "luna" },
+  { dia: 30, foto: "", mensaje: "", cancion: "", tema: "claqueta" },
+  { dia: 31, foto: "", mensaje: "", cancion: "", tema: "estrella", especial: true }, // Nochevieja
+  { dia: 32, foto: "", mensaje: "", cancion: "", tema: "corazon", especial: true },  // 1 de enero
   { dia: 24, foto: "fotos/24.jpg", mensaje: "Día 24, se acaba el calendario pero no lo nuestro, 272 días desde aquel \"Holii\", 272 días en los que me has enseñado lo que es querer de verdad, con todo, con lo bonito y con lo difícil, hemos tenido días preciosos y días muy difíciles, y en todos, en TODOS, te he elegido a ti, y te sigo eligiendo, a la que ama Miffy, a la de los atardeceres, a la que me dedicó Purple Rain, a la que quiere ser directora, cantante, ir a Corea, a la que me dijo que yo era el primero hasta llegar al último, mira esta foto, los dos arreglados, yo al lado de la chica más guapa, y no me lo creo todavía, y suena \"All I Want for Christmas Is You\", en la versión con Stray Kids y todos los grupos, porque es justo eso, no quiero nada más esta Navidad, ni regalos ni nada, solo a ti, y abajo tienes el último cupón, el comodín, para lo que tú quieras, gracias por estos 24 días y por todos los que vienen, porque vienen muchísimos Amor, feliz Navidad, te amo con toda mi alma 🫶🏼", cancion: "https://www.youtube.com/watch?v=vWirrt633fo", tema: "arbol", especial: true },
 ];
 
@@ -361,6 +373,33 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .roll .cr b{font-family:Fraunces,serif;font-weight:400;font-size:22px}
 .roll .fin{font-family:Fraunces,serif;font-style:italic;font-size:42px;margin-top:120px}
 
+/* temporada 2 */
+.secuela{margin-top:96px}
+.sq-head{text-align:center;margin-bottom:22px}
+.sq-head h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,9vw,48px);margin:8px 0 4px}
+.sq-head h2 em{color:var(--accent)}
+.secuela.llega .sq-head{animation:sube 1s .2s var(--ease) both}
+.secuela.llega .door{animation:cae .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cae{from{opacity:0;transform:translateY(-120px) rotate(-8deg) scale(.7)}}
+
+/* escena post-créditos */
+.post{position:fixed;inset:0;z-index:52;background:#000;display:grid;place-items:center;text-align:center;color:#eee;opacity:0;transition:opacity .6s;padding:24px;cursor:pointer}
+.post.on{opacity:1}.post.gone{display:none}
+.post::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.post-in small{display:block;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#888;opacity:0}
+.post.on .post-in small{animation:sube 1s .3s var(--ease) forwards}
+.post-l{font-family:Fraunces,serif;font-style:italic;font-size:clamp(20px,6vw,26px);line-height:1.45;margin:18px 0 0;min-height:1.45em}
+.post.t2 .post-l{opacity:.35;transition:opacity .8s}
+.post-t{display:none;margin-top:30px}
+.post.t2 .post-t{display:block}
+.post-t span{display:block;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold2);animation:sube .8s var(--ease) both}
+.post-t b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(110px,36vw,170px);line-height:1;color:var(--gold2);text-shadow:0 0 40px rgba(243,220,163,.45);animation:temporada 1.4s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes temporada{0%{opacity:0;transform:scale(2.4);filter:blur(12px)}60%{opacity:1;filter:none}100%{transform:none}}
+.post-t em{display:block;font-family:Caveat,cursive;font-style:normal;font-size:22px;color:rgba(255,247,232,.85);margin:6px 0 26px;animation:sube .9s .9s var(--ease) both}
+.post-t .btn{animation:sube .9s 1.4s var(--ease) both}
+.post.t2{animation:parpadeo .5s steps(2) 1}
+@keyframes parpadeo{0%{background:#fff}50%{background:#2a2a2a}100%{background:#000}}
+
 /* preestreno: entrada dorada de arriba */
 .pre{position:relative;display:flex;width:100%;margin:0 0 58px;border:0;padding:0;border-radius:12px;cursor:pointer;text-align:center;
   background:linear-gradient(165deg,#f8e6b6 0%,#d6ae62 100%);color:#56121f;box-shadow:0 10px 30px rgba(216,178,106,.25)}
@@ -499,7 +538,7 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
         <path d="M21.5 18 Q22.5 19.5 23.5 18 M24.5 18 Q25.5 19.5 26.5 18" stroke="#4a2e26" stroke-width="1.4" fill="none" stroke-linecap="round"/>
         <ellipse cx="20.2" cy="21" rx="1.6" ry="1" fill="#ffb3bf"/><ellipse cx="27.8" cy="21" rx="1.6" ry="1" fill="#ffb3bf"/></svg>
     </button>
-    <div class="eyebrow">Adviento <span id="year"></span> · 24 escenas</div>
+    <div class="eyebrow">Adviento <span id="year"></span> · <span id="eyebrow-n">24 escenas</span></div>
     <h1 id="title"></h1>
     <p class="sub" id="subtitle"></p>
     <div class="status" id="status"></div>
@@ -536,6 +575,15 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
         <path d="M22.6 34.5 Q24 36 25.4 34.5" stroke="#b98a8a" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>
     </button>
   </div>
+
+  <section class="secuela hidden" id="secuela">
+    <div class="sq-head">
+      <div class="eyebrow">Temporada 2</div>
+      <h2>La <em>secuela</em></h2>
+      <p class="sub">Del 25 de diciembre al 1 de enero</p>
+    </div>
+    <main class="grid" id="grid2"></main>
+  </section>
 
   <footer>
     <button class="btn hidden" id="to-final">✦ Ver el final</button>
@@ -584,6 +632,20 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
   </div>
 </section>
 <section class="credits hidden" id="credits" aria-label="Créditos"><div class="roll" id="roll"></div></section>
+
+<!-- escena post-créditos: desvela la temporada 2 -->
+<section class="post gone" id="post" aria-live="polite">
+  <div class="post-in">
+    <small>Escena post-créditos</small>
+    <p class="post-l" id="post-1"></p>
+    <p class="post-l" id="post-2"></p>
+    <div class="post-t" id="post-t">
+      <span>Temporada</span><b>2</b>
+      <em>8 escenas más · del 25 de diciembre al 1 de enero</em>
+      <button class="btn solid" id="post-btn">Ver la secuela</button>
+    </div>
+  </div>
+</section>
 
 <!-- entrada especial del preestreno -->
 <section class="prefx gone" id="prefx" aria-hidden="true">
@@ -634,9 +696,12 @@ function hoy(){
   return {y,m,d};
 }
 const H = hoy();
-// dia 0 = preestreno, se abre desde el 30 de noviembre
-const disponible = dia => (PRUEBA && !params.get('fecha')) || H.y > CONFIG.año || (H.y === CONFIG.año && (dia === 0 ? H.m === 12 || (H.m === 11 && H.d >= 30) : H.m === 12 && H.d >= dia));
-const esHoy = dia => H.y === CONFIG.año && (dia === 0 ? H.m === 11 && H.d === 30 : H.m === 12 && H.d === dia);
+// dia 0 = preestreno (30 nov), 1-31 = diciembre, 32 = 1 de enero. Del 25 en adelante solo tras la escena post-créditos.
+let secuela = false; try { secuela = localStorage.getItem('adviento-secuela') === '1'; } catch {}
+const fechaDe = dia => dia === 0 ? CONFIG.año * 1e4 + 1130 : dia === 32 ? (CONFIG.año + 1) * 1e4 + 101 : CONFIG.año * 1e4 + 1200 + dia;
+const HN = H.y * 1e4 + H.m * 100 + H.d;
+const disponible = dia => (dia <= 24 || secuela) && ((PRUEBA && !params.get('fecha')) || HN >= fechaDe(dia));
+const esHoy = dia => HN === fechaDe(dia);
 
 function foto(el, src){
   el.innerHTML = '';
@@ -885,20 +950,25 @@ function pegatina(t){
   return ICONOS[t] || '';
 }
 
+const fechaTxt = n => n === 32 ? ['1', 'ene', '1·1', '1 de enero'] : [String(n), 'dic', `${n}·12`, `${n} de diciembre`];
+function puerta(n){
+  const d = DIAS.find(x => x.dia === n) || {dia:n};
+  const b = document.createElement('button'); b.dataset.n = n;
+  b.className = 'door' + (d.especial ? ' especial' : '') + (disponible(n) ? '' : ' locked') + (abiertas.has(n) ? ' opened' : '') + (esHoy(n) && !abiertas.has(n) ? ' today' : '');
+  b.setAttribute('aria-label', `Día ${fechaTxt(n)[3]}` + (disponible(n) ? '' : ', todavía cerrado'));
+  b.innerHTML = `<span class="inside"></span><span class="leaf"><span class="tk-top">Escena</span><span class="num">${fechaTxt(n)[0]}</span><span class="tk-bot">${fechaTxt(n)[1]}</span><span class="lock">🔒</span><span class="stk">${pegatina(d.tema)}</span></span><span class="badge">${fechaTxt(n)[0]}</span>`;
+  const ins = b.firstChild;
+  if (abiertas.has(n) && d.foto) { const im = new Image(); im.decoding = 'async'; im.loading = 'lazy'; im.alt = ''; const mini = d.foto.replace(/^fotos\//, 'fotos/mini/'); im.onerror = () => { if (im.src.includes('/mini/')) im.src = d.foto; else ins.innerHTML = '<span class="ph">✦</span>'; }; im.src = mini; ins.appendChild(im); }
+  else ins.innerHTML = '<span class="ph">✦</span>';
+  b.onclick = () => abrir(n, b);
+  return b;
+}
 function pintar(){
   const g = $('grid'); g.innerHTML = '';
-  for (const n of ORDEN) {
-    const d = DIAS.find(x => x.dia === n) || {dia:n};
-    const b = document.createElement('button');
-    b.className = 'door' + (d.especial ? ' especial' : '') + (disponible(n) ? '' : ' locked') + (abiertas.has(n) ? ' opened' : '') + (esHoy(n) && !abiertas.has(n) ? ' today' : '');
-    b.setAttribute('aria-label', `Día ${n}` + (disponible(n) ? '' : ', todavía cerrado'));
-    b.innerHTML = `<span class="inside"></span><span class="leaf"><span class="tk-top">Escena</span><span class="num">${n}</span><span class="tk-bot">dic</span><span class="lock">🔒</span><span class="stk">${pegatina(d.tema)}</span></span><span class="badge">${n}</span>`;
-    const ins = b.firstChild;
-    if (abiertas.has(n) && d.foto) { const im = new Image(); im.decoding = 'async'; im.loading = 'lazy'; im.alt = ''; const mini = d.foto.replace(/^fotos\//, 'fotos/mini/'); im.onerror = () => { if (im.src.includes('/mini/')) im.src = d.foto; else ins.innerHTML = '<span class="ph">✦</span>'; }; im.src = mini; ins.appendChild(im); }
-    else ins.innerHTML = '<span class="ph">✦</span>';
-    b.onclick = () => abrir(n, b);
-    g.appendChild(b);
-  }
+  for (const n of ORDEN) g.appendChild(puerta(n));
+  $('secuela').classList.toggle('hidden', !secuela);
+  if (secuela) { const g2 = $('grid2'); g2.innerHTML = ''; for (let n = 25; n <= 32; n++) g2.appendChild(puerta(n)); }
+  $('eyebrow-n').textContent = secuela ? '24 escenas + secuela' : '24 escenas';
   const antes = H.y < CONFIG.año || (H.y === CONFIG.año && H.m < 12);
   const quedan = DIAS.filter(d => disponible(d.dia) && !abiertas.has(d.dia)).length;
   const pre = disponible(0) && !abiertas.has(0);
@@ -948,7 +1018,7 @@ function entradaPre(fin){
 
 function mostrar(d, nueva){
   const pre = d.dia === 0;
-  $('s-day').textContent = d.dia; $('s-date').textContent = pre ? '30·11' : `${d.dia}·12`; $('s-cap').textContent = pre ? '30 de noviembre · preestreno' : `${d.dia} de diciembre`;
+  $('s-day').textContent = d.dia; $('s-date').textContent = pre ? '30·11' : fechaTxt(d.dia)[2]; $('s-cap').textContent = pre ? '30 de noviembre · preestreno' : fechaTxt(d.dia)[3];
   foto($('s-photo'), d.foto);
   $('s-msg').textContent = d.mensaje || '[AQUÍ TU MENSAJE]';
   $('s-tk').innerHTML = ''; { const tk = ticket(d.dia); if (tk) $('s-tk').appendChild(tk); }
@@ -957,7 +1027,7 @@ function mostrar(d, nueva){
   $('yt-wrap').classList.toggle('off', !usaYt);
   $('s-stk').innerHTML = pegatina(d.tema);
   const cas = document.createElement('div'); cas.className = 'cassette';
-  cas.innerHTML = `<i></i><span>Nuestra playlist · ${pre ? 'Pista oculta' : 'Lado A · Pista ' + d.dia}</span><i></i>`;
+  cas.innerHTML = `<i></i><span>Nuestra playlist · ${pre ? 'Pista oculta' : d.dia > 24 ? 'Lado B · Pista ' + (d.dia - 24) : 'Lado A · Pista ' + d.dia}</span><i></i>`;
   $('s-song').prepend(cas);
   cielo.pausa = true; $('bg').classList.remove('hidden'); $('sheet').classList.remove('hidden');
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -973,7 +1043,7 @@ function cerrar(){
   const n = +$('s-day').textContent;
   setTimeout(() => {
     $('bg').classList.add('hidden'); $('sheet').classList.add('hidden'); callar(); $('s-song').innerHTML = ''; cielo.pausa = false; pintar(); if (!cerrar.final) sonido.tapar(false);
-    if (cerrar.final) final(); else (n === 0 ? $('pre') : document.querySelectorAll('.door')[ORDEN.indexOf(n)])?.focus({preventScroll:true});
+    if (cerrar.final) final(); else (n === 0 ? $('pre') : document.querySelector(`.door[data-n="${n}"]`))?.focus({preventScroll:true});
   }, 450);
 }
 $('close').onclick = cerrar; $('bg').onclick = cerrar;
@@ -987,7 +1057,8 @@ function final(){
   cielo.pausa = true; el.classList.remove('hidden'); el.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
 }
-$('f-close').onclick = () => { const el = $('final'); el.classList.remove('show'); setTimeout(() => { el.classList.add('hidden'); $('f-song').innerHTML = ''; cielo.pausa = false; sonido.tapar(false); }, 1000); };
+function cerrarFinal(){ const el = $('final'); el.classList.remove('show'); setTimeout(() => { el.classList.add('hidden'); $('f-song').innerHTML = ''; cielo.pausa = false; sonido.tapar(false); }, 1000); }
+$('f-close').onclick = () => { if (!secuela && abiertas.has(24)) postCreditos(); else cerrarFinal(); };
 $('to-final').onclick = final;
 
 let rollAnim;
@@ -1001,7 +1072,37 @@ $('f-credits').onclick = () => {
   rollAnim = r.animate([{transform:'translateY(0)'},{transform:`translateY(-${h}px)`}],{duration:Math.max(9000, h * 14), easing:'linear'});
   rollAnim.onfinish = cerrarCreditos;
 };
-function cerrarCreditos(){ rollAnim?.cancel(); $('credits').classList.add('hidden'); }
+function cerrarCreditos(){ rollAnim?.cancel(); $('credits').classList.add('hidden'); if (!secuela && abiertas.has(24)) postCreditos(); }
+
+/* ---------- escena post-créditos: se desvela la temporada 2 (25 dic – 1 ene) ---------- */
+function postCreditos(){
+  if (postCreditos.on) return; postCreditos.on = true;
+  const el = $('post'), ts = [];
+  const paso = (ms, f) => ts.push(setTimeout(f, reduce ? 0 : ms));
+  el.className = 'post'; void el.offsetWidth; el.classList.add('on');
+  $('f-song').innerHTML = ''; sonido.tapar(true); sonido.proyector(1.6);
+  const escribir = (id, txt) => { const p = $(id); p.textContent = ''; [...txt].forEach((c, i) => paso(i * 45, () => { p.textContent += c; })); };
+  paso(1400, () => escribir('post-1', 'Espera Amor…'));
+  paso(3000, () => escribir('post-2', '¿de verdad pensabas que esto se acababa aquí?'));
+  const titulo = () => {
+    ts.forEach(clearTimeout); ts.length = 0;
+    $('post-1').textContent = 'Espera Amor…'; $('post-2').textContent = '¿de verdad pensabas que esto se acababa aquí?';
+    el.classList.add('t2'); sonido.telon(); setTimeout(() => sonido.ding(), 700);
+    const [x, y] = centro($('post-t')); setTimeout(() => burst(x, y, { n: 40, spread: 220, dur: 1600 }), 600);
+  };
+  paso(6400, titulo);
+  el.onclick = e => { if (!el.classList.contains('t2')) titulo(); };
+  $('post-btn').onclick = e => {
+    e.stopPropagation();
+    secuela = true; try { localStorage.setItem('adviento-secuela', '1'); } catch {}
+    el.classList.remove('on'); setTimeout(() => { el.className = 'post gone'; postCreditos.on = false; }, 600);
+    cerrarFinal(); pintar();
+    const s = $('secuela'); s.classList.add('llega');
+    [...$('grid2').children].forEach((b, i) => b.style.animationDelay = (.5 + i * .12) + 's');
+    setTimeout(() => s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), 700);
+    setTimeout(() => { const [x, y] = centro($('grid2')); burst(x, y, { n: 30, html: ['✦','♥','✦'], spread: 200, up: 40 }); s.classList.remove('llega'); }, 2600);
+  };
+}
 $('credits').onclick = cerrarCreditos;
 
 /* ---------- telón y cuenta atrás ---------- */
@@ -1194,7 +1295,7 @@ if (disponible(0) && !abiertas.has(0) && !(PRUEBA && !params.get('fecha'))) docu
 $('w-title').textContent = CONFIG.titulo; $('w-text').textContent = CONFIG.bienvenida; $('w-btn').textContent = CONFIG.boton;
 if (PRUEBA) {
   $('testbar').classList.remove('hidden');
-  $('reset').onclick = () => { abiertas = new Set(); store.set(KEY, abiertas); reclamados = new Set(); store.set('adviento-reclamados', reclamados); usados = new Set(); store.set('adviento-cupones', usados); pintar(); toast('Todas cerradas y cupones vaciados'); };
+  $('reset').onclick = () => { abiertas = new Set(); store.set(KEY, abiertas); reclamados = new Set(); store.set('adviento-reclamados', reclamados); usados = new Set(); store.set('adviento-cupones', usados); secuela = false; try { localStorage.removeItem('adviento-secuela'); } catch {} pintar(); toast('Todas cerradas y cupones vaciados'); };
   $('reset-s').onclick = () => { halladas = new Set(); store.set(KEY + '-secretos', halladas); puntos(); toast('Secretos borrados'); };
 }
 puntos(); pintar();
