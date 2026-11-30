@@ -229,6 +229,7 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
   border-bottom:2px solid rgba(216,178,106,.5)}
 .theater.open .curtain.l{transform:translateX(-96%) scaleX(.55)}
 .theater.open .curtain.r{transform:translateX(96%) scaleX(.55)}
+.mute{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:24;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,220,163,.35);background:rgba(13,20,36,.6);font-size:18px;line-height:1;cursor:pointer;padding:0}
 .marquee{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:80px 24px 24px;text-align:center;transition:opacity .6s}
 .theater.open .marquee{opacity:0;pointer-events:none}
 .marquee .card{max-width:420px}
@@ -459,6 +460,7 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 <section class="credits hidden" id="credits" aria-label="Créditos"><div class="roll" id="roll"></div></section>
 
 <div class="toast" id="toast" role="status"></div>
+<button class="mute" id="mute" aria-label="Silenciar música"></button>
 <div class="testbar hidden" id="testbar">Modo prueba <button id="reset">Cerrar todas</button><button id="reset-s">Borrar secretos</button></div>
 
 <script>
@@ -679,7 +681,7 @@ function abrir(n, btn){
   const nueva = !abiertas.has(n);
   btn.classList.add('opening'); const [x,y] = centro(btn); burst(x, y);
   abiertas.add(n); store.set(KEY, abiertas);
-  callar(); if (/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(d.cancion || '')) cancion.pre = sonar(d.cancion);
+  callar(); if (d.cancion) sonido.tapar(true); if (/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(d.cancion || '')) cancion.pre = sonar(d.cancion);
   const v = ytId(d.cancion); if (v && yt.ok) { $('sheet').classList.remove('hidden'); yt.p.loadVideoById({ videoId: v.id, startSeconds: v.t }); }
   setTimeout(() => mostrar(d, nueva), reduce ? 0 : 520);
 }
@@ -708,7 +710,7 @@ function cerrar(){
   $('bg').classList.remove('show'); $('sheet').classList.remove('show');
   const n = +$('s-day').textContent;
   setTimeout(() => {
-    $('bg').classList.add('hidden'); $('sheet').classList.add('hidden'); callar(); $('s-song').innerHTML = ''; cielo.pausa = false; pintar();
+    $('bg').classList.add('hidden'); $('sheet').classList.add('hidden'); callar(); $('s-song').innerHTML = ''; cielo.pausa = false; pintar(); if (!cerrar.final) sonido.tapar(false);
     if (cerrar.final) final(); else document.querySelectorAll('.door')[ORDEN.indexOf(n)]?.focus({preventScroll:true});
   }, 450);
 }
@@ -719,11 +721,11 @@ addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('panel
 function final(){
   const f = CONFIG.final, el = $('final');
   $('f-title').textContent = f.titulo; $('f-text').textContent = f.mensaje;
-  foto($('f-photo'), f.foto); cancion($('f-song'), f.cancion);
+  foto($('f-photo'), f.foto); cancion($('f-song'), f.cancion); if (f.cancion) sonido.tapar(true);
   cielo.pausa = true; el.classList.remove('hidden'); el.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
 }
-$('f-close').onclick = () => { const el = $('final'); el.classList.remove('show'); setTimeout(() => { el.classList.add('hidden'); $('f-song').innerHTML = ''; cielo.pausa = false; }, 1000); };
+$('f-close').onclick = () => { const el = $('final'); el.classList.remove('show'); setTimeout(() => { el.classList.add('hidden'); $('f-song').innerHTML = ''; cielo.pausa = false; sonido.tapar(false); }, 1000); };
 $('to-final').onclick = final;
 
 let rollAnim;
@@ -753,14 +755,14 @@ function cuentaAtras(fin){
   let visto = false; try { visto = sessionStorage.getItem('leader') === '1'; sessionStorage.setItem('leader', '1'); } catch {}
   if (reduce || visto) return fin();
   const L = $('leader'), num = $('leader-n'), ring = L.querySelector('.ring');
-  L.classList.remove('gone');
+  L.classList.remove('gone'); sonido.beep(); sonido.proyector(2.4);
   let n = 3, t0 = performance.now(), hecho = false;
   const acabar = () => { if (hecho) return; hecho = true; L.classList.add('gone'); fin(); };
   L.onclick = acabar;
   (function tick(t){
     if (hecho) return;
     const p = (t - t0) / 800;
-    if (p >= 1) { n--; t0 = t; if (n === 0) return acabar(); num.textContent = n; }
+    if (p >= 1) { n--; t0 = t; if (n === 0) return acabar(); num.textContent = n; sonido.beep(); }
     ring.style.setProperty('--p', (Math.min(p,1) * 360) + 'deg');
     requestAnimationFrame(tick);
   })(t0);
@@ -768,7 +770,8 @@ function cuentaAtras(fin){
 $('w-btn').onclick = () => {
   const th = $('theater');
   th.classList.add('open');
-  setTimeout(() => cuentaAtras(() => th.classList.add('gone')), reduce ? 0 : 1500);
+  sonido.init(); sonido.telon();
+  setTimeout(() => cuentaAtras(() => { th.classList.add('gone'); sonido.ding(); sonido.musica(); }), reduce ? 0 : 1500);
 };
 
 /* ---------- guirnalda ---------- */
@@ -827,6 +830,97 @@ for (const [k, id] of [['conejita','bunny'],['zorrito','fox'],['flor','flower'],
   const img = new Image(); img.alt = ''; img.src = DETALLES[k];
   img.onload = () => { const el = $(id); el.innerHTML = ''; el.appendChild(img); };
 }
+
+
+/* ---------- sonido: música de ascensor navideña + efectos (todo sintetizado, sin archivos) ---------- */
+const sonido = (function(){
+  let ac = null, master = null, musica = null, sonando = false, timer = null, siguiente = 0, paso = 0, tapada = false;
+  let mudo = false; try { mudo = localStorage.getItem('adviento-mudo') === '1'; } catch {}
+  const BPM = 100, B = 60 / BPM, f = m => 440 * Math.pow(2, (m - 69) / 12);
+  // Jingle Bells (dominio público) en plan lounge: [nota midi, duración en tiempos]
+  const MEL = [[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+               [65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+               [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+               [65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4]];
+  // un acorde por compás: [bajo, notas]
+  const C = [48,[64,67,71,74]], F = [41,[65,69,72,76]], D7 = [50,[66,69,72,76]], G7 = [43,[65,69,71,74]];
+  const ACOR = [C,C,C,C,F,C,D7,G7,C,C,C,C,F,C,G7,C];
+  const EV = []; // eventos del bucle de 16 compases (64 tiempos)
+  { let t = 0; for (const [n,d] of MEL) { EV.push({t, tipo:'vib', n: n + 12, d}); t += d; } }
+  ACOR.forEach(([b, ns], i) => { const t = i * 4;
+    EV.push({t, tipo:'bajo', n:b, d:1.8}, {t:t+2, tipo:'bajo', n:b+7, d:1.8});
+    for (const k of [0.66, 2.66]) EV.push({t:t+k, tipo:'piano', ns, d:.9}); // acordes a contratiempo con swing
+    for (let k = 0; k < 4; k++) EV.push({t:t+k, tipo:'plato', d:.1}, {t:t+k+.66, tipo:'plato', d:.05});
+  });
+  EV.sort((a,b) => a.t - b.t);
+  const LARGO = 64;
+
+  function init(){
+    if (ac) { ac.resume?.(); return; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} // iPhone: que suene aunque esté en silencio
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = mudo ? 0 : 1; master.connect(ac.destination);
+    musica = ac.createGain(); musica.gain.value = 0; musica.connect(master);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) ac.suspend(); else ac.resume(); });
+  }
+  let ruidoBuf = null;
+  function ruido(){ if (ruidoBuf) return ruidoBuf; ruidoBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = ruidoBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return ruidoBuf; }
+  function env(g, t, a, peak, dec){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); }
+  function tono(freq, t, dur, vol, tipo, dest){
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = tipo || 'sine'; o.frequency.value = freq;
+    env(g, t, .01, vol, dur); o.connect(g); g.connect(dest || master); o.start(t); o.stop(t + dur + .05);
+  }
+  function tocar(e, t){
+    if (e.tipo === 'vib') { // vibráfono: seno + armónico con trémolo
+      const d = e.d * B + .6, g = ac.createGain(), tr = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+      lfo.frequency.value = 5.5; lg.gain.value = .25; lfo.connect(lg); lg.connect(tr.gain); tr.gain.value = .75;
+      for (const [m, v] of [[1, .16], [4, .025]]) { const o = ac.createOscillator(); o.frequency.value = f(e.n) * m; const og = ac.createGain(); og.gain.value = v; o.connect(og); og.connect(g); o.start(t); o.stop(t + d); }
+      env(g, t, .005, 1, d); g.connect(tr); tr.connect(musica); lfo.start(t); lfo.stop(t + d);
+    } else if (e.tipo === 'piano') { for (const n of e.ns) tono(f(n), t, e.d * B, .028, 'triangle', musica); }
+    else if (e.tipo === 'bajo') { tono(f(e.n), t, e.d * B, .14, 'sine', musica); }
+    else if (e.tipo === 'plato') {
+      const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = ruido(); hp.type = 'highpass'; hp.frequency.value = 7000; env(g, t, .002, e.d > .07 ? .03 : .015, .08);
+      s.connect(hp); hp.connect(g); g.connect(musica); s.start(t, Math.random() * .5); s.stop(t + .15);
+    }
+  }
+  function programar(){
+    while (siguiente < ac.currentTime + .4) {
+      const vuelta = Math.floor(paso / EV.length), e = EV[paso % EV.length];
+      const t0 = siguiente, tEv = musica._inicio + (vuelta * LARGO + e.t) * B;
+      if (tEv >= ac.currentTime - .02) tocar(e, Math.max(tEv, ac.currentTime));
+      paso++; const sig = EV[paso % EV.length], vSig = Math.floor(paso / EV.length);
+      siguiente = musica._inicio + (vSig * LARGO + sig.t) * B; if (siguiente <= t0) siguiente = t0 + .001;
+    }
+  }
+  function fundido(v, seg){ const t = ac.currentTime; musica.gain.cancelScheduledValues(t); musica.gain.setValueAtTime(musica.gain.value, t); musica.gain.linearRampToValueAtTime(v, t + seg); }
+  return {
+    init,
+    musica(){ if (!ac || sonando) return; sonando = true; paso = 0; musica._inicio = ac.currentTime + .1; siguiente = musica._inicio;
+      timer = setInterval(programar, 100); programar(); if (!tapada) fundido(.55, 2.5); },
+    tapar(si){ tapada = si; if (!ac || !sonando) return; fundido(si ? 0 : .55, si ? .4 : 2); },
+    telon(){ if (!ac) return; const t = ac.currentTime; // ¡fsssh! del telón + destellos
+      const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = ruido(); s.loop = true; bp.type = 'bandpass'; bp.Q.value = .8;
+      bp.frequency.setValueAtTime(300, t); bp.frequency.exponentialRampToValueAtTime(2200, t + .7); bp.frequency.exponentialRampToValueAtTime(500, t + 1.6);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.35, t + .35); g.gain.exponentialRampToValueAtTime(.001, t + 1.7);
+      s.connect(bp); bp.connect(g); g.connect(master); s.start(t); s.stop(t + 1.8);
+      [72, 76, 79, 84, 88, 91].forEach((n, i) => tono(f(n), t + .5 + i * .07, 1.2, .05, 'sine'));
+    },
+    beep(){ if (!ac) return; tono(1000, ac.currentTime, .18, .12, 'sine'); },
+    proyector(seg){ if (!ac) return; const t = ac.currentTime; // traqueteo del proyector
+      for (let k = 0; k < seg * 18; k++) { const s = ac.createBufferSource(), g = ac.createGain(), bp = ac.createBiquadFilter(), tk = t + k / 18;
+        s.buffer = ruido(); bp.type = 'bandpass'; bp.frequency.value = 1800; env(g, tk, .001, .05, .025); s.connect(bp); bp.connect(g); g.connect(master); s.start(tk, Math.random() * .5); s.stop(tk + .04); } },
+    ding(){ if (!ac) return; const t = ac.currentTime; [60, 64, 67, 72].forEach((n, i) => tono(f(n), t + i * .03, 1.6, .06, 'triangle')); },
+    mudo(){ return mudo; },
+    alternar(){ mudo = !mudo; try { localStorage.setItem('adviento-mudo', mudo ? '1' : '0'); } catch {}
+      if (master) { const t = ac.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(mudo ? 0 : 1, t + .3); }
+      return mudo; }
+  };
+})();
+$('mute').onclick = () => { sonido.init(); const m = sonido.alternar(); $('mute').textContent = m ? '🔇' : '🔈'; $('mute').setAttribute('aria-label', m ? 'Activar sonido' : 'Silenciar'); };
+$('mute').textContent = sonido.mudo() ? '🔇' : '🔈';
 
 /* ---------- arranque ---------- */
 document.title = CONFIG.titulo;
