@@ -594,6 +594,50 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .uv-fin{font:italic 500 clamp(26px,8vw,36px)/1.2 Fraunces,serif;color:#fff1b8;margin-top:22px;opacity:0;transition:opacity 1s}
 .uv-fin.on{opacity:1}
 
+/* preestreno: la entrada dorada se agrieta y se rompe en pedazos */
+.pre .grietas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden;border-radius:12px}
+.pre .grietas path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.pre .grietas .o{stroke:rgba(60,10,20,.55);stroke-width:2.6}
+.pre .grietas .b{stroke:#fffaf0;stroke-width:1.1}
+.pre.g2 .grietas .b{stroke:#fff6c9;filter:drop-shadow(0 0 3px #ffd77a) drop-shadow(0 0 8px #ffb84a)}
+.pre.g2{box-shadow:0 0 0 2px #fff1b8,0 0 50px rgba(255,200,110,.85)}
+.pre.tiembla{animation:tiembla .32s cubic-bezier(.3,.1,.3,1)}
+@keyframes tiembla{20%{transform:translate(-5px,2px) rotate(-1deg)}45%{transform:translate(4px,-2px) rotate(.8deg)}70%{transform:translate(-2px,1px)}}
+.pre-pista{position:absolute;left:0;right:0;top:calc(100% + 10px);font:600 12px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);opacity:0;transition:opacity .3s;pointer-events:none}
+.pre.g1 .pre-pista,.pre.g2 .pre-pista{opacity:.9}
+.trozo{position:fixed;z-index:46;margin:0;pointer-events:none;will-change:transform,opacity}
+.destello{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#fff 0,rgba(255,236,190,.9) 12%,rgba(255,200,120,.35) 32%,transparent 60%)}
+/* 1 de diciembre: une las estrellas */
+.capa.cielo1{background:radial-gradient(130% 90% at 50% 100%,#1d2a5c,#070a1c 60%,#03040c);color:#fff;padding:0;display:block;overflow:hidden}
+.c1-fondo{position:absolute;inset:0}
+.c1-fondo i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:titila var(--t) ease-in-out infinite alternate}
+@keyframes titila{from{opacity:.15}to{opacity:.85}}
+.c1-cab{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 26px);text-align:center;padding:0 20px}
+.c1-cab small{display:block;font:700 10px Figtree,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
+.c1-cab b{display:block;font:italic 500 clamp(26px,8vw,36px)/1.1 Fraunces,serif;margin-top:8px}
+.c1-cab span{display:block;font-size:13px;opacity:.65;margin-top:8px}
+.c1-svg{position:absolute;left:50%;top:52%;width:min(92vw,460px);height:min(92vw,460px);transform:translate(-50%,-50%);overflow:visible}
+.c1-svg .ln{fill:none;stroke:#f3dca3;stroke-width:.6;stroke-linecap:round;filter:drop-shadow(0 0 1.6px #f3dca3)}
+.c1-svg .st{fill:#fff;transition:r .3s}
+.c1-svg .halo{fill:#f3dca3;opacity:0}
+.c1-svg .sig .halo{animation:halo 1.1s ease-in-out infinite}
+.c1-svg .ok .st{fill:#ffe7a8}
+.c1-svg .ok .halo{opacity:.25}
+@keyframes halo{0%,100%{opacity:.05;transform:scale(.6)}50%{opacity:.5;transform:scale(1.25)}}
+.c1-svg g.e{transform-box:fill-box;transform-origin:center;cursor:pointer}
+.c1-svg .halo{transform-box:fill-box;transform-origin:center}
+.c1-svg .corazon{fill:#ff6b8a;opacity:0;transition:opacity 1.6s;filter:drop-shadow(0 0 6px #ff6b8a)}
+.capa.cielo1.lleno .corazon{opacity:.28}
+.c1-rec{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 34px);text-align:center;font:italic 400 clamp(19px,5.6vw,24px)/1.35 Fraunces,serif;color:#f3dca3;min-height:64px}
+.c1-rec span{display:inline-block;animation:sube .6s var(--ease) both}
+.c1-fin{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 30px);text-align:center;padding:0 22px;opacity:0;transition:opacity 1s;pointer-events:none}
+.capa.cielo1.lleno .c1-fin{opacity:1;pointer-events:auto}
+.capa.cielo1.lleno .c1-rec{opacity:0}
+.c1-fin p{font:italic 500 clamp(21px,6vw,27px)/1.35 Fraunces,serif;margin:0 0 6px}
+.c1-fin small{display:block;font-size:14px;opacity:.75;margin-bottom:16px}
+.c1-saltar{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px);border:0;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);border-radius:999px;padding:7px 13px;font:600 12px Figtree,sans-serif;cursor:pointer;z-index:2}
+.fugaz{position:absolute;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;transform:rotate(-24deg);opacity:0}
+
 /* día 11: bug */
 .bug{position:fixed;inset:0;z-index:55;display:grid;place-items:center;text-align:center;color:#fff;background:rgba(8,4,12,.86);opacity:0;transition:opacity .15s;padding:24px}
 .bug.on{opacity:1}.bug.gone{display:none}
@@ -995,6 +1039,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   <div class="msg" id="s-msg"></div>
   <div id="s-extra"></div>
   <button class="btn rejugar hidden" id="rejugar">🎮 Volver a jugar el bug del día 11</button>
+  <button class="btn rejugar hidden" id="rejugar1">✨ Volver a unir las estrellas</button>
   <div class="tkz" id="s-tk"></div>
   <div class="song" id="s-song"></div>
   <div class="song yt-wrap off" id="yt-wrap"><div id="yt"></div></div>
@@ -1434,6 +1479,112 @@ $('flower').onclick = () => {
 let press;
 $('title').addEventListener('pointerdown', () => { press = setTimeout(() => { secreto('telon'); telon(false); }, 500); });
 ['pointerup','pointerleave','pointercancel'].forEach(ev => $('title').addEventListener(ev, () => clearTimeout(press)));
+
+/* ---------- preestreno: la entrada se agrieta y se rompe ---------- */
+function grieta(cx, cy, n){
+  // rayos dentados que salen del punto tocado (coordenadas en % de la entrada)
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * .6; let x = cx, y = cy; d += `M${x} ${y}`;
+    const pasos = 3 + (Math.random() * 3 | 0), largo = 14 + Math.random() * 26;
+    for (let k = 0; k < pasos; k++) { const aa = a + (Math.random() - .5) * .9; x += Math.cos(aa) * largo / pasos * 2.4; y += Math.sin(aa) * largo / pasos * 3.4; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+    if (Math.random() < .6) { const ab = a + (Math.random() < .5 ? .8 : -.8); d += ` M${x.toFixed(1)} ${y.toFixed(1)} l${(Math.cos(ab) * 12).toFixed(1)} ${(Math.sin(ab) * 18).toFixed(1)}`; }
+  }
+  return d;
+}
+function romperPre(e){
+  const pre = $('pre'), r = pre.getBoundingClientRect();
+  if (romperPre.rompiendo) return;
+  const cx = e && e.clientX ? (e.clientX - r.left) / r.width * 100 : 50, cy = e && e.clientY ? (e.clientY - r.top) / r.height * 100 : 50;
+  let sv = pre.querySelector('.grietas');
+  if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'grietas'); sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none'); pre.appendChild(sv);
+    const p = document.createElement('span'); p.className = 'pre-pista'; pre.appendChild(p); }
+  const golpes = (romperPre.n = (romperPre.n || 0) + 1);
+  const yaVista = abiertas.has(0);
+  pre.classList.remove('tiembla'); void pre.offsetWidth; pre.classList.add('tiembla'); navigator.vibrate?.(golpes * 25);
+  if (golpes < 3 && !yaVista) {
+    const d = grieta(cx, cy, golpes === 1 ? 5 : 8);
+    sv.insertAdjacentHTML('beforeend', `<path class="o" d="${d}"/><path class="b" d="${d}"/>`);
+    pre.classList.add('g' + golpes); sonido.cristal(golpes);
+    pre.querySelector('.pre-pista').textContent = golpes === 1 ? 'Sigue… se está rompiendo' : 'Una vez más, fuerte';
+    burst(e?.clientX || r.left + r.width / 2, e?.clientY || r.top + r.height / 2, {n:8, html:['✦','·'], spread:40});
+    return;
+  }
+  // se rompe: la entrada se parte en trozos que caen y deja pasar la luz
+  romperPre.rompiendo = true; romperPre.n = 0; sonido.cristal(3);
+  const X = r.left + r.width * cx / 100, Y = r.top + r.height * cy / 100;
+  const angs = []; for (let a = 0; a < 360; a += 22 + Math.random() * 20) angs.push(a); angs.push(360);
+  if (!reduce) for (let i = 0; i < angs.length - 1; i++) {
+    const a1 = angs[i] * Math.PI / 180, a2 = angs[i + 1] * Math.PI / 180, am = (a1 + a2) / 2, R = 400;
+    const pt = a => `${(cx + Math.cos(a) * R).toFixed(1)}% ${(cy + Math.sin(a) * R).toFixed(1)}%`;
+    const t = pre.cloneNode(true); t.removeAttribute('id'); t.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    t.classList.remove('nueva', 'tiembla', 'g1', 'g2'); t.classList.add('trozo'); t.setAttribute('aria-hidden', 'true');
+    t.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;clip-path:polygon(${cx}% ${cy}%,${pt(a1)},${pt(am)},${pt(a2)})`;
+    document.body.appendChild(t);
+    const dx = Math.cos(am) * (60 + Math.random() * 90), dy = Math.sin(am) * (40 + Math.random() * 60), rot = (Math.random() - .5) * 140;
+    t.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy - 30}px) rotate(${rot / 2}deg)`,opacity:1,offset:.3},{transform:`translate(${dx * 1.6}px,${innerHeight * .9}px) rotate(${rot}deg)`,opacity:0}],
+      {duration:1500 + Math.random() * 500, easing:'cubic-bezier(.3,.1,.7,1)'}).onfinish = () => t.remove();
+  }
+  pre.style.visibility = 'hidden';
+  const f = document.createElement('div'); f.className = 'destello'; f.style.setProperty('--x', X + 'px'); f.style.setProperty('--y', Y + 'px'); document.body.appendChild(f);
+  f.animate([{opacity:0},{opacity:1,offset:.25},{opacity:0}], {duration:1100, easing:'ease-out'}).onfinish = () => f.remove();
+  burst(X, Y, {n:36, html:['✦','♥','✧','·'], spread:200, dur:1400}); burst(X, Y, {n:24, spread:160});
+  setTimeout(() => {
+    sv.remove(); pre.querySelector('.pre-pista')?.remove(); pre.classList.remove('g1', 'g2'); romperPre.rompiendo = false;
+    abrir(0, pre); setTimeout(() => pre.style.visibility = '', 1600);
+  }, reduce ? 0 : 650);
+}
+
+/* ---------- 1 de diciembre: une las estrellas (el corazón de 249 días) ---------- */
+const RECUERDOS1 = [
+  "27 de marzo, un «Holii»",
+  "«por aquí los stickers me van mejor» JAKSJ",
+  "¿has escuchado «Forever Young»?",
+  "y me hablaste de «Mrs Magic»",
+  "«las canciones nostálgicas me roban el alma»",
+  "«es la típica que sonaría en un sueño»",
+  "todo lo que sea de Miffy 🐰",
+  "y desde entonces, cada día un poquito más",
+  "249 días después…",
+  "1 de diciembre, hoy, aquí"
+];
+function estrellas(fin){
+  const N = RECUERDOS1.length;
+  // puntos del corazón (curva clásica), empezando arriba en el centro y dando la vuelta
+  const P = [[50,30],[63,15],[81,16],[91,33],[80,56],[50,86],[20,56],[9,33],[19,16],[37,15]];
+  const curva = P.map(p => p.join(',')).join(' ');
+  const fondo = Array.from({length:90}, () => `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;--t:${1 + Math.random() * 3}s;opacity:${Math.random()}"></i>`).join('');
+  const c = capa('cielo1', `<div class="c1-fondo">${fondo}<span class="fugaz"></span></div>
+    <button class="c1-saltar">Saltar</button>
+    <div class="c1-cab"><small>Escena 1 · 1 de diciembre</small><b>Une las estrellas</b><span>Toca la estrella que brilla, cada una guarda algo nuestro</span></div>
+    <svg class="c1-svg" viewBox="0 0 100 100"><polygon class="corazon" points="${curva}"/><path class="ln" d=""/>
+      ${P.map(([x, y], i) => `<g class="e${i === 0 ? ' sig' : ''}" data-i="${i}"><circle class="halo" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="5"/><circle class="st" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="1.5"/><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="8" fill="transparent"/></g>`).join('')}
+    </svg>
+    <div class="c1-rec"></div>
+    <div class="c1-fin"><p>249 días uniendo puntos, y todos llevan a ti</p><small>Hoy empieza tu calendario, Amor 🫶🏼</small><button class="cta">Abrir la escena 1</button></div>`);
+  let k = 0, d = '', hecho = false;
+  const ln = c.querySelector('.ln'), rec = c.querySelector('.c1-rec'), gs = [...c.querySelectorAll('g.e')];
+  const salir = () => { if (hecho) return; hecho = true; quitar(c); fin(); };
+  c.querySelector('.c1-saltar').onclick = salir; c.querySelector('.cta').onclick = salir;
+  const fugaz = c.querySelector('.fugaz');
+  if (!reduce) fugaz.animate([{opacity:0,transform:'translate(110vw,5vh) rotate(-24deg)'},{opacity:1,offset:.2},{opacity:0,transform:'translate(-30vw,45vh) rotate(-24deg)'}], {duration:1600, delay:1200, iterations:Infinity, iterationStart:0, endDelay:0});
+  gs.forEach(g => g.addEventListener('click', () => {
+    const i = +g.dataset.i; if (i !== k) { g.animate([{transform:'translateX(0)'},{transform:'translateX(-1px)'},{transform:'translateX(1px)'},{transform:'none'}], {duration:240}); return; }
+    g.classList.remove('sig'); g.classList.add('ok'); sonido.nota(k); navigator.vibrate?.(10);
+    d += (k ? ' L' : 'M') + P[k][0].toFixed(2) + ' ' + P[k][1].toFixed(2); ln.setAttribute('d', d);
+    const [x, y] = centro(g.querySelector('.st')); burst(x, y, {n:10, html:['✦','·'], spread:40});
+    rec.innerHTML = ''; const s = document.createElement('span'); s.textContent = RECUERDOS1[k]; rec.appendChild(s);
+    k++;
+    if (k < N) { gs[k].classList.add('sig'); return; }
+    // se cierra el corazón
+    setTimeout(() => {
+      d += ' Z'; ln.setAttribute('d', d); c.classList.add('lleno'); sonido.ding();
+      const [hx, hy] = centro(c.querySelector('.c1-svg')); burst(hx, hy, {n:40, html:['♥','♡','✦'], spread:220, dur:1600});
+      c.querySelector('.c1-cab span').textContent = '';
+    }, 900);
+  }));
+}
+
 // 7. Claqueta: toca la claqueta de cualquier escena
 $('clap').onclick = () => { const c = $('clap'); c.classList.remove('snap'); void c.offsetWidth; c.classList.add('snap'); secreto('accion'); };
 /* ---------- easter eggs especiales: 1 y 7 de diciembre + temporada 2 ---------- */
@@ -1762,6 +1913,7 @@ function pintar(){
 
 function abrir(n, btn){
   if (!disponible(n)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); toast(n > 24 ? `💿 Este track sale el ${fechaTxt(n)[3]}` : `🎟 Esta escena se estrena el ${n} de diciembre`); return; }
+  if (n === 1 && !abiertas.has(1) && !abrir.est1) { abrir.est1 = true; estrellas(() => abrir(1, btn)); return; } // easter egg: el 1 de diciembre se une un corazón de estrellas
   const d = DIAS.find(x => x.dia === n) || {dia:n};
   const nueva = !abiertas.has(n);
   btn.classList.add('opening'); const [x,y] = centro(btn); burst(x, y);
@@ -1774,7 +1926,7 @@ function abrir(n, btn){
   else if (n > 24) { sonido.telon(); setTimeout(() => mostrar(d, nueva), reduce ? 0 : 1250); } // el precinto se rompe y el CD sale girando
   else setTimeout(() => mostrar(d, nueva), reduce ? 0 : 520);
 }
-$('pre').onclick = () => abrir(0, $('pre'));
+$('pre').onclick = e => romperPre(e); // easter egg: la entrada se rompe al abrirla
 
 // entrada de cine solo para el preestreno: focos, la entrada se rompe y sale un corazón
 function entradaPre(fin){
@@ -1816,7 +1968,7 @@ function mostrar(d, nueva){
   $('yt-wrap').classList.toggle('off', !usaYt);
   $('sp-full').classList.add('hidden'); if (usaYt) $('sp-full').href = 'https://open.spotify.com/track/' + ytId(d.cancion).id.split(':')[2];
   $('s-stk').innerHTML = pegatina(d.tema);
-  $('rejugar').classList.toggle('hidden', d.dia !== 11);
+  $('rejugar').classList.toggle('hidden', d.dia !== 11); $('rejugar1').classList.toggle('hidden', d.dia !== 1);
   const cas = document.createElement('div'); cas.className = 'cassette';
   cas.innerHTML = `<i></i><span>Nuestra playlist · ${pre ? 'Pista oculta' : s2 ? `Track ${track(d.dia)} · ${E[0]}` : 'Lado A · Pista ' + d.dia}</span><i></i>`;
   $('s-song').prepend(cas);
@@ -2119,6 +2271,11 @@ const sonido = (function(){
     },
     beep(){ if (!ac) return; tono(1000, ac.currentTime, .18, .12, 'sine'); },
     campana(){ if (!ac) return; const t = ac.currentTime; tono(f(57), t, 2.4, .12, 'sine'); tono(f(69), t, 1.6, .05, 'sine'); tono(f(76), t, .9, .025, 'triangle'); },
+    cristal(fuerza){ if (!ac) return; const t = ac.currentTime; // crac del cristal; 3 = se rompe del todo
+      const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruido(); hp.type = 'highpass'; hp.frequency.value = 2500;
+      env(g, t, .002, fuerza > 2 ? .5 : .22, fuerza > 2 ? .5 : .12); s.connect(hp); hp.connect(g); g.connect(master); s.start(t); s.stop(t + .6);
+      for (let k = 0; k < (fuerza > 2 ? 9 : 3); k++) tono(2400 + Math.random() * 3000, t + Math.random() * (fuerza > 2 ? .5 : .1), .25, .025, 'sine'); },
+    nota(k){ if (!ac) return; tono(f([72, 74, 76, 79, 81, 84, 86, 88, 91][k % 9]), ac.currentTime, 1.4, .07, 'sine'); },
     pop(){ if (!ac) return; tono(480 + Math.random() * 260, ac.currentTime, .07, .08, 'triangle'); },
     proyector(seg){ if (!ac) return; const t = ac.currentTime; // traqueteo del proyector
       for (let k = 0; k < seg * 18; k++) { const s = ac.createBufferSource(), g = ac.createGain(), bp = ac.createBiquadFilter(), tk = t + k / 18;
@@ -2449,6 +2606,7 @@ function empezar11(d, nueva){
   if (v && yt.ok) { $('sheet').classList.remove('hidden'); sonarSp(yt.p, v); }
   mostrar(d, nueva);
 }
+$('rejugar1').onclick = () => estrellas(() => {});
 $('rejugar').onclick = () => {
   const d = DIAS.find(x => x.dia === 11);
   $('bg').classList.remove('show'); $('sheet').classList.remove('show'); callar(); sonido.tapar(true);
