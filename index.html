@@ -594,19 +594,30 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .uv-fin{font:italic 500 clamp(26px,8vw,36px)/1.2 Fraunces,serif;color:#fff1b8;margin-top:22px;opacity:0;transition:opacity 1s}
 .uv-fin.on{opacity:1}
 
-/* preestreno: la entrada dorada se agrieta y se rompe en pedazos */
-.pre .grietas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden;border-radius:12px}
-.pre .grietas path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.pre .grietas .o{stroke:rgba(60,10,20,.55);stroke-width:2.6}
-.pre .grietas .b{stroke:#fffaf0;stroke-width:1.1}
-.pre.g2 .grietas .b{stroke:#fff6c9;filter:drop-shadow(0 0 3px #ffd77a) drop-shadow(0 0 8px #ffb84a)}
-.pre.g2{box-shadow:0 0 0 2px #fff1b8,0 0 50px rgba(255,200,110,.85)}
-.pre.tiembla{animation:tiembla .32s cubic-bezier(.3,.1,.3,1)}
-@keyframes tiembla{20%{transform:translate(-5px,2px) rotate(-1deg)}45%{transform:translate(4px,-2px) rotate(.8deg)}70%{transform:translate(-2px,1px)}}
-.pre-pista{position:absolute;left:0;right:0;top:calc(100% + 10px);font:600 12px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);opacity:0;transition:opacity .3s;pointer-events:none}
-.pre.g1 .pre-pista,.pre.g2 .pre-pista{opacity:.9}
-.trozo{position:fixed;z-index:46;margin:0;pointer-events:none;will-change:transform,opacity}
-.destello{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#fff 0,rgba(255,236,190,.9) 12%,rgba(255,200,120,.35) 32%,transparent 60%)}
+/* preestreno: el portero rasga la entrada por la línea de puntos y el talón cae */
+.pre.rota .pre-l{visibility:hidden}
+.pre.rota{filter:drop-shadow(0 10px 18px rgba(216,178,106,.22));box-shadow:none}
+.pre-sello{position:absolute;right:3px;top:50%;transform:translateY(-50%) rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;background:rgba(255,247,232,.55);
+  font:800 8.5px Figtree,sans-serif;letter-spacing:.14em;color:#c8243a;border:2px solid #c8243a;border-radius:5px;padding:3px 4px}
+.pre.rota .pre-sello{opacity:.78;transform:translateY(-50%) rotate(-14deg) scale(1)}
+.pre.sellando .pre-sello{transition:transform .32s cubic-bezier(.3,1.6,.5,1) .55s,opacity .2s .55s}
+.pre.tiron{animation:tiron .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tiron{30%{transform:translateX(9px) rotate(.6deg)}}
+.talon{position:fixed;z-index:46;margin:0;pointer-events:none;will-change:transform}
+/* 1 de diciembre: intro a oscuras con el astronauta iluminado */
+.capa.intro1{display:block;padding:0;cursor:pointer;
+  background:radial-gradient(circle at var(--x) var(--y),transparent 0 42px,rgba(4,4,10,.7) 60px,rgba(3,3,8,.97) 120px)}
+.i1-haz{position:absolute;left:calc(var(--x) - 90px);top:0;width:180px;height:calc(var(--y) + 30px);pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,244,214,0),rgba(255,236,190,.22));clip-path:polygon(44% 0,56% 0,82% 100%,18% 100%);filter:blur(2px);animation:haz 3s ease-in-out infinite alternate}
+@keyframes haz{from{opacity:.65}to{opacity:1}}
+.i1-txt{position:absolute;left:22px;right:22px;top:calc(var(--y) + 80px);text-align:center;color:#fff7e8;font:italic 400 clamp(20px,5.8vw,25px)/1.4 Fraunces,serif;text-shadow:0 2px 14px #000}
+.i1-txt span{display:inline-block;animation:sube .7s var(--ease) both}
+.i1-txt.arriba{top:auto;bottom:calc(100% - var(--y) + 80px)}
+.i1-mas{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);text-align:center;font:600 12px Figtree,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,247,232,.55);animation:titila 1.2s ease-in-out infinite alternate}
+.clauer.luz{animation:none;transform:rotate(0)}
+.clauer.luz svg{filter:drop-shadow(0 0 6px #fff1b8) drop-shadow(0 0 18px rgba(255,220,140,.9))}
+.clauer .faro{transition:fill .4s}
+.clauer.luz .faro{fill:#fff6c9;filter:drop-shadow(0 0 4px #ffe27a)}
 /* 1 de diciembre: une las estrellas */
 .capa.cielo1{background:radial-gradient(130% 90% at 50% 100%,#1d2a5c,#070a1c 60%,#03040c);color:#fff;padding:0;display:block;overflow:hidden}
 .c1-fondo{position:absolute;inset:0}
@@ -978,7 +989,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   <button class="pre hidden" id="pre" aria-label="Preestreno del 30 de noviembre">
     <span class="pre-l">Escena 0</span>
     <span class="pre-c"><small>Preestreno exclusivo</small><b>Solo para Martina</b><em id="pre-em">30 de noviembre</em></span>
-    <span class="pre-r">♥</span>
+    <span class="pre-r">♥</span><span class="pre-sello">VISTA ♥</span>
   </button>
 
   <div class="stage">
@@ -1480,59 +1491,59 @@ let press;
 $('title').addEventListener('pointerdown', () => { press = setTimeout(() => { secreto('telon'); telon(false); }, 500); });
 ['pointerup','pointerleave','pointercancel'].forEach(ev => $('title').addEventListener(ev, () => clearTimeout(press)));
 
-/* ---------- preestreno: la entrada se agrieta y se rompe ---------- */
-function grieta(cx, cy, n){
-  // rayos dentados que salen del punto tocado (coordenadas en % de la entrada)
-  let d = '';
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + Math.random() * .6; let x = cx, y = cy; d += `M${x} ${y}`;
-    const pasos = 3 + (Math.random() * 3 | 0), largo = 14 + Math.random() * 26;
-    for (let k = 0; k < pasos; k++) { const aa = a + (Math.random() - .5) * .9; x += Math.cos(aa) * largo / pasos * 2.4; y += Math.sin(aa) * largo / pasos * 3.4; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
-    if (Math.random() < .6) { const ab = a + (Math.random() < .5 ? .8 : -.8); d += ` M${x.toFixed(1)} ${y.toFixed(1)} l${(Math.cos(ab) * 12).toFixed(1)} ${(Math.sin(ab) * 18).toFixed(1)}`; }
-  }
-  return d;
+/* ---------- preestreno: el portero rasga la entrada ---------- */
+// borde rasgado (zigzag) justo en la línea de puntos del talón
+function bordeRoto(pre){
+  const w = pre.querySelector('.pre-l').offsetWidth, h = pre.offsetHeight;
+  if (!bordeRoto.z) { bordeRoto.z = []; for (let y = 0; y <= 100; y += 7 + Math.random() * 5) bordeRoto.z.push([(Math.random() - .5) * 5, Math.min(100, y)]); bordeRoto.z.push([0, 100]); }
+  return { w, h, pts: bordeRoto.z.map(([dx, y]) => `${(w + dx).toFixed(1)}px ${y.toFixed(1)}%`) };
 }
-function romperPre(e){
-  const pre = $('pre'), r = pre.getBoundingClientRect();
-  if (romperPre.rompiendo) return;
-  const cx = e && e.clientX ? (e.clientX - r.left) / r.width * 100 : 50, cy = e && e.clientY ? (e.clientY - r.top) / r.height * 100 : 50;
-  let sv = pre.querySelector('.grietas');
-  if (!sv) { sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'grietas'); sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none'); pre.appendChild(sv);
-    const p = document.createElement('span'); p.className = 'pre-pista'; pre.appendChild(p); }
-  const golpes = (romperPre.n = (romperPre.n || 0) + 1);
-  const yaVista = abiertas.has(0);
-  pre.classList.remove('tiembla'); void pre.offsetWidth; pre.classList.add('tiembla'); navigator.vibrate?.(golpes * 25);
-  if (golpes < 3 && !yaVista) {
-    const d = grieta(cx, cy, golpes === 1 ? 5 : 8);
-    sv.insertAdjacentHTML('beforeend', `<path class="o" d="${d}"/><path class="b" d="${d}"/>`);
-    pre.classList.add('g' + golpes); sonido.cristal(golpes);
-    pre.querySelector('.pre-pista').textContent = golpes === 1 ? 'Sigue… se está rompiendo' : 'Una vez más, fuerte';
-    burst(e?.clientX || r.left + r.width / 2, e?.clientY || r.top + r.height / 2, {n:8, html:['✦','·'], spread:40});
-    return;
-  }
-  // se rompe: la entrada se parte en trozos que caen y deja pasar la luz
-  romperPre.rompiendo = true; romperPre.n = 0; sonido.cristal(3);
-  const X = r.left + r.width * cx / 100, Y = r.top + r.height * cy / 100;
-  const angs = []; for (let a = 0; a < 360; a += 22 + Math.random() * 20) angs.push(a); angs.push(360);
-  if (!reduce) for (let i = 0; i < angs.length - 1; i++) {
-    const a1 = angs[i] * Math.PI / 180, a2 = angs[i + 1] * Math.PI / 180, am = (a1 + a2) / 2, R = 400;
-    const pt = a => `${(cx + Math.cos(a) * R).toFixed(1)}% ${(cy + Math.sin(a) * R).toFixed(1)}%`;
-    const t = pre.cloneNode(true); t.removeAttribute('id'); t.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
-    t.classList.remove('nueva', 'tiembla', 'g1', 'g2'); t.classList.add('trozo'); t.setAttribute('aria-hidden', 'true');
-    t.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;clip-path:polygon(${cx}% ${cy}%,${pt(a1)},${pt(am)},${pt(a2)})`;
-    document.body.appendChild(t);
-    const dx = Math.cos(am) * (60 + Math.random() * 90), dy = Math.sin(am) * (40 + Math.random() * 60), rot = (Math.random() - .5) * 140;
-    t.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy - 30}px) rotate(${rot / 2}deg)`,opacity:1,offset:.3},{transform:`translate(${dx * 1.6}px,${innerHeight * .9}px) rotate(${rot}deg)`,opacity:0}],
-      {duration:1500 + Math.random() * 500, easing:'cubic-bezier(.3,.1,.7,1)'}).onfinish = () => t.remove();
-  }
-  pre.style.visibility = 'hidden';
-  const f = document.createElement('div'); f.className = 'destello'; f.style.setProperty('--x', X + 'px'); f.style.setProperty('--y', Y + 'px'); document.body.appendChild(f);
-  f.animate([{opacity:0},{opacity:1,offset:.25},{opacity:0}], {duration:1100, easing:'ease-out'}).onfinish = () => f.remove();
-  burst(X, Y, {n:36, html:['✦','♥','✧','·'], spread:200, dur:1400}); burst(X, Y, {n:24, spread:160});
-  setTimeout(() => {
-    sv.remove(); pre.querySelector('.pre-pista')?.remove(); pre.classList.remove('g1', 'g2'); romperPre.rompiendo = false;
-    abrir(0, pre); setTimeout(() => pre.style.visibility = '', 1600);
-  }, reduce ? 0 : 650);
+function marcarRota(){ const pre = $('pre'); if (!abiertas.has(0) || pre.classList.contains('hidden')) { pre.classList.remove('rota'); pre.style.clipPath = ''; return; }
+  const { pts } = bordeRoto(pre); pre.classList.add('rota'); pre.style.clipPath = `polygon(${pts.join(',')},100% 100%,100% 0)`; }
+function romperPre(){
+  const pre = $('pre');
+  if (romperPre.ya) return;
+  if (abiertas.has(0) || reduce) return abrir(0, pre);
+  romperPre.ya = true;
+  const r = pre.getBoundingClientRect(), { pts } = bordeRoto(pre);
+  // el talón: copia de la entrada recortada por la parte izquierda del rasgado
+  const t = pre.cloneNode(true); t.removeAttribute('id'); t.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  t.classList.remove('nueva'); t.classList.add('talon'); t.setAttribute('aria-hidden', 'true');
+  t.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;transform-origin:0 0;clip-path:polygon(0 0,${pts.join(',')},0 100%)`;
+  document.body.appendChild(t);
+  pre.classList.add('sellando', 'tiron', 'rota'); pre.style.clipPath = `polygon(${pts.join(',')},100% 100%,100% 0)`; sonido.rasgar(); navigator.vibrate?.([20, 30, 60]);
+  t.animate([{transform:'none'},{transform:'translate(-6px,4px) rotate(-6deg)',offset:.18},{transform:`translate(-40px,${innerHeight * .25}px) rotate(-38deg)`,offset:.6},{transform:`translate(-70px,${innerHeight}px) rotate(-95deg)`}],
+    {duration:1700, easing:'cubic-bezier(.35,.05,.65,1)'}).onfinish = () => t.remove();
+  burst(r.left + 32, r.top + r.height / 2, {n:14, html:['✦','·','♥'], spread:60});
+  setTimeout(() => { sonido.ding(); pre.classList.remove('tiron'); }, 650);
+  setTimeout(() => { pre.classList.remove('sellando'); romperPre.ya = false; abrir(0, pre); }, 1350);
+}
+
+/* ---------- 1 de diciembre: intro a oscuras, el astronauta se ilumina ---------- */
+const INTRO1 = [
+  "Psst, Amor 👀",
+  "Antes de empezar te cuento un secretito, esta página está llena de secretitos escondidos",
+  "Algunos se tocan, otros hay que mantenerlos pulsados, y otros solo salen ciertos días JAKSJ",
+  "Abajo del todo tienes un contador para ir apuntando los que encuentras",
+  "Y el primero lo tienes justo aquí, toca al astronauta 🫶🏼"
+];
+function intro1(){
+  const cl = $('sheet').querySelector('.clauer'); if (!cl) return;
+  $('sheet').scrollTop = 0;
+  const c = capa('intro1', `<div class="i1-haz"></div><div class="i1-txt"></div><div class="i1-mas">toca para seguir</div>`);
+  const sitio = () => { const [x, y] = centro(cl); c.style.setProperty('--x', x + 'px'); c.style.setProperty('--y', y + 'px'); c.querySelector('.i1-txt').classList.toggle('arriba', y > innerHeight * .6); };
+  sitio(); addEventListener('resize', sitio);
+  cl.classList.add('luz'); sonido.ding();
+  const txt = c.querySelector('.i1-txt'), mas = c.querySelector('.i1-mas'); let k = 0;
+  const pon = () => { txt.innerHTML = ''; const s = document.createElement('span'); s.textContent = INTRO1[k]; txt.appendChild(s); if (k === INTRO1.length - 1) mas.textContent = 'toca al astronauta'; };
+  pon();
+  c.onclick = e => {
+    const [x, y] = centro(cl);
+    if (Math.hypot(e.clientX - x, e.clientY - y) < 50) { cerrarI(); dmReplay(); return; }
+    if (k < INTRO1.length - 1) { k++; pon(); }
+    else cl.animate([{transform:'rotate(0)'},{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'rotate(0)'}], {duration:500});
+  };
+  const cerrarI = () => { removeEventListener('resize', sitio); cl.classList.remove('luz'); quitar(c); };
 }
 
 /* ---------- 1 de diciembre: une las estrellas (el corazón de 249 días) ---------- */
@@ -1648,7 +1659,7 @@ const CLAUER_SVG = `<svg viewBox="0 0 46 78"><g stroke="#2a1d1a" stroke-width="1
   <circle cx="23" cy="7" r="5.5" fill="none" stroke="#b9b9c4" stroke-width="2.4"/><path d="M23 12.5 V22" stroke="#b9b9c4" stroke-width="2" stroke-dasharray="2.4 1.6"/>
   <circle cx="23" cy="44" r="19" fill="#f4f4f7"/><path d="M10 40 Q23 28 36 40 V50 Q23 58 10 50Z" fill="#3a6fd8"/>
   <path d="M14 40 Q20 35 26 37" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-  <rect x="15" y="60" width="16" height="7" rx="2.5" fill="#d1d1da"/><circle cx="37" cy="30" r="3" fill="#ff6b81"/></g></svg>`;
+  <rect x="15" y="60" width="16" height="7" rx="2.5" fill="#d1d1da"/><circle class="faro" cx="37" cy="30" r="3" fill="#ff6b81"/></g></svg>`;
 async function dmReplay(){
   const c = capa('dm', `<button class="x" aria-label="Cerrar">×</button><div class="dm-tel"><div class="dm-pan">
     <div class="dm-head"><span class="dm-av"><i>M</i></span><div><b>Marti</b><small>la noia del clauer</small></div></div>
@@ -1719,6 +1730,7 @@ function extrasDia(d){
   if (d.dia === 1) {
     const c = document.createElement('button'); c.className = 'clauer'; c.setAttribute('aria-label', 'Llavero'); c.innerHTML = CLAUER_SVG;
     c.onclick = e => { e.stopPropagation(); dmReplay(); }; pol.appendChild(c);
+    if (abrir.intro1) { abrir.intro1 = false; setTimeout(intro1, reduce ? 300 : 1400); } // primera vez: intro de los secretitos
   }
   if (d.dia > 24) {
     const b = document.createElement('div'); b.className = 'pc-back';
@@ -1908,12 +1920,13 @@ function pintar(){
     : antes ? (pre ? 'Hoy hay preestreno, solo para ti' : 'El estreno es el 1 de diciembre')
     : quedan ? (quedan === 1 ? '1 escena por ver' : `${quedan} escenas por ver`) : 'Vuelve mañana para la siguiente escena';
   $('to-final').classList.toggle('hidden', !abiertas.has(24));
+  marcarRota();
   pintarCupones();
 }
 
 function abrir(n, btn){
   if (!disponible(n)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); toast(n > 24 ? `💿 Este track sale el ${fechaTxt(n)[3]}` : `🎟 Esta escena se estrena el ${n} de diciembre`); return; }
-  if (n === 1 && !abiertas.has(1) && !abrir.est1) { abrir.est1 = true; estrellas(() => abrir(1, btn)); return; } // easter egg: el 1 de diciembre se une un corazón de estrellas
+  if (n === 1 && !abiertas.has(1) && !abrir.est1) { abrir.est1 = true; estrellas(() => { abrir.intro1 = true; abrir(1, btn); }); return; } // easter egg: el 1 de diciembre se une un corazón de estrellas
   const d = DIAS.find(x => x.dia === n) || {dia:n};
   const nueva = !abiertas.has(n);
   btn.classList.add('opening'); const [x,y] = centro(btn); burst(x, y);
@@ -2271,10 +2284,10 @@ const sonido = (function(){
     },
     beep(){ if (!ac) return; tono(1000, ac.currentTime, .18, .12, 'sine'); },
     campana(){ if (!ac) return; const t = ac.currentTime; tono(f(57), t, 2.4, .12, 'sine'); tono(f(69), t, 1.6, .05, 'sine'); tono(f(76), t, .9, .025, 'triangle'); },
-    cristal(fuerza){ if (!ac) return; const t = ac.currentTime; // crac del cristal; 3 = se rompe del todo
-      const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruido(); hp.type = 'highpass'; hp.frequency.value = 2500;
-      env(g, t, .002, fuerza > 2 ? .5 : .22, fuerza > 2 ? .5 : .12); s.connect(hp); hp.connect(g); g.connect(master); s.start(t); s.stop(t + .6);
-      for (let k = 0; k < (fuerza > 2 ? 9 : 3); k++) tono(2400 + Math.random() * 3000, t + Math.random() * (fuerza > 2 ? .5 : .1), .25, .025, 'sine'); },
+    rasgar(){ if (!ac) return; const t = ac.currentTime; // ¡rrrás! papel rasgándose
+      for (let k = 0; k < 3; k++) { const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(), tk = t + k * .07;
+        s.buffer = ruido(); bp.type = 'bandpass'; bp.Q.value = 1.4; bp.frequency.setValueAtTime(900 + k * 500, tk); bp.frequency.exponentialRampToValueAtTime(3800, tk + .16);
+        env(g, tk, .004, .32, .14); s.connect(bp); bp.connect(g); g.connect(master); s.start(tk, Math.random() * .5); s.stop(tk + .25); } },
     nota(k){ if (!ac) return; tono(f([72, 74, 76, 79, 81, 84, 86, 88, 91][k % 9]), ac.currentTime, 1.4, .07, 'sine'); },
     pop(){ if (!ac) return; tono(480 + Math.random() * 260, ac.currentTime, .07, .08, 'triangle'); },
     proyector(seg){ if (!ac) return; const t = ac.currentTime; // traqueteo del proyector
