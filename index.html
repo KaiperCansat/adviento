@@ -567,6 +567,10 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
 @keyframes bokeh{to{transform:translate(-4%,3%) scale(1.08)}}
 .j-cara{position:absolute;left:50%;bottom:0;width:min(92vw,430px);transform:translateX(-50%);transform-origin:50% 30%}
 .juego.stare .j-cara{animation:zoomCara 12s ease-in forwards}
+.j-lejos{position:absolute;right:4%;bottom:34%;width:16vw;max-width:80px;filter:blur(1.5px) saturate(.9);opacity:.85}
+.j-lejos .pl{animation:pierna .4s ease-in-out infinite alternate;transform-origin:23px 70px}.j-lejos .pr{animation:pierna .4s ease-in-out infinite alternate-reverse;transform-origin:37px 70px}
+.juego.stare .j-lejos{animation:lejos 12s linear forwards}.juego.feliz .j-lejos{display:none}
+@keyframes lejos{to{transform:translateX(70%) scale(.75);opacity:0}}
 @keyframes zoomCara{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.18)}}
 .j-cara svg{display:block;width:100%;height:auto}
 .j-sub{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 150px);margin:0;text-align:center;font:italic 400 clamp(21px,6vw,28px)/1.35 Fraunces,serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
@@ -919,7 +923,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   </svg></div>
   <div class="j-suelo"></div>
   <svg class="j-pav" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g stroke="#2a1d1a" stroke-width="1.4" stroke-linejoin="round">
-    <!-- pabellón verde al fondo, detrás del seto -->
+    <g transform="translate(-150 0)"><!-- pabellón verde al fondo, detrás del seto -->
     <path d="M226 112 H400 V210 H226Z" fill="#5d8d68"/><g stroke="none" fill="#000" opacity=".08"><rect x="240" y="112" width="2" height="98"/><rect x="262" y="112" width="2" height="98"/><rect x="284" y="112" width="2" height="98"/><rect x="306" y="112" width="2" height="98"/><rect x="328" y="112" width="2" height="98"/><rect x="350" y="112" width="2" height="98"/><rect x="372" y="112" width="2" height="98"/></g>
     <path d="M222 106 H404 V114 H222Z" fill="#7aa884"/><path d="M226 112 H400 V210 H226Z" fill="url(#g-sh)" stroke="none"/>
     <text x="366" y="150" text-anchor="middle" fill="#f3e9a6" stroke="none" font-family="Figtree,sans-serif" font-weight="800" font-size="9">pavelló</text>
@@ -934,7 +938,8 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
     <g><path d="M288 260 Q284 200 292 150" fill="none" stroke="#6b5a48" stroke-width="5"/><circle cx="288" cy="124" r="32" fill="#7fb35a"/><circle cx="312" cy="138" r="22" fill="#6aa24c"/><circle cx="268" cy="140" r="20" fill="#8cc066"/><circle cx="288" cy="124" r="32" fill="url(#g-sh)" stroke="none"/></g>
     <g><path d="M384 260 Q380 200 388 154" fill="none" stroke="#6b5a48" stroke-width="5"/><circle cx="386" cy="132" r="28" fill="#7fb35a"/><circle cx="366" cy="146" r="18" fill="#8cc066"/><circle cx="386" cy="132" r="28" fill="url(#g-sh)" stroke="none"/></g>
     <rect x="240" y="120" width="4" height="140" fill="#8b9099"/><path d="M233 120 q9 -12 18 0z" fill="#5b6472"/>
-    <!-- Foment d'Esports -->
+    </g>
+    <g transform="translate(248 0)"><!-- Foment d'Esports -->
     <path d="M-6 150 L36 126 H124 L160 150Z" fill="#b9643c"/><path d="M8 142 H150 M20 134 H138" stroke="#8a4526" fill="none"/>
     <rect x="0" y="150" width="152" height="30" fill="#efe4cc"/>
     <rect x="0" y="180" width="152" height="80" fill="url(#ladrillo)"/>
@@ -946,7 +951,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
     <rect x="108" y="196" width="36" height="12" fill="#e6e6e6"/><path d="M110 200 H142 M110 204 H142" stroke="#aaa" stroke-width=".8"/>
     <path d="M12 160 l8 4 M136 160 l-8 4" stroke="#5b6472" stroke-width="2"/>
     <g transform="translate(112 226)"><path d="M0 0 h18 v24 h-18z" fill="#3a2e26"/><path d="M3 5 h12 M3 9 h9 M3 13 h11" stroke="#fff" stroke-width=".8"/></g>
-  </g></svg>
+  </g></g></svg>
   <div class="j-pueblo" id="j-pueblo"><div class="tira" id="j-tira"></div></div>
   <svg class="j-plaza" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g stroke="#2a1d1a" stroke-width="1.6" stroke-linejoin="round">
     <rect x="22" y="110" width="10" height="150" fill="#6b4a32"/><circle cx="27" cy="92" r="52" fill="#5f9a62"/><circle cx="8" cy="76" r="30" fill="#74b175"/><circle cx="27" cy="92" r="52" fill="url(#g-sh)" stroke="none"/>
@@ -973,7 +978,7 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
   <div class="j-luz"></div>
   <div class="j-exc" id="j-exc">!!</div>
   <div class="j-ostia" id="j-ostia">OSTIA</div>
-  <div class="j-mirada"><div class="j-bokeh"></div><div class="j-cara" id="j-cara"></div><p class="j-sub" id="j-sub"></p></div>
+  <div class="j-mirada"><div class="j-bokeh"></div><div class="j-lejos" id="j-lejos"></div><div class="j-cara" id="j-cara"></div><p class="j-sub" id="j-sub"></p></div>
   <div class="j-movil" id="j-movil"><div class="pant"><div class="isla"></div><div class="fecha">viernes, 27 de marzo</div><div class="hora" id="j-hora">🔒</div>
     <div class="j-notis" id="j-notis"></div></div></div>
   <div class="yt2"><div id="yt2"></div><span>♪ (I Just) Died In Your Arms · Cutting Crew</span></div>
@@ -1798,7 +1803,7 @@ function figura(o, vb = '0 0 60 104'){
   const brazo = x => `${P('rect', `x="${x}" y="39" width="9" height="26" rx="4"`, o.manga === 'corta' ? o.piel : o.camiseta)}${o.manga === 'corta' ? P('rect', `x="${x - .5}" y="38.5" width="10" height="10" rx="3"`, o.camiseta) : ''}${P('circle', `cx="${x + 4.5}" cy="66" r="4"`, o.piel)}`;
   const ojo = (x, y) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${K}" stroke="none"/><circle cx="${x + .6}" cy="${y - .7}" r=".6" fill="#fff" stroke="none"/>`;
   const caras = {
-    o: `<circle cx="32" cy="20" r="3.4" fill="#fff"/><circle cx="40" cy="20" r="3.4" fill="#fff"/>${ojo(33, 20)}${ojo(41, 20)}<ellipse cx="37" cy="28.5" rx="2" ry="2.8" fill="${K}"/><circle cx="28" cy="25" r="2.4" fill="#f4a3b5" stroke="none" opacity=".8"/><circle cx="43" cy="25" r="2" fill="#f4a3b5" stroke="none" opacity=".8"/>`,
+    o: `<circle cx="33" cy="20" r="3.4" fill="#fff"/><circle cx="41" cy="20" r="3.4" fill="#fff"/>${ojo(35, 20)}${ojo(43, 20)}<ellipse cx="37" cy="28.5" rx="2" ry="2.8" fill="${K}"/><circle cx="28" cy="25" r="2.4" fill="#f4a3b5" stroke="none" opacity=".8"/><circle cx="43" cy="25" r="2" fill="#f4a3b5" stroke="none" opacity=".8"/>`,
     feliz: `<path d="M30 20 Q33 17 35.5 20 M38 20 Q41 17 43.5 20" fill="none" stroke-width="1.8"/><path d="M31 25 Q37 31 43 25 Q37 28 31 25Z" fill="${K}"/><circle cx="29" cy="25" r="2.6" fill="#f4a3b5" stroke="none" opacity=".9"/><circle cx="44" cy="25" r="2.2" fill="#f4a3b5" stroke="none" opacity=".9"/>`,
     n: `${ojo(33, 20)}${ojo(40, 20)}<path d="M32 26 Q36 29 40 26" fill="none"/><circle cx="29.5" cy="24.5" r="1.8" fill="#f4a3b5" stroke="none" opacity=".45"/>`
   };
@@ -1856,7 +1861,7 @@ function mantener(){
   return new Promise((res, rej) => {
     const b = $('j-andar'), G = ['j-mati', 'j-marc']; let x = 98, on = false, raf;
     const colocar = () => { pos('j-mati', x); pos('j-marc', x - 18); };
-    const paso = () => { if (!on) return; x = Math.max(66, x - .3); colocar(); if (x <= 66) return listo(); raf = requestAnimationFrame(paso); };
+    const paso = () => { if (!on) return; x = Math.max(46, x - .3); colocar(); if (x <= 46) return listo(); raf = requestAnimationFrame(paso); };
     const set = v => { if (v === on) return; on = v; G.forEach(i => $(i).classList.toggle('walk', v)); if (v) paso(); else cancelAnimationFrame(raf); };
     const listo = () => { set(false); b.classList.add('hidden'); res(); };
     b.classList.remove('hidden');
@@ -1921,6 +1926,7 @@ function juego11(fin){
   J.fuera = false; J.cancel = [];
   for (const k of ACTORES) vestir(k);
   $('j-cara').innerHTML = figura({ ...PJ.mati, cara: 'o' }, '2 0 50 46');
+  $('j-lejos').innerHTML = figura(PJ.marti);
   if (!$('j-tira').children.length) $('j-tira').innerHTML = casas() + casas();
   fuera(); pos('j-mati', 98, true); pos('j-marc', 80, true);
   $('j-tit').classList.remove('hidden');
@@ -1948,10 +1954,10 @@ function juego11(fin){
       await decir('n', 'Y de repente, por detrás, algo se acerca a toda velocidad…');
       callaCaja();
       $('j-marti').classList.add('guepardo'); sonido.zas();
-      andar('j-julia', 99, 1300).catch(() => {});
-      await andar('j-marti', 84, 420);
+      andar('j-julia', 82, 1300).catch(() => {});
+      await andar('j-marti', 64, 420);
       $('j-marti').classList.remove('guepardo'); sonido.golpe();
-      pos('j-mati', 66, false); await esperar(500);
+      pos('j-mati', 46, false); pos('j-marc', 28, false); await esperar(500);
       await decir('marti', 'وسيكون متروك لكم لتقرر ما إذا كنت تريد…');
       await decir('mati', '(¿Qué? No he entendido nada…)');
       $('j-mati').classList.add('llavero');
@@ -1968,9 +1974,9 @@ function juego11(fin){
       $('j-ostia').style.left = Math.max(2, parseFloat($('j-marc').style.left) - 12) + '%';
       $('j-ostia').classList.add('on'); sonido.golpe();
       // se va calle abajo y se mete en el Foment con Julia
-      pos('j-mati', 66, true);
-      andar('j-julia', 22, 3000).catch(() => {});
-      await andar('j-marti', 15, 2800);
+      pos('j-marti', 64, false); pos('j-julia', 82, false);
+      andar('j-julia', 80, 900).catch(() => {});
+      await andar('j-marti', 77, 1400);
       $('j-ostia').classList.remove('on');
       for (const k of ['j-marti', 'j-julia']) { $(k).style.transition = 'opacity .6s'; $(k).style.opacity = 0; }
       await esperar(700);
@@ -1981,12 +1987,12 @@ function juego11(fin){
       await subs(['Y ahí me quedé, mirándote.', 'Sin saber que esa chica del llavero…', '…me iba a cambiar la vida.']);
       // Marc le despierta de la hipnosis
       memeParar(); sonido.corte(); $('j-sub').classList.remove('on'); jg.classList.remove('stare');
-      pos('j-marc', 48, false); $('j-marc').classList.add('sacude'); await esperar(300);
+      pos('j-marc', 28, false); $('j-marc').classList.add('sacude'); await esperar(300);
       await decir('marc', '¡¡MATI!! ¿Hola? ¡Despierta, tío! 👋');
       $('j-marc').classList.remove('sacude');
       await decir('mati', '¿Eh? Sí, sí… vamos.');
       callaCaja();
-      pos('j-marc', 48, true);
+      pos('j-marc', 28, true); pos('j-mati', 46, true);
       andar('j-marc', -20, 3000).catch(() => {});
       await andar('j-mati', -10, 3000);
       // bajando por las calles de Tona: Marc con el móvil
