@@ -1640,20 +1640,29 @@ function fuegos(veces = 7){
 }
 
 // 1 de diciembre: notificación tipo iPhone, como si le escribiera yo
+// respuesta del aviso → notificación al móvil de Mati (app ntfy, suscrito al tema AVISO_TEMA)
+const AVISO_TEMA = 'goma-0b248748420c';
+function avisarMati(txt){
+  try { fetch('https://ntfy.sh/' + AVISO_TEMA, { method: 'POST', mode: 'no-cors', keepalive: true, body: (PRUEBA ? '[prueba] ' : '') + txt }); } catch {}
+}
 const AVISO1 = "Amor, en serio, quiero la goma porfa, si ves esto por la mañana antes de verme sácala, ¿sí? te amo 🫶🏼";
 function avisoGoma(){
   if (avisoGoma.visto) return; avisoGoma.visto = true;
   const a = document.createElement('div'); a.className = 'ios-alerta'; a.setAttribute('role', 'alertdialog'); a.setAttribute('aria-label', 'Goma baja');
   a.innerHTML = `<div class="ia-caja"><div class="ia-cuerpo">
     <svg class="ia-bat" viewBox="0 0 46 22"><rect x="1" y="1" width="39" height="20" rx="5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6"/><rect x="42" y="7" width="3" height="8" rx="1.5" fill="currentColor" fill-opacity=".45"/><rect x="4" y="4" width="5" height="14" rx="2" fill="#ff3b30"/></svg>
-    <b>Goma baja</b><p class="pc">Queda un 1 % de goma en la muñeca de Mati</p><p></p></div>
+    <b>Goma baja</b><p class="pc">Queda un 1 % de goma en la muñeca de Mati</p><p></p><p class="pc">(tu respuesta le llega a Mati 👀)</p></div>
     <div class="ia-bts"><button class="ia-no">Cerrar</button><button class="ia-si">Vale, la saco 🫶🏼</button></div></div>`;
   a.querySelectorAll('p')[1].textContent = AVISO1;
   document.body.appendChild(a); sonido.beep();
   requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add('on')));
-  const fuera = () => { a.classList.remove('on'); setTimeout(() => a.remove(), 300); };
-  a.querySelector('.ia-no').onclick = () => { fuera(); toast('🔋 Te lo recordaré, Amor JAKSJ'); };
-  a.querySelector('.ia-si').onclick = () => { fuera(); burst(innerWidth / 2, innerHeight / 2, {n:30, html:['♥','♡','✦'], spread:180, dur:1400}); toast('🔋 Goma cargando… gracias Amor 🫶🏼'); };
+  let contesto = false;
+  const fuera = () => { contesto = true; document.removeEventListener('visibilitychange', ignora); a.classList.remove('on'); setTimeout(() => a.remove(), 300); };
+  // si sale de la web con el aviso abierto sin contestar
+  const ignora = () => { if (document.visibilityState === 'hidden' && !contesto) { contesto = true; avisarMati('👀 Ha visto el aviso de la goma pero se ha ido sin contestar'); } };
+  document.addEventListener('visibilitychange', ignora);
+  a.querySelector('.ia-no').onclick = () => { fuera(); avisarMati('❌ Ha pulsado «Cerrar» en el aviso de la goma, no la va a sacar JAKSJ'); toast('🔋 Te lo recordaré, Amor JAKSJ'); };
+  a.querySelector('.ia-si').onclick = () => { fuera(); avisarMati('✅ Ha pulsado «Vale, la saco» 🫶🏼 la goma va de camino'); burst(innerWidth / 2, innerHeight / 2, {n:30, html:['♥','♡','✦'], spread:180, dur:1400}); toast('🔋 Goma cargando… gracias Amor 🫶🏼'); };
 }
 function notaIphone(){
   const n = document.createElement('div'); n.className = 'ios-nota'; n.setAttribute('role', 'alert');
