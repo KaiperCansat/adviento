@@ -485,6 +485,22 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .ios-hint{font-size:11px;color:rgba(0,0,0,.4);margin-top:6px;text-align:center}
 .ios-nota::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:rgba(0,0,0,.18);margin:8px auto 0}
 @media (prefers-color-scheme:dark){.ios-nota{background:rgba(40,40,46,.72);color:#fff}.ios-top,.ios-hint{color:rgba(255,255,255,.55)}.ios-nota::after{background:rgba(255,255,255,.25)}}
+/* 1 de diciembre: aviso de "goma baja", como el de batería baja del iPhone */
+.ios-alerta{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(0,0,0,.32);opacity:0;transition:opacity .25s}
+.ios-alerta.on{opacity:1}
+.ia-caja{width:270px;border-radius:14px;overflow:hidden;text-align:center;color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Figtree,sans-serif;
+  background:rgba(242,242,247,.86);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);transform:scale(1.18);transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
+.ios-alerta.on .ia-caja{transform:scale(1)}
+.ia-cuerpo{padding:19px 16px 17px}
+.ia-bat{display:block;margin:0 auto 10px;width:46px;height:22px}
+.ia-cuerpo b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.ia-cuerpo p{margin:4px 0 0;font-size:13px;line-height:1.35}
+.ia-cuerpo p.pc{color:rgba(0,0,0,.55);margin-top:2px}
+.ia-bts{display:flex;border-top:.5px solid rgba(60,60,67,.29)}
+.ia-bts button{flex:1;border:0;background:none;padding:11px 6px;font:400 17px -apple-system,BlinkMacSystemFont,Figtree,sans-serif;color:#0a84ff;cursor:pointer}
+.ia-bts button + button{border-left:.5px solid rgba(60,60,67,.29);font-weight:600}
+.ia-bts button:active{background:rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){.ia-caja{background:rgba(37,37,40,.86);color:#fff}.ia-cuerpo p.pc{color:rgba(255,255,255,.6)}.ia-bts,.ia-bts button + button{border-color:rgba(84,84,88,.6)}}
 /* día 1: el llavero que lo empezó todo */
 .clauer{position:absolute;right:-10px;top:-30px;width:46px;height:78px;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 6px;animation:pendulo 3.2s ease-in-out infinite;z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 .clauer svg{width:100%;height:100%;overflow:visible}
@@ -1624,13 +1640,29 @@ function fuegos(veces = 7){
 }
 
 // 1 de diciembre: notificación tipo iPhone, como si le escribiera yo
+const AVISO1 = "Amor, en serio, quiero la goma porfa, si ves esto por la mañana antes de verme sácala, ¿sí? te amo 🫶🏼";
+function avisoGoma(){
+  if (avisoGoma.visto) return; avisoGoma.visto = true;
+  const a = document.createElement('div'); a.className = 'ios-alerta'; a.setAttribute('role', 'alertdialog'); a.setAttribute('aria-label', 'Goma baja');
+  a.innerHTML = `<div class="ia-caja"><div class="ia-cuerpo">
+    <svg class="ia-bat" viewBox="0 0 46 22"><rect x="1" y="1" width="39" height="20" rx="5" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.6"/><rect x="42" y="7" width="3" height="8" rx="1.5" fill="currentColor" fill-opacity=".45"/><rect x="4" y="4" width="5" height="14" rx="2" fill="#ff3b30"/></svg>
+    <b>Goma baja</b><p class="pc">Queda un 1 % de goma en la muñeca de Mati</p><p></p></div>
+    <div class="ia-bts"><button class="ia-no">Cerrar</button><button class="ia-si">Vale, la saco 🫶🏼</button></div></div>`;
+  a.querySelectorAll('p')[1].textContent = AVISO1;
+  document.body.appendChild(a); sonido.beep();
+  requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add('on')));
+  const fuera = () => { a.classList.remove('on'); setTimeout(() => a.remove(), 300); };
+  a.querySelector('.ia-no').onclick = () => { fuera(); toast('🔋 Te lo recordaré, Amor JAKSJ'); };
+  a.querySelector('.ia-si').onclick = () => { fuera(); burst(innerWidth / 2, innerHeight / 2, {n:30, html:['♥','♡','✦'], spread:180, dur:1400}); toast('🔋 Goma cargando… gracias Amor 🫶🏼'); };
+}
 function notaIphone(){
   const n = document.createElement('div'); n.className = 'ios-nota'; n.setAttribute('role', 'alert');
   n.innerHTML = `<div class="ios-top"><span class="ios-app">♡</span><b>Mensajes</b><span>ahora</span></div><div class="ios-tit">Mati 🫶🏼</div><div class="ios-txt"></div><div class="ios-hint">Toca para leerla entera · desliza hacia arriba para cerrar</div>`;
   n.querySelector('.ios-txt').textContent = NOTA1;
   document.body.appendChild(n);
   setTimeout(() => { n.classList.add('on'); sonido.ding(); }, 2200);
-  const cerrarN = () => { n.classList.remove('on'); setTimeout(() => n.remove(), 600); };
+  const cerrarN = () => { n.classList.remove('on'); setTimeout(() => n.remove(), 600); setTimeout(avisoGoma, 1200); };
+  setTimeout(avisoGoma, 14000);
   let y0 = null, dy = 0;
   n.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; n.classList.add('drag'); n.setPointerCapture(e.pointerId); });
   n.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.min(0, e.clientY - y0); n.style.transform = `translate(-50%,${dy}px)`; });
