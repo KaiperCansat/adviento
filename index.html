@@ -1816,12 +1816,12 @@ function figura(o, vb = '0 0 60 104'){
   const caras = {
     o: `<circle cx="33" cy="20" r="3.4" fill="#fff"/><circle cx="41" cy="20" r="3.4" fill="#fff"/>${ojo(35, 20)}${ojo(43, 20)}<ellipse cx="37" cy="28.5" rx="2" ry="2.8" fill="${K}"/><circle cx="28" cy="25" r="2.4" fill="#f4a3b5" stroke="none" opacity=".8"/><circle cx="43" cy="25" r="2" fill="#f4a3b5" stroke="none" opacity=".8"/>`,
     feliz: `<path d="M30 20 Q33 17 35.5 20 M38 20 Q41 17 43.5 20" fill="none" stroke-width="1.8"/><path d="M31 25 Q37 31 43 25 Q37 28 31 25Z" fill="${K}"/><circle cx="29" cy="25" r="2.6" fill="#f4a3b5" stroke="none" opacity=".9"/><circle cx="44" cy="25" r="2.2" fill="#f4a3b5" stroke="none" opacity=".9"/>`,
-    n: `${ojo(33, 20)}${ojo(40, 20)}<path d="M32 26 Q36 29 40 26" fill="none"/><circle cx="29.5" cy="24.5" r="1.8" fill="#f4a3b5" stroke="none" opacity=".45"/>`
+    n: `<circle cx="26.5" cy="20" r="2.7" fill="#fff" stroke="none"/><circle cx="34.5" cy="20" r="2.7" fill="#fff" stroke="none"/>${ojo(27.6, 20.2)}${ojo(35.6, 20.2)}<path d="M27 26 Q31 29 35.5 26" fill="none"/><circle cx="23" cy="24.5" r="1.8" fill="#f4a3b5" stroke="none" opacity=".45"/><circle cx="38" cy="24.5" r="1.8" fill="#f4a3b5" stroke="none" opacity=".45"/>`
   };
   const peloAtras = o.largo ? P('path', 'd="M15 14 Q14 3 30 3 Q46 3 45 14 L47 54 Q30 58 13 54 Z"', o.pelo) : '';
   const peloDelante = o.gorra
     ? `${P('rect', 'x="5" y="13" width="15" height="4" rx="2"', '#1f45a8')}${P('path', 'd="M16 17 Q16 4 30 4 Q44 4 44 17 Z"', o.gorra)}<circle cx="30" cy="5" r="1.4" fill="${o.gorra}"/><path d="M35 9h5" stroke="#fff" stroke-width="1.6"/>`
-    : o.largo ? `${P('path', 'd="M16 19 Q17 4 30 4 Q43 4 44 17 Q37 11 27 12 Q21 13 16 19Z"', o.pelo)}${P('rect', 'x="15" y="10" width="9" height="24" rx="3"', o.pelo)}`
+    : o.largo ? `${P('path', 'd="M16 19 Q17 4 30 4 Q43 4 44 17 Q37 11 27 12 Q21 13 16 19Z"', o.pelo)}${P('rect', 'x="15" y="10" width="6.5" height="24" rx="3"', o.pelo)}`
     : P('path', 'd="M16 17 Q16 5 30 5 Q44 5 44 15 Q38 10 30 11 Q22 11 16 17Z"', o.pelo);
   const torso = o.redondo ? 'd="M14 37 Q30 31 46 37 Q57 54 49 71 L11 71 Q3 54 14 37Z"' : 'd="M16 38 L44 38 L47 70 L13 70 Z"';
   const bolso = o.bolso ? `<path d="M40 38 L14 62" stroke="#6d6d74" stroke-width="3"/>${P('rect', 'x="5" y="57" width="15" height="13" rx="3"', '#8a8a92')}
@@ -1939,7 +1939,7 @@ function juego11(fin){
   $('j-cara').innerHTML = figura({ ...PJ.mati, cara: 'o' }, '2 0 50 46');
   $('j-lejos').innerHTML = figura(PJ.marti);
   if (!$('j-tira').children.length) $('j-tira').innerHTML = casas() + casas();
-  fuera(); pos('j-mati', 98, true); pos('j-marc', 80, true);
+  fuera(); pos('j-mati', 98, true); pos('j-marc', 80, true); pos('j-marti', 118, true); pos('j-julia', 125, true);
   $('j-tit').classList.remove('hidden');
   ['j-caja', 'j-andar', 'j-btn'].forEach(i => $(i).classList.add('hidden'));
   $('j-ostia').classList.remove('on'); $('j-sub').classList.remove('on'); $('j-movil').className = 'j-movil'; $('j-corte').className = 'j-corte'; $('j-exc').classList.remove('on');
