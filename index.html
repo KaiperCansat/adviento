@@ -80,9 +80,9 @@ const DIAS = [
   { dia: 21, foto: "fotos/21.jpg", mensaje: "Esta es para las noches, para esas en las que no puedes dormir o te pesa todo, quiero que te acuerdes de cuando me dijiste \"Matias quiero estar contigo\", y de aquel día en que no sabías si podríamos y yo te respondí \"Pero y si sí podemos?\", pues sí podemos Amor, y también quiero que te acuerdes del 24 de abril, cuando me dijiste que no te referías a quedarte un día, sino toda la vida, y yo te dije pues compramos una casa y listo JAKSJ, la canción es \"My Universe\", Coldplay con BTS, tus dos mundos juntos en una canción, como tú y yo, y dice justo eso, que tú eres mi universo, mira esta foto, de noche, los dos, la luna está ahí todas las noches aunque a veces no se vea, y yo igual, siempre aquí, aunque no me veas, aunque estemos lejos, en las noches buenas y en las malas, y si no puedes dormir me escribes, a la hora que sea, que aquí estoy para ti, siempre, siempre, siempre 🫶🏼", cancion: "https://www.youtube.com/watch?v=3YqPKLZF_WU&t=23", tema: "luna" },
   { dia: 22, foto: "fotos/22.jpg", mensaje: "23 de abril, Sant Jordi, te di una flor, y esa noche te conté que me había gastado 4,50 € en ella JAKSJ, qué romántico era yo, y al día siguiente todavía no encontraba la tarjeta, pero esa flor fue la primera de muchas, y fíjate, fue en abril, cuando casi ni nos conocíamos, y yo ya sabía que quería regalarte flores toda la vida, hoy te dejo una azul, tu color, una que no se marchita nunca, porque lo que siento por ti tampoco, cada día florece un poquito más, y la canción es \"Forever Young\", la primera que me preguntaste si conocía, el 27 de marzo, el primer día de todos, y desde entonces la tengo guardada como algo nuestro, porque dice eso, que hay cosas que se quedan para siempre, que no envejecen, y eso es lo que quiero contigo, que esto que tenemos no se gaste nunca, que siga siendo nuevo cada vez que te veo, como esta flor, que no pierde ni un pétalo 🫶🏼", cancion: "https://www.youtube.com/watch?v=oNjQXmoxiQ8", tema: "flor" },
   { dia: 23, foto: "fotos/23.jpg", mensaje: "Ya casi es Navidad, y me encanta cómo te ilusionas con todo, la Navidad en el EART, la coreo, el amigo invisible, y cantar \"Snowman\", que por eso suena hoy, para que te la sepas de memoria y la cantes como solo tú sabes, \"don't cry snowman, not in front of me\", y yo ahí en primera fila sin poder dejar de mirarte, y me acuerdo de cuando me dijiste \"Compartimos foto?\" y luego que buscáramos inspo y quedáramos en un año para hacerla, y yo \"en un año? porque tanto\" JAKSJ, pues mira, yo ya estoy buscando inspo, y en un año quiero esa foto, y la siguiente, y la siguiente, quiero un álbum entero contigo, de Navidades, de veranos, de atardeceres, de caras raras, de todo, y abajo tienes un cupón para nuestra sesión de fotos, mira este árbol, el de esta foto, pues así me imagino nuestras Navidades, con lucecitas, con mantas y contigo 🫶🏼", cancion: "https://www.youtube.com/watch?v=gset79KMmt0", tema: "nieve" },
-  /* ---------- TEMPORADA 2 (secuela sorpresa) ----------
-     Estas 8 escenas no se ven hasta que abre el día 24 y aparece la escena post-créditos.
-     Luego se abren por fecha: 25 al 31 de diciembre, y el 32 es el 1 de enero.
+  /* ---------- TEMPORADA 2: álbum especial de Navidad "Christmas LoveL" ----------
+     No se ve hasta que abre el día 24 y sale la escena post-créditos (anuncio de comeback).
+     Cada día es un track con su concepto (mira ERAS abajo). Se abren por fecha: 25-31 dic, el 32 es el 1 de enero.
      Rellena foto ("fotos/25.jpg"...), mensaje y cancion como en los demás días. */
   { dia: 25, foto: "", mensaje: "", cancion: "", tema: "arbol" },
   { dia: 26, foto: "", mensaje: "", cancion: "", tema: "nieve" },
@@ -110,6 +110,20 @@ const CUPONES = {
   20: ["Una comida con tus abuelos", "Invítame a comer con tus abuelos el día que quieras, prometo portarme bien y repetir plato JAKSJ", "cualquier día"],
   23: ["Nuestra sesión de fotos", "La foto juntos que dijimos, con inspo y todo, y las que salgan", "cuando encontremos la inspo"],
   24: ["Comodín", "Vale por lo que tú quieras, de verdad, lo que sea (dentro de lo legal JAKSJ)", "siempre, no caduca nunca"]
+};
+/* ERAS de la temporada 2: cada track es un concepto navideño inspirado en una era de Stray Kids.
+   [título del track, era en la que se inspira, color 1, color 2, icono, idea de canción]
+   El dibujo de la portada sale del estilo de cada día (p25…p32 en el CSS). */
+const ALBUM = { nombre: "Christmas LoveL", tipo: "Holiday Special Album", version: "Marti ver." };
+const ERAS = {
+  25: ["Christmas LoveL",     "Christmas EveL",  "#d1263c", "#17603d", "🎄", "Christmas EveL"],
+  26: ["MAXI-MISTLETOE",      "MAXIDENT",        "#e0314f", "#ffd1dc", "💘", "CASE 143"],
+  27: ["NOEL-EASY",           "NOEASY",          "#151515", "#f5d90a", "⚠️", "Thunderous"],
+  28: ["ODDINAVIDAD",         "ODDINARY",        "#5b2a86", "#9be36b", "🃏", "MANIAC"],      // Santos Inocentes
+  29: ["Clé: SNOW",           "Clé",             "#2f5f9e", "#cfe6ff", "🔑", "Levanter"],
+  30: ["ROCK-STAR NAVIDEÑO",  "ROCK-STAR",       "#1a1a1d", "#c9c9d2", "🎸", "LALALALA"],
+  31: ["★★★★★ NOCHEVIEJA",    "★★★★★ (5-STAR)",  "#b8862b", "#fff1b8", "⭐", "S-Class"],     // Nochevieja
+  32: ["IN生 2027",           "IN生 (IN LIFE)",  "#ff8fa0", "#fff3e6", "🌅", "Sorry, I Love You"] // 1 de enero
 };
 /* Personajes escondidos: si quieres que sean dibujos tuyos (un sticker que
    le guste, su conejito favorito...), mete la imagen en la carpeta "detalles"
@@ -373,30 +387,112 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .roll .cr b{font-family:Fraunces,serif;font-weight:400;font-size:22px}
 .roll .fin{font-family:Fraunces,serif;font-style:italic;font-size:42px;margin-top:120px}
 
-/* temporada 2 */
-.secuela{margin-top:96px}
-.sq-head{text-align:center;margin-bottom:22px}
-.sq-head h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,9vw,48px);margin:8px 0 4px}
-.sq-head h2 em{color:var(--accent)}
+/* ---------- temporada 2: álbum especial ---------- */
+.secuela{margin-top:110px}
+.sq-head{position:relative;text-align:center;margin-bottom:26px}
+.sq-head h2{font-family:Fraunces,serif;font-weight:500;font-style:italic;font-size:clamp(36px,10vw,52px);margin:8px 0 4px;
+  background:linear-gradient(90deg,#ff6b81,#f3dca3 45%,#8fe3b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sq-disc{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;animation:gira 6s linear infinite;
+  background:radial-gradient(circle,#0d1424 0 7px,#f3dca3 8px 9px,transparent 10px),conic-gradient(from 0deg,#d1263c,#f5d90a,#8fe3b0,#7fb0ec,#b98cff,#ff8fa0,#d1263c);
+  -webkit-mask:radial-gradient(circle,#0000 6px,#000 7px);mask:radial-gradient(circle,#0000 6px,#000 7px);box-shadow:0 0 30px rgba(243,220,163,.35)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.alb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 18px}
+@media (min-width:640px){.alb-grid{grid-template-columns:repeat(4,1fr)}}
+.alb{position:relative;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;color:#fff;text-align:left;-webkit-tap-highlight-color:transparent}
+.alb:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+/* el CD que asoma por detrás */
+.alb .cd{position:absolute;inset:4%;border-radius:50%;transition:transform 1.1s cubic-bezier(.3,1.2,.4,1);
+  background:radial-gradient(circle,#0d1424 0 9%,rgba(255,255,255,.9) 9.5% 10.5%,transparent 11%),radial-gradient(circle,transparent 30%,rgba(255,255,255,.08) 31% 32%,transparent 33%),conic-gradient(from 30deg,#e8e8ef,#c6d6ff,#ffd6f0,#fff4c6,#c8ffe6,#e8e8ef);
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.alb .cd i{position:absolute;inset:22%;border-radius:50%;background:var(--c1) center/cover;-webkit-mask:radial-gradient(circle,#0000 16%,#000 17%);mask:radial-gradient(circle,#0000 16%,#000 17%)}
+.alb.abierto .cd{transform:translateX(26%)}
+.alb.opening .cd{transform:translateX(58%) rotate(540deg)}
+/* portada */
+.alb .cover{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:linear-gradient(150deg,var(--c1),color-mix(in srgb,var(--c1) 60%,#000));
+  box-shadow:0 12px 26px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .5s var(--ease)}
+.alb .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);pointer-events:none}
+.alb:active .cover{transform:scale(.97)}
+.alb .pat{position:absolute;inset:0;opacity:.9}
+.alb .foto{position:absolute;inset:0}
+.alb .foto img{width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:luminosity}
+.alb .trk{position:absolute;left:9px;top:8px;font:700 9px Figtree,sans-serif;letter-spacing:.24em;color:var(--c2);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.alb .ico{position:absolute;right:8px;top:6px;font-size:18px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.alb .ttl{position:absolute;left:9px;right:9px;bottom:24px;font:800 clamp(15px,4.6vw,20px)/1.02 Figtree,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55);word-break:break-word}
+.alb .ver{position:absolute;left:9px;bottom:8px;font:600 8px Figtree,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c2);opacity:.9}
+.alb .fch{position:absolute;right:9px;bottom:7px;font:700 10px Figtree,sans-serif;color:#fff;opacity:.85}
+/* precinto: plástico brillante + pegatina con la fecha */
+.alb .film{position:absolute;inset:-2px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .5s,transform .6s var(--ease);
+  background:linear-gradient(125deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 30%,rgba(255,255,255,.2) 48%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.24));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.alb .sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);display:none;white-space:nowrap;background:#fff7e8;color:#56121f;font:700 9px Figtree,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.alb.sellado .film{opacity:1}
+.alb.sellado .sello{display:block}
+.alb.sellado .cover{filter:saturate(.55) brightness(.8)}
+.alb.sellado .cd{transform:none}
+.alb.opening .film{opacity:0;transform:translate(30%,-30%) rotate(14deg)}
+.alb.hoy .cover{animation:hoyAlb 2.2s ease-in-out infinite}
+@keyframes hoyAlb{50%{box-shadow:0 0 0 2px var(--c2),0 0 30px var(--c1)}}
+/* estampado de cada concepto */
+.p25 .pat{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 10px,transparent 10px 20px),radial-gradient(circle at 80% 80%,var(--c2) 0 38%,transparent 39%)}
+.p26 .pat{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px) 0 0/16px 16px,radial-gradient(circle at 70% 120%,var(--c2) 0 45%,transparent 46%)}
+.p27 .pat{background:repeating-linear-gradient(-45deg,var(--c2) 0 12px,#151515 12px 24px);-webkit-mask:linear-gradient(180deg,transparent 52%,#000 53% 68%,transparent 69%);mask:linear-gradient(180deg,transparent 52%,#000 53% 68%,transparent 69%)}
+.p28 .pat{background:conic-gradient(var(--c2) 25%,transparent 0 50%,var(--c2) 0 75%,transparent 0) 0 0/22px 22px;opacity:.35}
+.p29 .pat{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1.5px,transparent 2px) 0 0/14px 14px,radial-gradient(circle at 50% 110%,var(--c2) 0 40%,transparent 41%);opacity:.7}
+.p30 .pat{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/100% 9px,linear-gradient(160deg,transparent 45%,var(--c2) 46% 48%,transparent 49%,transparent 60%,var(--c2) 61% 62%,transparent 63%)}
+.p31 .pat{background:radial-gradient(circle,#fff 0 1px,transparent 2px) 3px 5px/19px 23px,radial-gradient(circle,var(--c2) 0 1.5px,transparent 2.5px) 11px 13px/27px 31px,radial-gradient(circle at 50% 0,rgba(255,241,184,.7),transparent 60%)}
+.p32 .pat{background:radial-gradient(circle at 50% 100%,#fff6c9 0 18%,#ffd38a 19% 26%,transparent 27%),linear-gradient(180deg,#7a5cff 0%,var(--c1) 55%,var(--c2) 100%)}
+.p32 .ttl,.p32 .fch{color:#56121f;text-shadow:none}
 .secuela.llega .sq-head{animation:sube 1s .2s var(--ease) both}
-.secuela.llega .door{animation:cae .9s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes cae{from{opacity:0;transform:translateY(-120px) rotate(-8deg) scale(.7)}}
+.secuela.llega .alb{animation:cae .9s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cae{from{opacity:0;transform:translateY(-140px) rotate(-12deg) scale(.6)}}
 
-/* escena post-créditos */
-.post{position:fixed;inset:0;z-index:52;background:#000;display:grid;place-items:center;text-align:center;color:#eee;opacity:0;transition:opacity .6s;padding:24px;cursor:pointer}
+/* hoja del día en la temporada 2: cabecera de álbum + photocard */
+.alb-h{display:none}
+.sheet.s2 .clap{display:none}
+.sheet.s2 .alb-h{display:flex;align-items:center;gap:14px;margin:30px 0 20px;padding:14px;border-radius:16px;color:#fff;
+  background:linear-gradient(120deg,var(--c1),color-mix(in srgb,var(--c1) 55%,#000));box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.alb-cd{flex:none;width:64px;height:64px;border-radius:50%;animation:gira 4s linear infinite;
+  background:radial-gradient(circle,transparent 0 9%,#fff 10% 11%,transparent 12%),conic-gradient(from 30deg,#e8e8ef,#c6d6ff,#ffd6f0,#fff4c6,#c8ffe6,#e8e8ef);-webkit-mask:radial-gradient(circle,#0000 8%,#000 9%);mask:radial-gradient(circle,#0000 8%,#000 9%)}
+.alb-cd i{display:block;margin:20%;width:60%;height:60%;border-radius:50%;background:var(--c2) center/cover}
+.alb-tx small{display:block;font:700 9px Figtree,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.alb-tx b{display:block;font:800 22px/1.05 Figtree,sans-serif;text-transform:uppercase;margin:4px 0 3px}
+.alb-tx span{font-size:12px;opacity:.85}
+.sheet.s2 .polaroid{border-radius:18px;padding:10px 10px 44px;transform:rotate(1.6deg);
+  background:linear-gradient(135deg,#fff,#f3e9ff 25%,#e5fbff 50%,#fff6dc 75%,#fff);box-shadow:0 16px 34px rgba(35,25,21,.25),inset 0 0 0 3px color-mix(in srgb,var(--c1) 40%,#fff)}
+.sheet.s2 .photo{border-radius:12px}
+.sheet.s2 .polaroid .cap{font:700 10px Figtree,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--c1);bottom:16px}
+.sheet.s2 .cassette{color:var(--c1)}.sheet.s2 .cassette i{background:linear-gradient(90deg,transparent,var(--c1))}
+
+/* escena post-créditos: anuncio de comeback */
+.post{position:fixed;inset:0;z-index:52;background:#000;display:grid;place-items:center;text-align:center;color:#eee;opacity:0;transition:opacity .6s;padding:24px;cursor:pointer;overflow-y:auto}
 .post.on{opacity:1}.post.gone{display:none}
-.post::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.post-in small{display:block;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#888;opacity:0}
-.post.on .post-in small{animation:sube 1s .3s var(--ease) forwards}
+.post::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.post-in>small{display:block;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#888;opacity:0}
+.post.on .post-in>small{animation:sube 1s .3s var(--ease) forwards}
 .post-l{font-family:Fraunces,serif;font-style:italic;font-size:clamp(20px,6vw,26px);line-height:1.45;margin:18px 0 0;min-height:1.45em}
-.post.t2 .post-l{opacity:.35;transition:opacity .8s}
-.post-t{display:none;margin-top:30px}
+.post.t2 .post-l{display:none}
+.post.t2 .post-in>small{display:none}
+.post-t{display:none}
 .post.t2 .post-t{display:block}
-.post-t span{display:block;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold2);animation:sube .8s var(--ease) both}
-.post-t b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:clamp(110px,36vw,170px);line-height:1;color:var(--gold2);text-shadow:0 0 40px rgba(243,220,163,.45);animation:temporada 1.4s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes temporada{0%{opacity:0;transform:scale(2.4);filter:blur(12px)}60%{opacity:1;filter:none}100%{transform:none}}
-.post-t em{display:block;font-family:Caveat,cursive;font-style:normal;font-size:22px;color:rgba(255,247,232,.85);margin:6px 0 26px;animation:sube .9s .9s var(--ease) both}
-.post-t .btn{animation:sube .9s 1.4s var(--ease) both}
+.glitch{position:relative;display:inline-block;font:900 clamp(46px,15vw,84px)/1 Figtree,sans-serif;letter-spacing:.02em;color:#fff;animation:gl 1.6s steps(1) both}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0}
+.glitch::before{color:#ff2d55;transform:translate(-3px,1px);mix-blend-mode:screen;animation:gl1 2.2s steps(1) infinite}
+.glitch::after{color:#2de2ff;transform:translate(3px,-1px);mix-blend-mode:screen;animation:gl2 2.6s steps(1) infinite}
+@keyframes gl{0%{opacity:0;transform:scale(1.8)}10%{opacity:1;transform:scale(1)}14%{transform:translateX(-6px) skewX(12deg)}18%{transform:none}40%{transform:translateX(4px)}44%{transform:none}}
+@keyframes gl1{0%,100%{clip-path:inset(0 0 70% 0)}25%{clip-path:inset(40% 0 30% 0);transform:translate(-5px,0)}50%{clip-path:inset(75% 0 0 0)}75%{clip-path:inset(10% 0 60% 0);transform:translate(-2px,2px)}}
+@keyframes gl2{0%,100%{clip-path:inset(60% 0 0 0)}33%{clip-path:inset(0 0 55% 0);transform:translate(5px,0)}66%{clip-path:inset(30% 0 40% 0)}}
+.post-sub{display:block;margin-top:14px;font:600 11px Figtree,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);animation:sube .8s .5s var(--ease) both}
+.post-sub i{font-style:normal}
+.post-alb{display:block;font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:clamp(36px,11vw,54px);line-height:1.1;margin:4px 0 18px;
+  background:linear-gradient(90deg,#ff6b81,#f3dca3 45%,#8fe3b0);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sube .9s .8s var(--ease) both}
+.post-sched{list-style:none;margin:0 auto 24px;padding:0;max-width:340px;text-align:left;display:grid;gap:6px}
+.post-sched li{display:grid;grid-template-columns:12px 38px 1fr;row-gap:1px;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);animation:sched .5s var(--ease) both}
+@keyframes sched{from{opacity:0;transform:translateX(-24px)}}
+.post-sched i{grid-row:span 2;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%);box-shadow:0 0 10px var(--c1)}
+.post-sched span{grid-row:span 2;font:700 12px Figtree,sans-serif;color:#fff}
+.post-sched small{font:600 9px Figtree,sans-serif;letter-spacing:.16em;color:#999}
+.post-sched b{font:800 12px Figtree,sans-serif;text-transform:uppercase;color:#fff}
+.post-t .btn{animation:sube .9s 3.2s var(--ease) both}
 .post.t2{animation:parpadeo .5s steps(2) 1}
 @keyframes parpadeo{0%{background:#fff}50%{background:#2a2a2a}100%{background:#000}}
 
@@ -578,11 +674,12 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 
   <section class="secuela hidden" id="secuela">
     <div class="sq-head">
-      <div class="eyebrow">Temporada 2</div>
-      <h2>La <em>secuela</em></h2>
-      <p class="sub">Del 25 de diciembre al 1 de enero</p>
+      <div class="sq-disc" aria-hidden="true"></div>
+      <div class="eyebrow">Temporada 2 · <span id="sq-tipo"></span></div>
+      <h2 id="sq-nombre"></h2>
+      <p class="sub">8 tracks · del 25 de diciembre al 1 de enero</p>
     </div>
-    <main class="grid" id="grid2"></main>
+    <main class="alb-grid" id="grid2"></main>
   </section>
 
   <footer>
@@ -595,6 +692,7 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 <article class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-day">
   <div class="grab"></div>
   <button class="close" id="close" aria-label="Cerrar">×</button>
+  <div class="alb-h" id="s-alb"><div class="alb-cd"><i id="s-alb-i"></i></div><div class="alb-tx"><small id="s-alb-1"></small><b id="s-alb-2"></b><span id="s-alb-3"></span></div></div>
   <button class="clap" id="clap" aria-label="Claqueta">
     <div class="clap-top"></div>
     <div class="clap-body">
@@ -640,9 +738,11 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
     <p class="post-l" id="post-1"></p>
     <p class="post-l" id="post-2"></p>
     <div class="post-t" id="post-t">
-      <span>Temporada</span><b>2</b>
-      <em>8 escenas más · del 25 de diciembre al 1 de enero</em>
-      <button class="btn solid" id="post-btn">Ver la secuela</button>
+      <div class="glitch" data-t="COMEBACK">COMEBACK</div>
+      <span class="post-sub">Temporada 2 · <i id="post-tipo"></i></span>
+      <b class="post-alb" id="post-alb"></b>
+      <ul class="post-sched" id="post-sched"></ul>
+      <button class="btn solid" id="post-btn">Desbloquear el álbum</button>
     </div>
   </div>
 </section>
@@ -963,11 +1063,29 @@ function puerta(n){
   b.onclick = () => abrir(n, b);
   return b;
 }
+// temporada 2: cada puerta es la portada de un track, precintada hasta su día
+const track = n => String(n - 24).padStart(2, '0');
+function album(n){
+  const d = DIAS.find(x => x.dia === n) || {dia:n}, [tit, era, c1, c2, ico] = ERAS[n];
+  const ok = disponible(n), ab = abiertas.has(n), f = fechaTxt(n);
+  const b = document.createElement('button'); b.dataset.n = n;
+  b.className = `alb p${n}` + (ok ? '' : ' sellado') + (ab ? ' abierto' : '') + (esHoy(n) && !ab ? ' hoy' : '');
+  b.style.cssText = `--c1:${c1};--c2:${c2}`;
+  b.setAttribute('aria-label', `Track ${track(n)}, ${tit}, ${f[3]}` + (ok ? '' : ', todavía precintado'));
+  b.innerHTML = `<span class="cd"><i></i></span><span class="cover"><span class="pat"></span><span class="foto"></span>
+    <span class="trk">TRACK ${track(n)}</span><span class="ico">${ico}</span><span class="ttl"></span>
+    <span class="ver">${ALBUM.version}</span><span class="fch">${f[0]}.${n === 32 ? '01' : '12'}</span></span>
+    <span class="film"></span><span class="sello">Sale el ${f[3]}</span>`;
+  b.querySelector('.ttl').textContent = tit;
+  if (ab && d.foto) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = d.foto.replace(/^fotos\//, 'fotos/mini/'); im.onerror = () => { im.onerror = null; im.src = d.foto; }; b.querySelector('.foto').appendChild(im); b.querySelector('.cd i').style.backgroundImage = `url("${im.src}")`; }
+  b.onclick = () => abrir(n, b);
+  return b;
+}
 function pintar(){
   const g = $('grid'); g.innerHTML = '';
   for (const n of ORDEN) g.appendChild(puerta(n));
   $('secuela').classList.toggle('hidden', !secuela);
-  if (secuela) { const g2 = $('grid2'); g2.innerHTML = ''; for (let n = 25; n <= 32; n++) g2.appendChild(puerta(n)); }
+  if (secuela) { const g2 = $('grid2'); g2.innerHTML = ''; for (let n = 25; n <= 32; n++) g2.appendChild(album(n)); }
   $('eyebrow-n').textContent = secuela ? '24 escenas + secuela' : '24 escenas';
   const antes = H.y < CONFIG.año || (H.y === CONFIG.año && H.m < 12);
   const quedan = DIAS.filter(d => disponible(d.dia) && !abiertas.has(d.dia)).length;
@@ -982,7 +1100,7 @@ function pintar(){
 }
 
 function abrir(n, btn){
-  if (!disponible(n)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); toast(`🎟 Esta escena se estrena el ${n} de diciembre`); return; }
+  if (!disponible(n)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); toast(n > 24 ? `💿 Este track sale el ${fechaTxt(n)[3]}` : `🎟 Esta escena se estrena el ${n} de diciembre`); return; }
   const d = DIAS.find(x => x.dia === n) || {dia:n};
   const nueva = !abiertas.has(n);
   btn.classList.add('opening'); const [x,y] = centro(btn); burst(x, y);
@@ -990,6 +1108,7 @@ function abrir(n, btn){
   callar(); if (d.cancion) sonido.tapar(true); if (/\.(mp3|m4a|ogg|wav)(\?|$)/i.test(d.cancion || '')) cancion.pre = sonar(d.cancion);
   const v = ytId(d.cancion); if (v && yt.ok) { $('sheet').classList.remove('hidden'); yt.p.loadVideoById({ videoId: v.id, startSeconds: v.t }); }
   if (n === 0) entradaPre(() => mostrar(d, nueva));
+  else if (n > 24) { sonido.telon(); setTimeout(() => mostrar(d, nueva), reduce ? 0 : 1250); } // el precinto se rompe y el CD sale girando
   else setTimeout(() => mostrar(d, nueva), reduce ? 0 : 520);
 }
 $('pre').onclick = () => abrir(0, $('pre'));
@@ -1017,8 +1136,15 @@ function entradaPre(fin){
 }
 
 function mostrar(d, nueva){
-  const pre = d.dia === 0;
-  $('s-day').textContent = d.dia; $('s-date').textContent = pre ? '30·11' : fechaTxt(d.dia)[2]; $('s-cap').textContent = pre ? '30 de noviembre · preestreno' : fechaTxt(d.dia)[3];
+  const pre = d.dia === 0, s2 = d.dia > 24, E = ERAS[d.dia];
+  $('sheet').classList.toggle('s2', s2);
+  if (s2) {
+    $('sheet').style.cssText = `--c1:${E[2]};--c2:${E[3]}`;
+    $('s-alb-1').textContent = `${ALBUM.tipo} · Track ${track(d.dia)}`;
+    $('s-alb-2').textContent = E[0]; $('s-alb-3').textContent = `concepto inspirado en ${E[1]} · ${ALBUM.version}`;
+    $('s-alb-i').style.backgroundImage = d.foto ? `url("${d.foto.replace(/^fotos\//, 'fotos/mini/')}")` : '';
+  } else $('sheet').style.cssText = '';
+  $('s-day').textContent = d.dia; $('s-date').textContent = pre ? '30·11' : fechaTxt(d.dia)[2]; $('s-cap').textContent = pre ? '30 de noviembre · preestreno' : s2 ? `photocard · ${fechaTxt(d.dia)[3]}` : fechaTxt(d.dia)[3];
   foto($('s-photo'), d.foto);
   $('s-msg').textContent = d.mensaje || '[AQUÍ TU MENSAJE]';
   $('s-tk').innerHTML = ''; { const tk = ticket(d.dia); if (tk) $('s-tk').appendChild(tk); }
@@ -1027,7 +1153,7 @@ function mostrar(d, nueva){
   $('yt-wrap').classList.toggle('off', !usaYt);
   $('s-stk').innerHTML = pegatina(d.tema);
   const cas = document.createElement('div'); cas.className = 'cassette';
-  cas.innerHTML = `<i></i><span>Nuestra playlist · ${pre ? 'Pista oculta' : d.dia > 24 ? 'Lado B · Pista ' + (d.dia - 24) : 'Lado A · Pista ' + d.dia}</span><i></i>`;
+  cas.innerHTML = `<i></i><span>Nuestra playlist · ${pre ? 'Pista oculta' : s2 ? `Track ${track(d.dia)} · ${E[0]}` : 'Lado A · Pista ' + d.dia}</span><i></i>`;
   $('s-song').prepend(cas);
   cielo.pausa = true; $('bg').classList.remove('hidden'); $('sheet').classList.remove('hidden');
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -1079,6 +1205,14 @@ function postCreditos(){
   if (postCreditos.on) return; postCreditos.on = true;
   const el = $('post'), ts = [];
   const paso = (ms, f) => ts.push(setTimeout(f, reduce ? 0 : ms));
+  $('post-tipo').textContent = ALBUM.tipo; $('post-alb').textContent = ALBUM.nombre;
+  $('post-sched').innerHTML = '';
+  for (let n = 25; n <= 32; n++) { // calendario de teasers, como un anuncio de comeback
+    const li = document.createElement('li'), [tit, , c1, c2] = ERAS[n], f = fechaTxt(n);
+    li.style.cssText = `--c1:${c1};--c2:${c2};animation-delay:${1.6 + (n - 25) * .16}s`;
+    li.innerHTML = `<i></i><span>${f[0]}.${n === 32 ? '01' : '12'}</span><small>TRACK ${track(n)}</small><b></b>`;
+    li.querySelector('b').textContent = tit; $('post-sched').appendChild(li);
+  }
   el.className = 'post'; void el.offsetWidth; el.classList.add('on');
   $('f-song').innerHTML = ''; sonido.tapar(true); sonido.proyector(1.6);
   const escribir = (id, txt) => { const p = $(id); p.textContent = ''; [...txt].forEach((c, i) => paso(i * 45, () => { p.textContent += c; })); };
@@ -1291,6 +1425,7 @@ $('year').textContent = CONFIG.año;
 { const t = CONFIG.titulo.trim(), i = t.lastIndexOf(' '), em = document.createElement('em');
   em.textContent = t.slice(i + 1); $('title').append(t.slice(0, i + 1), em); }
 $('subtitle').textContent = CONFIG.subtitulo;
+$('sq-tipo').textContent = ALBUM.tipo; $('sq-nombre').textContent = ALBUM.nombre;
 if (disponible(0) && !abiertas.has(0) && !(PRUEBA && !params.get('fecha'))) document.querySelector('.marquee .tag').textContent = 'Esta noche: preestreno exclusivo';
 $('w-title').textContent = CONFIG.titulo; $('w-text').textContent = CONFIG.bienvenida; $('w-btn').textContent = CONFIG.boton;
 if (PRUEBA) {
