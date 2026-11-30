@@ -463,6 +463,24 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .sheet.s2 .polaroid .cap{font:700 10px Figtree,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--c1);bottom:16px}
 .sheet.s2 .cassette{color:var(--c1)}.sheet.s2 .cassette i{background:linear-gradient(90deg,transparent,var(--c1))}
 
+/* corte brusco entre temporadas (jump cuts de cámara de mano) */
+.cut{position:fixed;inset:0;z-index:53;background:#000;display:none;overflow:hidden}
+.cut.on{display:block}
+.cut .fr{position:absolute;inset:-12%;background:#000 center/cover no-repeat}
+.cut.shake .fr{animation:mano .12s steps(2) infinite}
+@keyframes mano{50%{translate:6px -4px}}
+.cut .tx{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 12px;font:900 clamp(80px,30vw,180px)/.85 Figtree,sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:#fff}
+.cut .tx.small{font-size:clamp(38px,12vw,72px);letter-spacing:-.02em}
+.cut .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.cut .hud{position:absolute;inset:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);pointer-events:none;font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;text-shadow:0 0 3px #000,0 0 1px #000;mix-blend-mode:difference}
+.cut .k{position:absolute;width:26px;height:26px;border:2px solid #fff}
+.cut .tl{left:0;top:0;border-right:0;border-bottom:0}.cut .tr{right:0;top:0;border-left:0;border-bottom:0}
+.cut .bl{left:0;bottom:0;border-right:0;border-top:0}.cut .br{right:0;bottom:0;border-left:0;border-top:0}
+.cut .rec{position:absolute;left:36px;top:6px;color:#ff2d55;animation:chase .5s steps(1) infinite}
+.cut .cam{position:absolute;right:36px;top:6px}
+.cut .tc{position:absolute;left:36px;bottom:6px}
+.cut .bat{position:absolute;right:36px;bottom:6px}
+
 /* escena post-créditos: anuncio de comeback */
 .post{position:fixed;inset:0;z-index:52;background:#000;display:grid;place-items:center;text-align:center;color:#eee;opacity:0;transition:opacity .6s;padding:24px;cursor:pointer;overflow-y:auto}
 .post.on{opacity:1}.post.gone{display:none}
@@ -730,6 +748,13 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
   </div>
 </section>
 <section class="credits hidden" id="credits" aria-label="Créditos"><div class="roll" id="roll"></div></section>
+
+<!-- corte brusco entre temporadas -->
+<section class="cut" id="cut" aria-hidden="true">
+  <div class="fr"></div><div class="tx"></div><div class="scan"></div>
+  <div class="hud"><i class="k tl"></i><i class="k tr"></i><i class="k bl"></i><i class="k br"></i>
+    <span class="rec">● REC</span><span class="cam">CAM 02 · S1 → S2</span><span class="tc" id="cut-tc">00:00:24:00</span><span class="bat">▮▮▮▯</span></div>
+</section>
 
 <!-- escena post-créditos: desvela la temporada 2 -->
 <section class="post gone" id="post" aria-live="polite">
@@ -1200,11 +1225,53 @@ $('f-credits').onclick = () => {
 };
 function cerrarCreditos(){ rollAnim?.cancel(); $('credits').classList.add('hidden'); if (!secuela && abiertas.has(24)) postCreditos(); }
 
+/* ---------- corte brusco entre temporadas: jump cuts de cámara de mano, fotos de la temporada 1 y texto a pantalla completa ---------- */
+function corteBrusco(fin){
+  if (reduce) return fin();
+  const c = $('cut'), fr = c.querySelector('.fr'), tx = c.querySelector('.tx'), tc = $('cut-tc');
+  const fotos = DIAS.filter(d => d.dia >= 1 && d.dia <= 24 && d.foto).map(d => d.foto.replace(/^fotos\//, 'fotos/mini/')).sort(() => Math.random() - .5);
+  const F = (ms, o) => ({ ms, ...o });
+  // cada plano: foto (con filtro y encuadre torcido), color de fondo y/o texto. Duraciones de 60 a 450 ms, como un montaje a golpes
+  const planos = [
+    F(70,  { bg: '#fff', t: 'CUT', tc: '#000' }),
+    F(110, { img: 0, fx: 'grayscale(1) contrast(1.9)', r: -4, s: 1.25 }),
+    F(130, { bg: '#000', t: 'TEMPORADA 1', small: 1 }),
+    F(90,  { img: 1, fx: 'invert(1) contrast(1.4)', r: 3, s: 1.4 }),
+    F(100, { img: 2, fx: 'saturate(2.2) contrast(1.3)', r: -7, s: 1.6 }),
+    F(170, { bg: '#000', t: 'FIN?' }),
+    F(70,  { bg: '#000' }),
+    F(90,  { img: 3, fx: 'grayscale(1) brightness(1.4) contrast(2)', r: 6, s: 1.3 }),
+    F(100, { img: 4, fx: 'sepia(1) hue-rotate(-40deg) saturate(4)', r: -2, s: 1.8 }),
+    F(230, { bg: '#fff', t: 'NO.', tc: '#000' }),
+    F(60,  { bg: '#d1263c' }),
+    F(110, { img: 5, fx: 'contrast(1.6)', r: 9, s: 1.35 }),
+    F(300, { bg: '#000', t: '2' }),
+    F(450, { bg: '#000' })   // silencio total antes del comeback
+  ];
+  c.classList.add('on'); sonido.corte();
+  let i = 0, ms0 = performance.now();
+  (function plano(){
+    if (i >= planos.length) { c.classList.remove('on'); return fin(); }
+    const p = planos[i++];
+    fr.style.backgroundImage = p.img != null && fotos.length ? `url("${fotos[p.img % fotos.length]}")` : 'none';
+    fr.style.backgroundColor = p.bg || '#000';
+    fr.style.filter = p.fx || 'none';
+    fr.style.transform = `rotate(${p.r || 0}deg) scale(${p.s || 1}) translate(${(Math.random() - .5) * 8}%, ${(Math.random() - .5) * 8}%)`;
+    tx.textContent = p.t || ''; tx.style.color = p.tc || '#fff'; tx.classList.toggle('small', !!p.small);
+    c.classList.toggle('shake', i % 3 === 0);
+    const s = Math.floor((performance.now() - ms0) / 1000), f = Math.floor((performance.now() - ms0) / 40) % 25;
+    tc.textContent = `00:00:${String(24 + s).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+    if (i < planos.length - 1) sonido.clic();
+    setTimeout(plano, p.ms);
+  })();
+}
+
 /* ---------- escena post-créditos: se desvela la temporada 2 (25 dic – 1 ene) ---------- */
 function postCreditos(){
   if (postCreditos.on) return; postCreditos.on = true;
   const el = $('post'), ts = [];
   const paso = (ms, f) => ts.push(setTimeout(f, reduce ? 0 : ms));
+  DIAS.forEach(d => { if (d.dia >= 1 && d.dia <= 24 && d.foto) new Image().src = d.foto.replace(/^fotos\//, 'fotos/mini/'); }); // para el corte brusco
   $('post-tipo').textContent = ALBUM.tipo; $('post-alb').textContent = ALBUM.nombre;
   $('post-sched').innerHTML = '';
   for (let n = 25; n <= 32; n++) { // calendario de teasers, como un anuncio de comeback
@@ -1218,14 +1285,18 @@ function postCreditos(){
   const escribir = (id, txt) => { const p = $(id); p.textContent = ''; [...txt].forEach((c, i) => paso(i * 45, () => { p.textContent += c; })); };
   paso(1400, () => escribir('post-1', 'Espera Amor…'));
   paso(3000, () => escribir('post-2', '¿de verdad pensabas que esto se acababa aquí?'));
+  let cortando = false;
   const titulo = () => {
+    if (cortando || el.classList.contains('t2')) return; cortando = true;
     ts.forEach(clearTimeout); ts.length = 0;
     $('post-1').textContent = 'Espera Amor…'; $('post-2').textContent = '¿de verdad pensabas que esto se acababa aquí?';
-    el.classList.add('t2'); sonido.telon(); setTimeout(() => sonido.ding(), 700);
-    const [x, y] = centro($('post-t')); setTimeout(() => burst(x, y, { n: 40, spread: 220, dur: 1600 }), 600);
+    corteBrusco(() => { // corte brusco entre temporadas y, después, el comeback
+      el.classList.add('t2'); sonido.telon(); setTimeout(() => sonido.ding(), 700);
+      const [x, y] = centro($('post-t')); setTimeout(() => burst(x, y, { n: 40, spread: 220, dur: 1600 }), 600);
+    });
   };
-  paso(6400, titulo);
-  el.onclick = e => { if (!el.classList.contains('t2')) titulo(); };
+  paso(6000, titulo);
+  el.onclick = e => titulo();
   $('post-btn').onclick = e => {
     e.stopPropagation();
     secuela = true; try { localStorage.setItem('adviento-secuela', '1'); } catch {}
@@ -1409,6 +1480,17 @@ const sonido = (function(){
     proyector(seg){ if (!ac) return; const t = ac.currentTime; // traqueteo del proyector
       for (let k = 0; k < seg * 18; k++) { const s = ac.createBufferSource(), g = ac.createGain(), bp = ac.createBiquadFilter(), tk = t + k / 18;
         s.buffer = ruido(); bp.type = 'bandpass'; bp.frequency.value = 1800; env(g, tk, .001, .05, .025); s.connect(bp); bp.connect(g); g.connect(master); s.start(tk, Math.random() * .5); s.stop(tk + .04); } },
+    corte(){ if (!ac) return; const t = ac.currentTime; // la cinta se para de golpe (tape stop) + golpe seco
+      const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(28, t + .42);
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(2400, t); lp.frequency.exponentialRampToValueAtTime(120, t + .42);
+      g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .45);
+      o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + .5);
+      const s = ac.createBufferSource(), sg = ac.createGain(); s.buffer = ruido(); env(sg, t, .001, .35, .09); s.connect(sg); sg.connect(master); s.start(t); s.stop(t + .12); },
+    clic(){ if (!ac) return; const t = ac.currentTime; // corte de plano: clic de cinta
+      const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ruido(); hp.type = 'highpass'; hp.frequency.value = 1500;
+      env(g, t, .001, .22, .03); s.connect(hp); hp.connect(g); g.connect(master); s.start(t, Math.random() * .5); s.stop(t + .05);
+      tono(55 + Math.random() * 30, t, .08, .2, 'square'); },
     ding(){ if (!ac) return; const t = ac.currentTime; [60, 64, 67, 72].forEach((n, i) => tono(f(n), t + i * .03, 1.6, .06, 'triangle')); },
     mudo(){ return mudo; },
     alternar(){ mudo = !mudo; try { localStorage.setItem('adviento-mudo', mudo ? '1' : '0'); } catch {}
