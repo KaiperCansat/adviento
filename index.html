@@ -665,6 +665,39 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .c1-saltar{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px);border:0;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);border-radius:999px;padding:7px 13px;font:600 12px Figtree,sans-serif;cursor:pointer;z-index:2}
 .fugaz{position:absolute;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;transform:rotate(-24deg);opacity:0}
 
+/* 2 de diciembre: el telón se abre y no hay nada… alguien se ha llevado la Navidad */
+.vacio{position:fixed;inset:0;z-index:39;background:#000;color:#f2f2f2;overflow:hidden;font-family:ui-monospace,"SF Mono",Menlo,monospace;-webkit-user-select:none;user-select:none;touch-action:none}
+.vacio::before{content:"";position:absolute;inset:-50%;opacity:.09;pointer-events:none;z-index:6;animation:grano .5s steps(4) infinite;
+  background:repeating-radial-gradient(circle at 17% 32%,#fff 0 .6px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 64%,#fff 0 .5px,transparent 1px 4px)}
+@keyframes grano{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.vacio::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:7;box-shadow:inset 0 9vh 0 #000,inset 0 -9vh 0 #000}
+.v-txt{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;letter-spacing:.32em;line-height:1.9;text-transform:uppercase;z-index:5}
+.v-txt .cur{display:inline-block;width:.6em;height:1.1em;margin-left:.15em;vertical-align:-.2em;background:#f2f2f2;animation:cursor .8s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+.v-txt.glitch{animation:vglitch .22s steps(2) 2}
+@keyframes vglitch{0%{transform:translate(-50%,-50%);text-shadow:2px 0 #ff2a55,-2px 0 #22e6ff}50%{transform:translate(calc(-50% + 3px),calc(-50% - 1px)) skewX(6deg)}100%{transform:translateY(-50%)}}
+.v-txt{left:24px}
+.v-sig{position:absolute;left:0;right:0;bottom:calc(9vh + 18px);text-align:center;font-size:10px;letter-spacing:.4em;color:rgba(242,242,242,.4);z-index:8;text-transform:uppercase;animation:titila 1.1s ease-in-out infinite alternate}
+.v-cont{position:absolute;left:0;right:0;top:calc(9vh + 16px);text-align:center;font-size:11px;letter-spacing:.4em;z-index:8;opacity:0;transition:opacity .6s}
+.vacio.linterna .v-cont{opacity:.85}
+.v-items{position:absolute;inset:0;z-index:2}
+.v-item{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;font-size:30px;line-height:56px;padding:0;cursor:pointer;filter:grayscale(.3) brightness(.85);transition:transform .25s;-webkit-tap-highlight-color:transparent}
+.v-item.nuevo{animation:aparecer 1.4s ease-out}
+@keyframes aparecer{from{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3)}}
+.v-item.cogido{pointer-events:none}
+.v-osc{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(circle var(--r,95px) at var(--x,50%) var(--y,50%),rgba(255,240,205,.07) 0,rgba(255,240,205,.03) 55%,rgba(0,0,0,.985) 100%)}
+.vacio.final .v-osc{transition:--r 0s}
+.v-aviso{position:absolute;left:0;right:0;top:calc(9vh + 44px);text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;z-index:8;color:#fff1b8;opacity:0;transition:opacity .4s}
+.v-aviso.on{opacity:1}
+/* la Navidad vuelve: las luces parpadean y el calendario cae en su sitio */
+body.vuelve .lights{animation:enciende 1.6s steps(1) both}
+@keyframes enciende{0%,20%,45%{opacity:0}10%,30%,60%,100%{opacity:1}}
+body.vuelve .grid .door{animation:caeDoor .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 45ms + .6s)}
+@keyframes caeDoor{from{opacity:0;transform:translateY(-70vh) rotate(var(--rot,8deg))}}
+.door.recuperada{animation:hoy2 1.6s ease-in-out infinite !important;z-index:3}
+@keyframes hoy2{50%{box-shadow:0 0 0 3px #fff1b8,0 0 40px rgba(255,241,184,.9);transform:scale(1.06)}}
+
 /* día 11: bug */
 .bug{position:fixed;inset:0;z-index:55;display:grid;place-items:center;text-align:center;color:#fff;background:rgba(8,4,12,.86);opacity:0;transition:opacity .15s;padding:24px}
 .bug.on{opacity:1}.bug.gone{display:none}
@@ -1349,6 +1382,7 @@ const SECRETOS = {
   telon:  ['🎭','El telón','Mantuviste el dedo sobre el título y el telón volvió a caer','Mantén el dedo sobre tu nombre'],
   accion: ['🎬','¡Acción!','Tocaste la claqueta de una escena','Toda escena empieza con un clac'],
   clauer: ['🔑','El clauer','Tocaste el llavero del día 1 y volvió aquel primer mensaje','El primer día cuelga algo pequeñito que lo empezó todo'],
+  navidad: ['🔦','La Navidad robada','Alumbraste la oscuridad y le devolviste la Navidad al calendario','Un día el telón se abrirá y no habrá nada…'],
   velas:  ['🎂','16 velas','Soplaste las 16 velas de tu tarta','El día 7 la foto esconde algo dulce'],
   // temporada 2: solo aparecen después de la escena post-créditos
   lightstick: ['💡','Lightstick','Tocaste el nombre del álbum como en un concierto y se encendió el lightstick','Toca el nombre del álbum una y otra vez, como en un concierto', 2],
@@ -1610,6 +1644,73 @@ function estrellas(fin){
       c.querySelector('.c1-cab span').textContent = '';
     }, 900);
   }));
+}
+
+
+/* ---------- 2 de diciembre: el telón se abre y no hay nada ---------- */
+const NAV2 = 'adviento-navidad2';
+let navidadOk = false; try { navidadOk = localStorage.getItem(NAV2) === '1'; } catch {}
+// la primera vez que entra a partir del 2 de diciembre sin haber abierto aún la escena 2
+const misterio2 = () => (PRUEBA && params.get('misterio')) || (!navidadOk && !abiertas.has(2) && !(PRUEBA && !params.get('fecha')) && HN >= fechaDe(2));
+const COSAS2 = [['💡','las luces'],['❄️','la nieve'],['🌙','la luna'],['⭐','la estrella'],['🎟️','la escena 2']];
+async function navidad2(th){
+  const v = document.createElement('div'); v.className = 'vacio';
+  v.innerHTML = `<div class="v-items"></div><div class="v-osc"></div><div class="v-txt"></div><div class="v-cont"></div><div class="v-aviso"></div><div class="v-sig"></div>`;
+  document.body.appendChild(v);
+  const txt = v.querySelector('.v-txt'), sig = v.querySelector('.v-sig');
+  setTimeout(() => th.classList.add('gone'), 1800);
+  // escribe letra a letra; toca para seguir
+  let salto = null; v.addEventListener('click', () => salto?.());
+  const escribe = async (t, pausa = 2300) => {
+    txt.innerHTML = '<span></span><i class="cur"></i>'; const sp = txt.firstChild;
+    for (const ch of t) { sp.textContent += ch; if (ch !== ' ') sonido.tecla(); await espera(55); }
+    if (Math.random() < .5) { txt.classList.remove('glitch'); void txt.offsetWidth; txt.classList.add('glitch'); }
+    await new Promise(r => { salto = r; setTimeout(r, pausa); }); salto = null;
+  };
+  await espera(3200); // silencio: solo negro
+  txt.innerHTML = '<i class="cur"></i>'; await espera(2200);
+  sig.textContent = 'toca para seguir';
+  for (const t of ['¿Hola?', 'Aquí debería haber un calendario', 'Y una Navidad entera', 'Alguien se la ha llevado', 'Pero se le han caído cosas por el camino', 'Coge la linterna 🔦']) await escribe(t);
+  txt.textContent = ''; sig.textContent = 'mueve el dedo para alumbrar';
+  // la linterna: la luz sigue el dedo y las cosas solo se ven al alumbrarlas
+  v.classList.add('linterna');
+  const osc = v.querySelector('.v-osc'), items = v.querySelector('.v-items'), cont = v.querySelector('.v-cont'), aviso = v.querySelector('.v-aviso');
+  const luz = e => { osc.style.setProperty('--x', e.clientX + 'px'); osc.style.setProperty('--y', e.clientY + 'px'); };
+  v.addEventListener('pointermove', luz); v.addEventListener('pointerdown', luz);
+  let n = 0; cont.textContent = `0 / ${COSAS2.length}`;
+  const sitios = [];
+  const poner = ([ico, nom], ultimo) => {
+    let x, y, k = 0;
+    do { x = 12 + Math.random() * 76; y = 22 + Math.random() * 56; k++; } while (k < 60 && sitios.some(([a, b]) => Math.hypot((a - x) * innerWidth / 100, (b - y) * innerHeight / 100) < 110));
+    sitios.push([x, y]);
+    const b = document.createElement('button'); b.className = 'v-item' + (ultimo ? ' nuevo' : ''); b.textContent = ico; b.setAttribute('aria-label', nom);
+    b.style.left = x + '%'; b.style.top = y + '%';
+    b.onclick = e => { e.stopPropagation(); coger(b, nom); };
+    items.appendChild(b);
+  };
+  COSAS2.slice(0, -1).forEach(c => poner(c));
+  const coger = (b, nom) => {
+    b.classList.add('cogido'); n++; cont.textContent = `${n} / ${COSAS2.length}`; sonido.ding(); navigator.vibrate?.(20);
+    const [x, y] = centro(b); burst(x, y, {n:16, html:['✦','·','✧'], spread:70});
+    b.animate([{transform:'scale(1)',opacity:1},{transform:'scale(2.2)',opacity:1,offset:.4},{transform:'scale(.2) translateY(-200px)',opacity:0}], {duration:900, fill:'forwards', easing:'ease-in'});
+    aviso.textContent = `Has encontrado ${nom}`; aviso.classList.add('on'); clearTimeout(coger.t); coger.t = setTimeout(() => aviso.classList.remove('on'), 1600);
+    if (n === COSAS2.length - 1) setTimeout(() => { poner(COSAS2.at(-1), true); aviso.textContent = 'Algo más ha aparecido en la oscuridad…'; aviso.classList.add('on'); sonido.tecla(); }, 1300);
+    if (n === COSAS2.length) fin();
+  };
+  async function fin(){
+    sig.textContent = ''; await espera(1300);
+    aviso.classList.remove('on'); txt.style.zIndex = 9; await escribe('Lo tienes todo', 1500);
+    await escribe('Devuélvele la Navidad al calendario', 1600); txt.textContent = '';
+    // la luz se abre hasta llenarlo todo y aparece el calendario de vuelta
+    const t0 = performance.now();
+    await new Promise(r => { (function abre(t){ const p = Math.min(1, (t - t0) / 1400); osc.style.setProperty('--r', (95 + p * p * 1600) + 'px'); p < 1 ? requestAnimationFrame(abre) : r(); })(t0); });
+    try { localStorage.setItem(NAV2, '1'); } catch {} navidadOk = true;
+    document.querySelectorAll('#grid .door').forEach((d, i) => { d.style.setProperty('--i', i); d.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (4 + i % 5 * 3)) + 'deg'); });
+    document.body.classList.add('vuelve'); v.style.transition = 'opacity 1s'; v.style.opacity = 0; setTimeout(() => v.remove(), 1000);
+    sonido.ding(); sonido.musica(); scrollTo(0, 0);
+    setTimeout(() => { fuegos(6); toast('🎄 Has recuperado la Navidad, Amor 🫰🏼'); secreto('navidad'); }, 1400);
+    setTimeout(() => { document.body.classList.remove('vuelve'); const d2 = document.querySelector('.door[data-n="2"]'); if (d2) { d2.classList.add('recuperada'); d2.scrollIntoView({behavior:'smooth', block:'center'}); d2.addEventListener('click', () => d2.classList.remove('recuperada'), {once:true}); } }, 3200);
+  }
 }
 
 // 7. Claqueta: toca la claqueta de cualquier escena
@@ -2184,8 +2285,10 @@ function cuentaAtras(fin){
 }
 $('w-btn').onclick = () => {
   const th = $('theater');
+  avisarMati('🎬 Acaba de pulsar «' + CONFIG.boton + '» y ha entrado al calendario');
   th.classList.add('open');
   sonido.init(); sonido.telon();
+  if (misterio2()) return navidad2(th); // easter egg: el 2 de diciembre detrás del telón no hay nada
   setTimeout(() => cuentaAtras(() => { th.classList.add('gone'); sonido.ding(); sonido.musica(); }), reduce ? 0 : 1500);
 };
 
