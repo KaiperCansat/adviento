@@ -3139,7 +3139,7 @@ function juego11(fin){
       m.classList.remove('vibra');
       await decir('mati', '…¿la chica del llavero? 😳');
       callaCaja();
-      await boton('📱 Abrir el mensaje', () => meme(true));
+      await boton('📱 Abrir el mensaje', () => meme(false));
       m.classList.remove('on');
       $('j-cara').innerHTML = figura({ ...PJ.mati, cara: 'feliz' }, '2 0 50 46');
       jg.classList.add('stare', 'feliz');
