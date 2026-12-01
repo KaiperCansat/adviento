@@ -2777,7 +2777,6 @@ if (PRUEBA) {
 }
 puntos(); pintar();
 // easter eggs con fecha: nota del 1 de diciembre y globos del 7
-if (esHoy(1) || (PRUEBA && params.get('nota'))) notaIphone();
 if (esHoy(7) || (PRUEBA && params.get('globos'))) { const t = setInterval(() => { if ($('theater').classList.contains('gone')) { clearInterval(t); globos(); } }, 600); }
 </script>
 </body>
