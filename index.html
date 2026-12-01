@@ -638,17 +638,12 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 @keyframes wrIn{from{opacity:0;transform:translateY(46px) scale(.94)}}
 .wr-s h2,.wr-ol li{-webkit-text-stroke:.14em var(--bg);paint-order:stroke fill}
 .wr-s p{text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),2px 2px 0 var(--bg),-2px -2px 0 var(--bg),2px -2px 0 var(--bg),-2px 2px 0 var(--bg)}
-.wr-num{--h:0;scale:calc(1 + var(--h) * .22);transform-origin:left center;color:color-mix(in srgb,var(--tx),#ff7a00 calc(var(--h) * 100%));animation:wrTiembla .07s linear infinite}
+.wr-num{--h:0;white-space:nowrap;scale:calc(1 + var(--h) * .12);transform-origin:left center;color:color-mix(in srgb,var(--tx),#ff7a00 calc(var(--h) * 100%));animation:wrTiembla .07s linear infinite}
 @keyframes wrTiembla{25%{translate:calc(var(--h) * -7px) calc(var(--h) * 5px)}75%{translate:calc(var(--h) * 6px) calc(var(--h) * -6px)}}
 .wr.calor{animation:wrCalor .5s ease-in-out infinite alternate}
 @keyframes wrCalor{to{box-shadow:inset 0 -30vh 80px -20px rgba(255,90,0,.55)}}
-.wr-fuego{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to bottom,#fff3b0 0,#ffc400 40px,#ff5a00 110px,#b01200 200px,#2a0400 340px,#000 520px);
-  -webkit-mask:radial-gradient(34px 90px at 50% 100%,#000 97%,#0000) 0 0/68px 90px repeat-x,linear-gradient(#000,#000) 0 89px/100% 100% no-repeat;mask:radial-gradient(34px 90px at 50% 100%,#000 97%,#0000) 0 0/68px 90px repeat-x,linear-gradient(#000,#000) 0 89px/100% 100% no-repeat;
-  animation:wrArde 1.9s cubic-bezier(.5,0,.3,1) forwards,wrLlama .12s steps(2) infinite}
-@keyframes wrArde{from{translate:0 105%}to{translate:0 -8%}}
-@keyframes wrLlama{50%{filter:brightness(1.25) hue-rotate(-8deg)}}
-.wr.quema .wr-s{animation:wrCeniza 1.3s .5s ease-in forwards}
-@keyframes wrCeniza{to{filter:brightness(0) blur(3px);opacity:0;translate:0 -30px}}
+.wr-cv{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.wr-s.arde small,.wr-s.arde p{transition:filter 1s .3s,opacity 1s .3s;filter:brightness(0) blur(2px);opacity:0}
 .wr-card{margin:0 auto;max-width:340px;padding:18px;border-radius:14px;background:#f573a0;color:#14051a;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .wr-card img{display:block;width:62%;aspect-ratio:1;object-fit:cover;margin:0 auto 14px;border:4px solid #14051a}
 .wr-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -2141,6 +2136,52 @@ function wrMusica(){
   const iv = setInterval(tick, 40); tick();
   return () => { clearInterval(iv); const n = ac.currentTime; out.gain.cancelScheduledValues(n); out.gain.setValueAtTime(out.gain.value, n); out.gain.linearRampToValueAtTime(0, n + .6); setTimeout(() => ac.close(), 800); };
 }
+// el póster se quema como papel desde los números: humo, borde de brasa que avanza desigual, chamuscado y al final caen las cenizas
+function papel(w, num, vivo, fin){
+  const cv = document.createElement('canvas'); cv.className = 'wr-cv'; const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; w.appendChild(cv); const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  const N = 96, humo = [], chispas = [], ceniza = []; let r, vr, ox = 0, oy = 0, tq = 0, tb = 0, tc = 0, fase = 0, last = performance.now();
+  const api = { ardiendo: false, arder(){ const b = num.getBoundingClientRect(); ox = b.left + b.width / 2; oy = b.top + b.height / 2;
+    r = Array.from({length: N}, () => 3 + Math.random() * 8); vr = Array.from({length: N}, () => .5 + Math.random()); api.ardiendo = true; fase = 1; } };
+  const borde = extra => { c.beginPath(); for (let i = 0; i <= N; i++) { const a = i % N, th = a / N * Math.PI * 2, rr = r[a] + extra * (.6 + .4 * Math.sin(a * 7.3 + tq * 3));
+    i ? c.lineTo(ox + Math.cos(th) * rr, oy + Math.sin(th) * rr) : c.moveTo(ox + Math.cos(th) * rr, oy + Math.sin(th) * rr); } c.closePath(); };
+  const lejos = () => Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 60;
+  (function loop(t){
+    if (!vivo() || !cv.isConnected) return cv.remove();
+    const dt = Math.min(.05, (t - last) / 1000); last = t; tq += dt; c.clearRect(0, 0, W, H);
+    if (fase < 2) { // humo saliendo de los números, cada vez más
+      const b = num.getBoundingClientRect(), n = Math.min(6, 1 + tq * 1.2);
+      for (let i = 0; i < n; i++) if (Math.random() < .55) humo.push({x: b.left + Math.random() * b.width, y: b.top + b.height * (.2 + Math.random() * .5), r: 5 + Math.random() * 9, vx: (Math.random() - .5) * 24, vy: -45 - Math.random() * 55, a: .3 + Math.random() * .25, v: 0});
+    }
+    for (let i = humo.length - 1; i >= 0; i--) { const h = humo[i]; h.v += dt; if (h.v > 2.6) { humo.splice(i, 1); continue; }
+      h.x += h.vx * dt + Math.sin(h.v * 2 + h.r) * 14 * dt; h.y += h.vy * dt; h.r += 24 * dt; const al = h.a * (1 - h.v / 2.6);
+      const g = c.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.r); g.addColorStop(0, `rgba(55,50,50,${al})`); g.addColorStop(1, 'rgba(55,50,50,0)'); c.fillStyle = g; c.beginPath(); c.arc(h.x, h.y, h.r, 0, 7); c.fill(); }
+    if (fase === 1) { // el agujero crece desigual y cada vez más rápido
+      tb += dt; for (let i = 0; i < N; i++) { vr[i] = Math.min(1.5, Math.max(.35, vr[i] + (Math.random() - .5) * dt * 3)); r[i] += (70 + tb * tb * 220) * vr[i] * dt; }
+      for (let i = 0; i < N; i++) r[i] = (r[(i + N - 1) % N] + r[i] * 2 + r[(i + 1) % N]) / 4;
+      c.lineJoin = 'round';
+      c.strokeStyle = 'rgba(70,35,8,.28)'; c.lineWidth = 46; borde(18); c.stroke();
+      c.strokeStyle = 'rgba(45,20,4,.55)'; c.lineWidth = 18; borde(8); c.stroke();
+      c.fillStyle = '#0b0606'; borde(0); c.fill();
+      c.save(); c.shadowColor = '#ff5a00'; c.shadowBlur = 16; c.strokeStyle = '#ff6a10'; c.lineWidth = 5; borde(0); c.stroke(); c.restore();
+      c.strokeStyle = '#ffe08a'; c.lineWidth = 1.6; c.stroke();
+      if (Math.random() < .5) { const a = Math.floor(Math.random() * N), th = a / N * Math.PI * 2; chispas.push({x: ox + Math.cos(th) * r[a], y: oy + Math.sin(th) * r[a], vx: (Math.random() - .5) * 60, vy: -60 - Math.random() * 90, v: 0}); }
+      if (Math.random() < .12) sonido.hat();
+      if (Math.min(...r) > lejos()) { fase = 2; for (let i = 0; i < 150; i++) ceniza.push({x: Math.random() * W, y: Math.random() * H * 1.1 - H * .3, s: 2 + Math.random() * 6, vy: 40 + Math.random() * 80, ro: Math.random() * 6, vro: (Math.random() - .5) * 6, sw: Math.random() * 6, brasa: Math.random() < .22 ? 1 : 0}); }
+    }
+    for (let i = chispas.length - 1; i >= 0; i--) { const s = chispas[i]; s.v += dt; if (s.v > .9) { chispas.splice(i, 1); continue; } s.x += s.vx * dt; s.y += s.vy * dt;
+      c.fillStyle = `rgba(255,${180 - s.v * 120 | 0},60,${1 - s.v / .9})`; c.fillRect(s.x, s.y, 2.4, 2.4); }
+    if (fase === 2) { // todo quemado: caen las cenizas
+      tc += dt; c.fillStyle = '#0b0606'; c.fillRect(0, 0, W, H);
+      for (const a of ceniza) { a.y += a.vy * dt; a.x += Math.sin(tc * 2 + a.sw) * 22 * dt; a.ro += a.vro * dt; if (a.brasa) a.brasa = Math.max(0, a.brasa - dt * .5);
+        c.save(); c.translate(a.x, a.y); c.rotate(a.ro); c.fillStyle = a.brasa ? `rgb(${120 + a.brasa * 135 | 0},${60 + a.brasa * 60 | 0},30)` : '#5d5753';
+        c.beginPath(); c.moveTo(-a.s, -a.s * .4); c.lineTo(a.s * .7, -a.s * .6); c.lineTo(a.s, a.s * .5); c.lineTo(-a.s * .5, a.s * .6); c.closePath(); c.fill(); c.restore(); }
+      if (tc > 1.2 && !api.caido) { api.caido = true; fin(); }
+    }
+    requestAnimationFrame(loop);
+  })(last);
+  return api;
+}
 function wrapped(luego){
   sonido.init(); callar(); sonido.tapar(true); const paraMusica = wrMusica();
   const w = document.createElement('div'); w.className = 'wr';
@@ -2150,25 +2191,27 @@ function wrapped(luego){
   const fin = () => { clearTimeout(t); k = -1; paraMusica(); sonido.tapar(false); w.remove(); if (typeof luego === 'function') luego(); };
   const ir = n => {
     if (n >= WRAPPED.length) { fuegos(4); return fin(); } k = Math.max(0, n); clearTimeout(t);
-    w.querySelector('.wr-fuego')?.remove(); w.classList.remove('quema', 'calor');
-    const [bg, ac, tx, dc, html] = WRAPPED[k], dur = html.includes('wr-num') ? 9600 : dc === 'resumen' || html.includes('wr-ol') ? 8000 : 5500;
+    w.querySelector('.wr-cv')?.remove(); w.classList.remove('calor');
+    const [bg, ac, tx, dc, html] = WRAPPED[k], dur = html.includes('wr-num') ? 14000 : dc === 'resumen' || html.includes('wr-ol') ? 8000 : 5500;
     w.style.setProperty('--bg', bg); w.style.setProperty('--ac', ac); w.style.setProperty('--tx', tx);
     deco.className = 'wr-deco d-' + dc; sl.innerHTML = dc === 'resumen' ? wrResumen() : html;
     sl.classList.remove('in'); void sl.offsetWidth; sl.classList.add('in');
     const num = sl.querySelector('.wr-num');
-    if (num) { // los minutos nunca paran: cada vez más rápido hasta que el póster entero se quema
-      const kk = k, p = sl.querySelector('p'), t0 = performance.now(); let val = 0, vel = 40000, last = t0;
+    if (num) { // los minutos nunca paran: cada vez más rápido, sale humo de los números y el póster arde como papel
+      const kk = k, p = sl.querySelector('p'), t0 = performance.now(); let val = 0, vel = 40000, last = t0, pa = null;
       (function sube(tt){
         if (k !== kk) return; const dt = (tt - last) / 1000, e = (tt - t0) / 1000; last = tt;
-        vel *= 1 + dt * .9; val += vel * dt; num.textContent = Math.floor(val).toLocaleString('es-ES');
+        vel *= 1 + dt * (pa?.ardiendo ? 2.6 : .9); val += vel * dt; num.textContent = Math.floor(val).toLocaleString('es-ES');
+        num.style.setProperty('font-size', Math.min(92, innerWidth * .86 / (num.textContent.length * .6)) + 'px', 'important');
         num.style.setProperty('--h', Math.min(1, e / 7));
-        if (e > 3.5 && !w.classList.contains('calor')) { w.classList.add('calor'); p.textContent = 'espera, que esto no para de subir'; }
+        if (e > 3.5 && !pa) { w.classList.add('calor'); p.textContent = 'espera, que esto no para de subir'; pa = papel(w, num, () => k === kk, async () => { // el fondo ya es ceniza: los números se descuelgan por la derecha, quedan colgando y caen
+          await num.animate([{rotate: '0deg'}, {rotate: '104deg', offset: .45}, {rotate: '80deg', offset: .65}, {rotate: '95deg', offset: .82}, {rotate: '90deg'}], {duration: 1500, easing: 'ease-in', fill: 'forwards'}).finished;
+          sonido.kick(); navigator.vibrate?.(40); await espera(700); if (k !== kk) return;
+          sonido.boom(); await num.animate([{translate: '0 0'}, {translate: '0 140vh'}], {duration: 900, easing: 'cubic-bezier(.55,0,.9,.55)', fill: 'forwards'}).finished;
+          if (k === kk) ir(kk + 1); }); }
         if (e > 5.8 && !p.dataset.f) { p.dataset.f = 1; p.textContent = 'AJSKJAKSJ QUE SE QUEMA 🔥'; }
-        if (e < 7.6) return requestAnimationFrame(sube);
-        w.classList.add('quema'); const fu = document.createElement('div'); fu.className = 'wr-fuego'; w.appendChild(fu);
-        sonido.boom(); navigator.vibrate?.([80, 40, 120]);
-        for (let i = 0; i < 6; i++) setTimeout(() => k === kk && burst(Math.random() * innerWidth, innerHeight * (.3 + Math.random() * .6), {n: 10, html: ['🔥', '✦', '·'], spread: 120}), i * 160);
-        t = setTimeout(() => ir(kk + 1), 2000);
+        if (e > 7.6 && !pa.ardiendo) { pa.arder(); sl.classList.add('arde'); sonido.boom(); navigator.vibrate?.([80, 40, 120]); }
+        requestAnimationFrame(sube);
       })(t0);
     }
     bars.forEach((x, i) => { x.style.animation = 'none'; x.style.width = i < k ? '100%' : '0'; });
