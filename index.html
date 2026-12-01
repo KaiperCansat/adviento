@@ -598,6 +598,65 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .err-ino{font:900 clamp(40px,13vw,70px)/1 Figtree,sans-serif;color:#9be36b;text-shadow:4px 4px 0 #5b2a86;transform:scale(0) rotate(-12deg);transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
 .err-ino.on{transform:scale(1) rotate(-6deg)}
 /* temporada 2: las 12 uvas */
+.wr{position:fixed;inset:0;z-index:70;display:grid;place-items:center;overflow:hidden;background:var(--bg);color:var(--tx);-webkit-user-select:none;user-select:none;cursor:pointer;font-family:Figtree,sans-serif}
+.wr-bars{position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px}
+.wr-bars i{flex:1;height:3px;border-radius:3px;background:color-mix(in srgb,var(--tx) 30%,transparent);overflow:hidden}
+.wr-bars b{display:block;height:100%;width:0;background:var(--tx)}
+@keyframes wrBar{to{width:100%}}
+.wr-x{position:absolute;z-index:3;top:calc(26px + env(safe-area-inset-top));right:14px;border:0;background:none;color:var(--tx);font-size:22px;cursor:pointer}
+.wr-deco{position:absolute;inset:0;pointer-events:none}
+.wr-deco::before,.wr-deco::after{content:"";position:absolute}
+.d-sol::before{width:150vmax;height:150vmax;left:50%;top:78%;translate:-50% -50%;background:repeating-conic-gradient(var(--ac) 0 9deg,transparent 0 18deg);animation:wrGira 30s linear infinite}
+.d-sol::after{width:44vmin;height:44vmin;left:50%;top:78%;translate:-50% -50%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 18px var(--ac)}
+.d-ondas::before{inset:-20%;background:repeating-radial-gradient(circle at 85% 90%,var(--ac) 0 22px,transparent 0 48px);opacity:.9;animation:wrLatido 2.4s ease-in-out infinite}
+.d-bloques::before{right:-6vmin;bottom:-6vmin;width:70vmin;height:70vmin;background:conic-gradient(var(--ac) 25%,transparent 0 50%,var(--ac) 0 75%,transparent 0) 0 0/17.5vmin 17.5vmin;transform:rotate(-12deg);animation:wrSube .8s cubic-bezier(.2,1.4,.4,1) both}
+.d-bloques::after{left:-10vmin;top:12%;width:36vmin;height:36vmin;border-radius:50%;border:5vmin solid var(--ac)}
+.d-luna::before{right:-14vmin;top:8%;width:70vmin;height:70vmin;border-radius:50%;box-shadow:-9vmin 6vmin 0 0 var(--ac);animation:wrGira 14s linear infinite;transform-origin:50% 50%}
+.d-luna::after{inset:0;background:radial-gradient(circle,var(--tx) 1.5px,transparent 2px) 0 0/46px 46px;opacity:.35}
+.d-gotas::before{inset:-50% 0 0;background:repeating-linear-gradient(100deg,transparent 0 26px,var(--ac) 26px 30px,transparent 30px 70px);opacity:.55;animation:wrLluvia 1.1s linear infinite}
+.d-avion::before{left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(-8deg,var(--ac) 0 3px,transparent 3px 26px);opacity:.75;mask:linear-gradient(transparent,#000);-webkit-mask:linear-gradient(transparent,#000)}
+.d-avion::after{inset:0;background:radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/34px 50px;opacity:.5}
+.d-rayas::before{inset:-30%;background:repeating-linear-gradient(45deg,var(--ac) 0 30px,transparent 30px 90px);opacity:.9;animation:wrDesliza 3s linear infinite}
+.d-resumen::before{inset:0;background:repeating-conic-gradient(from 0deg at 50% 0,var(--ac) 0 6deg,transparent 0 12deg);opacity:.25}
+@keyframes wrGira{to{rotate:360deg}}
+@keyframes wrLatido{50%{scale:1.06}}
+@keyframes wrSube{from{translate:0 60vmin}}
+@keyframes wrLluvia{to{translate:-12px 70px}}
+@keyframes wrDesliza{to{translate:127px 0}}
+.wr-s{position:relative;z-index:2;width:100%;max-width:520px;padding:0 26px;text-align:left}
+.wr-s small{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--tx);color:var(--bg);font:800 12px Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.wr-s h2{margin:16px 0 18px;font:900 clamp(54px,17vw,110px)/.86 Figtree,sans-serif;letter-spacing:-.055em;overflow-wrap:anywhere}
+.wr-s .wr-big{font-size:clamp(120px,46vw,260px)}
+.wr-s p{margin:0;max-width:22em;font:700 19px/1.4 Figtree,sans-serif}
+.wr-ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:w}
+.wr-ol li{counter-increment:w;display:flex;align-items:baseline;gap:14px;font:900 clamp(28px,9vw,52px)/1.12 Figtree,sans-serif;letter-spacing:-.03em}
+.wr-ol2 li{font-size:clamp(22px,6.6vw,38px)}
+.wr-ol li::before{content:counter(w);min-width:1.1em;font-size:.6em;opacity:.8}
+.wr-s.in>*,.wr-s.in .wr-ol li{animation:wrIn .55s cubic-bezier(.2,1.3,.4,1) both}.wr-s.in h2{animation-delay:.1s}.wr-s.in p{animation-delay:.28s}
+.wr-s.in .wr-ol li:nth-child(n){animation-delay:calc(var(--d,0) * 1s)}
+.wr-ol li:nth-child(1){--d:.15}.wr-ol li:nth-child(2){--d:.3}.wr-ol li:nth-child(3){--d:.45}.wr-ol li:nth-child(4){--d:.6}.wr-ol li:nth-child(5){--d:.75}.wr-ol li:nth-child(6){--d:.9}.wr-ol li:nth-child(7){--d:1.05}.wr-ol li:nth-child(8){--d:1.2}
+@keyframes wrIn{from{opacity:0;transform:translateY(46px) scale(.94)}}
+.wr-s h2,.wr-ol li{-webkit-text-stroke:.14em var(--bg);paint-order:stroke fill}
+.wr-s p{text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 8px var(--bg),2px 2px 0 var(--bg),-2px -2px 0 var(--bg),2px -2px 0 var(--bg),-2px 2px 0 var(--bg)}
+.wr-num{--h:0;scale:calc(1 + var(--h) * .22);transform-origin:left center;color:color-mix(in srgb,var(--tx),#ff7a00 calc(var(--h) * 100%));animation:wrTiembla .07s linear infinite}
+@keyframes wrTiembla{25%{translate:calc(var(--h) * -7px) calc(var(--h) * 5px)}75%{translate:calc(var(--h) * 6px) calc(var(--h) * -6px)}}
+.wr.calor{animation:wrCalor .5s ease-in-out infinite alternate}
+@keyframes wrCalor{to{box-shadow:inset 0 -30vh 80px -20px rgba(255,90,0,.55)}}
+.wr-fuego{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to bottom,#fff3b0 0,#ffc400 40px,#ff5a00 110px,#b01200 200px,#2a0400 340px,#000 520px);
+  -webkit-mask:radial-gradient(34px 90px at 50% 100%,#000 97%,#0000) 0 0/68px 90px repeat-x,linear-gradient(#000,#000) 0 89px/100% 100% no-repeat;mask:radial-gradient(34px 90px at 50% 100%,#000 97%,#0000) 0 0/68px 90px repeat-x,linear-gradient(#000,#000) 0 89px/100% 100% no-repeat;
+  animation:wrArde 1.9s cubic-bezier(.5,0,.3,1) forwards,wrLlama .12s steps(2) infinite}
+@keyframes wrArde{from{translate:0 105%}to{translate:0 -8%}}
+@keyframes wrLlama{50%{filter:brightness(1.25) hue-rotate(-8deg)}}
+.wr.quema .wr-s{animation:wrCeniza 1.3s .5s ease-in forwards}
+@keyframes wrCeniza{to{filter:brightness(0) blur(3px);opacity:0;translate:0 -30px}}
+.wr-card{margin:0 auto;max-width:340px;padding:18px;border-radius:14px;background:#f573a0;color:#14051a;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.wr-card img{display:block;width:62%;aspect-ratio:1;object-fit:cover;margin:0 auto 14px;border:4px solid #14051a}
+.wr-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.wr-card small{background:none;color:#14051a;padding:0;font-size:10px;opacity:.75}
+.wr-card ol{margin:4px 0 0;padding-left:16px;font:800 13px/1.35 Figtree,sans-serif}
+.wr-card b{display:block;font:900 26px/1 Figtree,sans-serif;letter-spacing:-.03em}
+.wr-pie{margin-top:14px;font:800 11px Figtree,sans-serif;letter-spacing:.2em;text-align:right}
+.btn-wr{background:#1ed760;color:#14051a}
 .btn-uvas{display:block;margin:0 auto 20px;border:0;border-radius:999px;padding:12px 22px;font:700 15px Figtree,sans-serif;color:#2a1730;background:linear-gradient(90deg,#fff1b8,#b8862b);cursor:pointer;box-shadow:0 8px 20px rgba(184,134,43,.35)}
 .capa.uvas{background:radial-gradient(120% 80% at 50% 0,#2a2050,#07061a 70%);color:#fff;text-align:center}
 .uv-reloj{font:800 clamp(44px,15vw,72px)/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 30px rgba(255,241,184,.5)}
@@ -727,10 +786,20 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 .v-zona{position:absolute;left:50%;top:50%;z-index:9;display:none;width:min(62vw,250px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(316.8deg);border-radius:50%;pointer-events:none;
   background:conic-gradient(rgba(255,42,85,.55) 0 72deg,transparent 0);-webkit-mask:radial-gradient(circle,#0000 52%,#000 53% 62%,#0000 63%);mask:radial-gradient(circle,#0000 52%,#000 53% 62%,#0000 63%)}
 .vacio.fase3 .v-zona{display:block}
+.v-guirnalda{position:absolute;left:0;right:0;top:26%;z-index:8;display:none;justify-content:space-around;padding:0 5vw}
+.vacio.fase4 .v-guirnalda{display:flex}
+.v-guirnalda i{width:15px;height:23px;border-radius:50% 50% 45% 45%;background:#1d1d1d;border-top:5px solid #444;transform:translateY(var(--y));transition:background .12s,box-shadow .12s}
+.v-guirnalda i.on{background:var(--c);box-shadow:0 0 14px 3px var(--c),0 0 46px var(--c)}
+.v-guirnalda.baila i{animation:parpa .46s steps(1) infinite;animation-delay:calc(var(--i) * 70ms)}
+@keyframes parpa{50%{opacity:.2}}
+.vacio.flash::after{content:"";position:absolute;inset:0;z-index:30;background:#fff;pointer-events:none;animation:fogonazo 1s ease-out forwards}
+@keyframes fogonazo{to{opacity:0}}
+.sello{position:fixed;left:50%;top:50%;z-index:60;padding:14px 22px;border:4px solid #ff2a55;border-radius:6px;color:#ff2a55;background:rgba(10,5,15,.88);font:900 clamp(28px,9vw,52px)/.95 Figtree,sans-serif;text-transform:uppercase;letter-spacing:-.03em;text-align:center;text-shadow:3px 0 #22e6ff;pointer-events:none;white-space:nowrap}
+.sello small{display:block;margin-top:10px;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#fff1b8;text-shadow:none}
 /* la Navidad vuelve: las luces parpadean y el calendario cae en su sitio */
 body.vuelve .lights{animation:enciende 1.6s steps(1) both}
 @keyframes enciende{0%,20%,45%{opacity:0}10%,30%,60%,100%{opacity:1}}
-body.vuelve .grid .door{animation:caeDoor .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 45ms + .6s)}
+body.vuelve .grid .door{animation:caeDoor .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 110ms + .6s)}
 @keyframes caeDoor{from{opacity:0;transform:translateY(-70vh) rotate(var(--rot,8deg))}}
 .door.recuperada{animation:hoy2 1.6s ease-in-out infinite !important;z-index:3}
 @keyframes hoy2{50%{box-shadow:0 0 0 3px #fff1b8,0 0 40px rgba(255,241,184,.9);transform:scale(1.06)}}
@@ -1697,7 +1766,7 @@ async function navidad2(th){
     <div class="v-zona"></div><button class="v-carga" aria-label="Mantén pulsado"></button><div class="v-carga-txt"></div>
     <div class="v-txt"></div><div class="v-card"><div><b></b><small></small></div><i></i></div>
     <div class="v-hud"><span class="v-rec">REC</span><span class="v-tc">00:00:00</span></div>
-    <div class="v-bat"><i></i></div><div class="v-aviso"></div><div class="v-sig"></div>`;
+    <div class="v-guirnalda"></div><div class="v-bat"><i></i></div><div class="v-aviso"></div><div class="v-sig"></div>`;
   document.body.appendChild(v);
   const q = s => v.querySelector(s), txt = q('.v-txt'), sig = q('.v-sig'), aviso = q('.v-aviso'), card = q('.v-card'), osc = q('.v-osc');
   setTimeout(() => th.classList.add('gone'), 1800);
@@ -1823,18 +1892,43 @@ async function navidad2(th){
   });
   ritmo(0); await espera(700); v.classList.remove('fase3');
 
-  // ---------- final: la Navidad vuelve ----------
+  // ---------- último paso: encender la guirnalda ----------
+  const COLS = ['#ff2a55','#ffd84a','#22e6ff','#7dff9a','#c9b6ff','#fff1b8'], NB = 12, gu = q('.v-guirnalda');
+  gu.innerHTML = Array.from({length: NB}, (_, i) => `<i style="--c:${COLS[i % 6]};--i:${i};--y:${Math.round(Math.sin(i / (NB - 1) * Math.PI) * 46)}px"></i>`).join('');
+  const bombs = [...gu.children];
+  await carta('ÚLTIMO PASO', true, 'Todo sigue a oscuras · toca para encender las luces, una a una', 2600, 300);
+  v.classList.add('fase4'); sig.textContent = 'toca, toca, toca'; ritmo(720);
+  await new Promise(listo => { let k = 0;
+    v.onpointerdown = () => { if (k >= NB) return; const b = bombs[k++]; b.classList.add('on'); sonido.nota(k); navigator.vibrate?.(15);
+      const [x, y] = centro(b); burst(x, y, {n: 8, html: ['✦', '·'], spread: 46}); if (k % 4 === 0) sacude(.5);
+      ritmo(Math.max(150, 720 - k * 48)); txt.textContent = k < NB ? `${k} / ${NB}` : '';
+      if (k === NB) { v.onpointerdown = null; listo(); } }; });
+  sig.textContent = ''; gu.classList.add('baila'); await espera(1800); ritmo(0); await espera(300);
+
+  // ---------- final: cuenta atrás, fogonazo y la Navidad vuelve escena a escena ----------
+  for (const [t, inv] of [['3', 0], ['2', 1], ['1', 0]]) await carta(t, inv, '', 420, 90);
   for (const [t, inv] of [['LA', 1], ['NAVIDAD', 0], ['HA', 1], ['VUELTO', 0]]) await carta(t, inv, '', 300, 40);
-  v.classList.remove('rec'); clearInterval(reloj); v.classList.add('final');
+  v.classList.remove('rec', 'fase4'); clearInterval(reloj); v.classList.add('final', 'flash'); golpe(2.2);
   osc.style.setProperty('--x', '50%'); osc.style.setProperty('--y', '50%');
   const t0 = performance.now();
   await new Promise(r => { (function abre(t){ const k = Math.min(1, (t - t0) / 1400); osc.style.setProperty('--r', (60 + k * k * 1600) + 'px'); k < 1 ? requestAnimationFrame(abre) : r(); })(t0); });
   try { localStorage.setItem(NAV2, '1'); } catch {} navidadOk = true;
-  document.querySelectorAll('#grid .door').forEach((d, i) => { d.style.setProperty('--i', i); d.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (4 + i % 5 * 3)) + 'deg'); });
+  const puertas = [...document.querySelectorAll('#grid .door')];
+  puertas.forEach((d, i) => { d.style.setProperty('--i', i); d.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (4 + i % 5 * 3)) + 'deg'); setTimeout(() => { sonido.kick(); if (i % 3 === 0) sonido.hat(); }, 1300 + i * 110); });
   document.body.classList.add('vuelve'); v.style.transition = 'opacity 1s'; v.style.opacity = 0; setTimeout(() => v.remove(), 1000);
-  sonido.ding(); sonido.musica(); scrollTo(0, 0);
-  setTimeout(() => { fuegos(8); toast('🎄 Has recuperado la Navidad, Amor 🫰🏼'); secreto('navidad'); }, 1400);
-  setTimeout(() => { document.body.classList.remove('vuelve'); const d2 = document.querySelector('.door[data-n="2"]'); if (d2) { d2.classList.add('recuperada'); d2.scrollIntoView({behavior: 'smooth', block: 'center'}); d2.addEventListener('click', () => d2.classList.remove('recuperada'), {once: true}); } }, 3200);
+  sonido.ding(); scrollTo(0, 0);
+  setTimeout(() => { sonido.musica(); fuegos(6); }, 1300 + puertas.length * 110);
+  await espera(1700 + puertas.length * 110); document.body.classList.remove('vuelve');
+  // sello de teaser que vuela hasta la puerta 2
+  const d2 = document.querySelector('.door[data-n="2"]'); d2?.scrollIntoView({behavior: 'smooth', block: 'center'});
+  const se = document.createElement('div'); se.className = 'sello'; se.innerHTML = 'Escena 02<br>desbloqueada<small>recuperada por Marti</small>'; document.body.appendChild(se);
+  se.animate([{transform: 'translate(-50%,-50%) rotate(-8deg) scale(3)', opacity: 0}, {transform: 'translate(-50%,-50%) rotate(-8deg) scale(1)', opacity: 1}], {duration: 240, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards'});
+  await espera(230); sonido.boom(); navigator.vibrate?.(80); burst(innerWidth / 2, innerHeight / 2, {n: 30, html: ['✦', '❄', '·'], spread: 160});
+  await espera(1800);
+  const [dx, dy] = d2 ? centro(d2) : [innerWidth / 2, innerHeight / 2];
+  await se.animate([{transform: 'translate(-50%,-50%) rotate(-8deg) scale(1)', opacity: 1, left: '50%', top: '50%'}, {transform: 'translate(-50%,-50%) rotate(0) scale(.15)', opacity: 0, left: dx + 'px', top: dy + 'px'}], {duration: 700, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards'}).finished;
+  se.remove(); sonido.ding(); toast('🎄 Has recuperado la Navidad, Amor 🫰🏼'); secreto('navidad');
+  if (d2) { d2.classList.add('recuperada'); const [x, y] = centro(d2); fuego(x, y, '#fff1b8'); d2.addEventListener('click', () => d2.classList.remove('recuperada'), {once: true}); }
 }
 
 // 7. Claqueta: toca la claqueta de cualquier escena
@@ -2004,7 +2098,86 @@ function extrasDia(d){
     b.querySelector('.pcb-top').textContent = `${ALBUM.nombre} · ${ALBUM.version}`; b.querySelector('.pcb-txt').textContent = DORSO[d.dia] || '';
     pol.appendChild(b);
   }
+  if (d.dia === 2) { const w = document.createElement('button'); w.className = 'btn-uvas btn-wr'; w.textContent = '🎧 Nuestro Wrapped 2026'; w.onclick = wrapped; X.appendChild(w); }
   if (d.dia === 31) { const u = document.createElement('button'); u.className = 'btn-uvas'; u.textContent = '🍇 Las 12 campanadas'; u.onclick = uvas; X.appendChild(u); }
+}
+// día 2: sale el Wrapped de todo el mundo, este es el nuestro (pósters a pantalla completa, toca para avanzar)
+const WR_TOP = ['The Astronaut', 'Futile Devices', 'Purple Rain', 'See You Again', 'Mystery of Love', 'Made In Japan', 'Seven', 'Snowman'];
+const WR_ART = ['Milo J', 'Stray Kids', 'Jin', 'ENHYPEN', 'Sufjan Stevens'];
+// [fondo, acento, texto, deco, html]
+const WRAPPED = [
+  ['#ff4632', '#ffd400', '#14051a', 'sol', `<small>2026 · solo para Marti</small><h2>Tu año<br>con Mati</h2><p>hoy todo el mundo enseña su Wrapped, pero el tuyo de verdad es este Amor 🎧</p>`],
+  ['#1e3264', '#f573a0', '#fff', 'ondas', `<small>Minutos pensando en ti</small><h2 class="wr-num" data-n="525600">0</h2><p>o sea, todos los minutos del año, y los que vengan JAKSJAKSJ</p>`],
+  ['#cdf564', '#2d46b9', '#14051a', 'bloques', `<small>Tu artista número 1</small><h2>Milo J</h2><p>el que escuchamos los dos, y encima me llamas Minimilo AJSKAJSKA 🫰🏼</p>`],
+  ['#2d46b9', '#ff4632', '#fff', 'luna', `<small>Nuestra canción</small><h2>The Astronaut</h2><p>la de los dos, la que siempre vuelve 🤍</p>`],
+  ['#8d67ab', '#ffd400', '#fff', 'gotas', `<small>La que me dedicaste</small><h2>Purple Rain</h2><p>14 de mayo, y desde ese día no la puedo escuchar sin pensar en ti 🥹</p>`],
+  ['#f573a0', '#fff', '#14051a', 'sol', `<small>La que te dediqué</small><h2>See You Again</h2><p>16 de mayo, me contestaste AY TE AMO en mayúsculas y me pasé la tarde sonriendo como un tonto JSKAJS</p>`],
+  ['#14051a', '#1ed760', '#fff', 'avion', `<small>La del avión de noche</small><h2>Futile Devices</h2><p>volviendo de Italia con los auriculares puestos, esa es tuya para siempre ✈️</p>`],
+  ['#ffd400', '#ff4632', '#14051a', 'rayas', `<small>Tus artistas del año</small><ol class="wr-ol">${WR_ART.map(x => `<li>${x}</li>`).join('')}</ol>`],
+  ['#ff4632', '#cdf564', '#fff', 'bloques', `<small>Nuestras canciones</small><ol class="wr-ol wr-ol2">${WR_TOP.map(x => `<li>${x}</li>`).join('')}</ol>`],
+  ['#509bf5', '#ffd400', '#14051a', 'ondas', `<small>Tu género del año</small><h2>OST</h2><p>la banda sonora de nuestra película, porque lo nuestro siempre ha sido de cine 🎬</p>`],
+  ['#14051a', '#f573a0', '#fff', 'resumen', ''],
+  ['#ff4632', '#14051a', '#fff', 'sol', `<small>Lo mejor de mi 2026</small><h2 class="wr-big">Tú</h2><p>y en 2027 quiero hacer el Wrapped entero contigo otra vez ❤️</p>`]
+];
+const wrResumen = () => `<div class="wr-card"><img src="fotos/wrapped.jpg" alt=""><div class="wr-cols"><div><small>Top artistas</small><ol>${WR_ART.map(x => `<li>${x}</li>`).join('')}</ol></div><div><small>Top canciones</small><ol>${WR_TOP.slice(0, 5).map(x => `<li>${x}</li>`).join('')}</ol></div></div><div class="wr-cols"><div><small>Minutos</small><b>525.600</b></div><div><small>Género</small><b>OST</b></div></div><div class="wr-pie">MARTI ♡ MATI · 2026</div></div>`;
+// música propia del Wrapped: synth-pop a 116 BPM hecho con osciladores (sin copyright)
+function wrMusica(){
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return () => {};
+  const ac = new AC(), out = ac.createGain(), lp = ac.createBiquadFilter(); lp.frequency.value = 2600; out.connect(lp); lp.connect(ac.destination);
+  out.gain.setValueAtTime(.0001, ac.currentTime); out.gain.exponentialRampToValueAtTime(.55, ac.currentTime + 1.2);
+  const B = 60 / 116, f = m => 440 * 2 ** ((m - 69) / 12), PROG = [[45, [69, 72, 76]], [41, [69, 72, 77]], [48, [67, 72, 76]], [43, [67, 71, 74]]];
+  const nb = ac.createBuffer(1, ac.sampleRate / 4, ac.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const nota = (fr, t, d, v, tipo) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = tipo; o.frequency.value = fr; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .02); };
+  const kick = t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .14); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.0001, t + .3); o.connect(g); g.connect(out); o.start(t); o.stop(t + .32); };
+  const hat = (t, v) => { const s = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; h.type = 'highpass'; h.frequency.value = 7000; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .06); s.connect(h); h.connect(g); g.connect(out); s.start(t); s.stop(t + .07); };
+  let paso = 0, t = ac.currentTime + .1;
+  const tick = () => { while (t < ac.currentTime + .25) {
+    const [bajo, ac3] = PROG[Math.floor(paso / 16) % 4], st = paso % 16;
+    if (st % 4 === 0) kick(t); if (st % 4 === 2) hat(t, .14); else if (st % 2) hat(t, .05);
+    if (st % 2 === 0) nota(f(bajo + (st % 4 === 2 ? 12 : 0)), t, B * .45, .28, 'triangle');
+    nota(f(ac3[st % 3] + 12), t, B * .2, .045, 'square');
+    if (st === 0) ac3.forEach(n => nota(f(n), t, B * 3.8, .03, 'sawtooth'));
+    t += B / 4; paso++; } };
+  const iv = setInterval(tick, 40); tick();
+  return () => { clearInterval(iv); const n = ac.currentTime; out.gain.cancelScheduledValues(n); out.gain.setValueAtTime(out.gain.value, n); out.gain.linearRampToValueAtTime(0, n + .6); setTimeout(() => ac.close(), 800); };
+}
+function wrapped(luego){
+  sonido.init(); callar(); sonido.tapar(true); const paraMusica = wrMusica();
+  const w = document.createElement('div'); w.className = 'wr';
+  w.innerHTML = `<div class="wr-deco"></div><div class="wr-bars">${WRAPPED.map(() => '<i><b></b></i>').join('')}</div><button class="wr-x" aria-label="Cerrar">✕</button><div class="wr-s"></div>`;
+  document.body.appendChild(w);
+  const bars = [...w.querySelectorAll('.wr-bars b')], sl = w.querySelector('.wr-s'), deco = w.querySelector('.wr-deco'); let k = -1, t = null;
+  const fin = () => { clearTimeout(t); k = -1; paraMusica(); sonido.tapar(false); w.remove(); if (typeof luego === 'function') luego(); };
+  const ir = n => {
+    if (n >= WRAPPED.length) { fuegos(4); return fin(); } k = Math.max(0, n); clearTimeout(t);
+    w.querySelector('.wr-fuego')?.remove(); w.classList.remove('quema', 'calor');
+    const [bg, ac, tx, dc, html] = WRAPPED[k], dur = html.includes('wr-num') ? 9600 : dc === 'resumen' || html.includes('wr-ol') ? 8000 : 5500;
+    w.style.setProperty('--bg', bg); w.style.setProperty('--ac', ac); w.style.setProperty('--tx', tx);
+    deco.className = 'wr-deco d-' + dc; sl.innerHTML = dc === 'resumen' ? wrResumen() : html;
+    sl.classList.remove('in'); void sl.offsetWidth; sl.classList.add('in');
+    const num = sl.querySelector('.wr-num');
+    if (num) { // los minutos nunca paran: cada vez más rápido hasta que el póster entero se quema
+      const kk = k, p = sl.querySelector('p'), t0 = performance.now(); let val = 0, vel = 40000, last = t0;
+      (function sube(tt){
+        if (k !== kk) return; const dt = (tt - last) / 1000, e = (tt - t0) / 1000; last = tt;
+        vel *= 1 + dt * .9; val += vel * dt; num.textContent = Math.floor(val).toLocaleString('es-ES');
+        num.style.setProperty('--h', Math.min(1, e / 7));
+        if (e > 3.5 && !w.classList.contains('calor')) { w.classList.add('calor'); p.textContent = 'espera, que esto no para de subir'; }
+        if (e > 5.8 && !p.dataset.f) { p.dataset.f = 1; p.textContent = 'AJSKJAKSJ QUE SE QUEMA 🔥'; }
+        if (e < 7.6) return requestAnimationFrame(sube);
+        w.classList.add('quema'); const fu = document.createElement('div'); fu.className = 'wr-fuego'; w.appendChild(fu);
+        sonido.boom(); navigator.vibrate?.([80, 40, 120]);
+        for (let i = 0; i < 6; i++) setTimeout(() => k === kk && burst(Math.random() * innerWidth, innerHeight * (.3 + Math.random() * .6), {n: 10, html: ['🔥', '✦', '·'], spread: 120}), i * 160);
+        t = setTimeout(() => ir(kk + 1), 2000);
+      })(t0);
+    }
+    bars.forEach((x, i) => { x.style.animation = 'none'; x.style.width = i < k ? '100%' : '0'; });
+    void bars[k].offsetWidth; bars[k].style.animation = `wrBar ${dur}ms linear forwards`;
+    if (!html.includes('wr-num')) t = setTimeout(() => ir(k + 1), dur);
+  };
+  w.querySelector('.wr-x').onclick = e => { e.stopPropagation(); fin(); };
+  w.onclick = e => ir(e.clientX < innerWidth / 3 ? k - 1 : k + 1);
+  ir(0);
 }
 // photocard: brillo holográfico que sigue el dedo, mantener = darle la vuelta, tocar = sorpresa del día
 {
@@ -2193,6 +2366,7 @@ function pintar(){
 function abrir(n, btn){
   if (!disponible(n)) { btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); toast(n > 24 ? `💿 Este track sale el ${fechaTxt(n)[3]}` : `🎟 Esta escena se estrena el ${n} de diciembre`); return; }
   if (n === 1 && !abiertas.has(1) && !abrir.est1) { abrir.est1 = true; estrellas(() => { abrir.intro1 = true; abrir(1, btn); }); return; } // easter egg: el 1 de diciembre se une un corazón de estrellas
+  if (n === 2 && !abiertas.has(2) && !abrir.wr2) { abrir.wr2 = true; wrapped(() => abrir(2, btn)); return; } // antes de la escena 2: nuestro Wrapped
   const d = DIAS.find(x => x.dia === n) || {dia:n};
   const nueva = !abiertas.has(n);
   btn.classList.add('opening'); const [x,y] = centro(btn); burst(x, y);
