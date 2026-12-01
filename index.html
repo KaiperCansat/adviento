@@ -925,7 +925,8 @@ body.bugueado .wrap{animation:bugwrap .22s steps(2) infinite}
 .j-sub{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 150px);margin:0;text-align:center;font:italic 400 clamp(21px,6vw,28px)/1.35 Fraunces,serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
 .j-sub.on{opacity:1;transform:none}
 .yt2{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 44px);z-index:7;width:150px;opacity:0;pointer-events:none;transition:opacity 1s}
-.yt2 iframe,.yt2 #yt2{width:150px;height:80px;border:0;border-radius:10px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.yt2 #yt2{display:none}
+.yt2 iframe{width:150px;height:80px;border:0;border-radius:10px;display:block;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .yt2 span{display:block;margin-top:5px;font:700 9px Figtree,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
 .juego.stare .yt2{opacity:1;pointer-events:auto}
 /* el móvil de la parada */
@@ -2656,7 +2657,8 @@ $('w-btn').onclick = () => {
 // antes de entrar: sesión de Spotify, para que cada canción suene entera y en su segundo (sin sesión solo hay avance de 30 s)
 const SPOK = 'adviento-spotify';
 const spOk = () => { try { return localStorage.getItem(SPOK) === '1' && !(PRUEBA && params.get('spotify')); } catch { return false; } };
-{ const entrar = $('w-btn').onclick; $('w-btn').onclick = e => spOk() ? entrar(e) : puertaSp(entrar); }
+// desactivado: en el móvil el reproductor de Spotify de una web no ve la sesión, así que esta pantalla no podía pasar nunca
+// { const entrar = $('w-btn').onclick; $('w-btn').onclick = e => spOk() ? entrar(e) : puertaSp(entrar); }
 function puertaSp(entrar){
   if (document.querySelector('.spgate')) return;
   const g = document.createElement('div'); g.className = 'spgate'; let fallos = 0;
@@ -2881,21 +2883,14 @@ const BUG11 = 'adviento-bug11', MEME = { id: 'spotify:track:4ByEFOBuLXpCqvO1kw8W
 const bugVisto = () => { try { return localStorage.getItem(BUG11) === '1'; } catch { return false; } };
 const yt2 = { p: null, ok: false, frame: false };
 function crearYt2(){
-  if (yt2.p || !SPAPI) return;
-  yt2.p = true;
-  SPAPI.createController($('yt2'), { uri: MEME.id, width: 150, height: 80 }, c => { yt2.p = c; yt2.ok = true; });
+  // el meme ya no va por Spotify: es un mp3 propio (fotos/meme11.mp3)
 }
 // dentro de un toque: el iPhone solo deja sonar así
 function meme(seguir){
-  if (yt2.ok) { if (seguir) yt2.p.resume(); else sonarSp(yt2.p, MEME); return; }
-  const f = document.createElement('iframe'); f.allow = 'autoplay; encrypted-media'; f.id = 'yt2'; yt2.frame = true;
-  f.src = 'https://open.spotify.com/embed/track/' + MEME.id.split(':')[2];
-  $('yt2').replaceWith(f);
+  const au = meme.a || (meme.a = new Audio('fotos/meme11.mp3')); au.playsInline = true;
+  if (!seguir) au.currentTime = 0; au.play().catch(() => {});
 }
-function memeParar(){
-  try { if (yt2.ok) yt2.p.pause(); } catch {}
-  if (yt2.frame) { const d = document.createElement('div'); d.id = 'yt2'; $('yt2').replaceWith(d); yt2.frame = false; }
-}
+function memeParar(){ meme.a?.pause(); }
 // muñequitos de bloques originales, con volumen (mirando a la derecha)
 function figura(o, vb = '0 0 60 104'){
   const K = '#2a1d1a';
