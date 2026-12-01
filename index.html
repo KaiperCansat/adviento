@@ -667,29 +667,66 @@ footer{margin-top:92px;text-align:center;font-size:13px;color:var(--soft);displa
 
 /* 2 de diciembre: el telón se abre y no hay nada… alguien se ha llevado la Navidad */
 .vacio{position:fixed;inset:0;z-index:39;background:#000;color:#f2f2f2;overflow:hidden;font-family:ui-monospace,"SF Mono",Menlo,monospace;-webkit-user-select:none;user-select:none;touch-action:none}
-.vacio::before{content:"";position:absolute;inset:-50%;opacity:.09;pointer-events:none;z-index:6;animation:grano .5s steps(4) infinite;
+.vacio::before{content:"";position:absolute;inset:-50%;opacity:.1;pointer-events:none;z-index:20;animation:grano .4s steps(4) infinite;
   background:repeating-radial-gradient(circle at 17% 32%,#fff 0 .6px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 64%,#fff 0 .5px,transparent 1px 4px)}
 @keyframes grano{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
-.vacio::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:7;box-shadow:inset 0 9vh 0 #000,inset 0 -9vh 0 #000}
-.v-txt{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;letter-spacing:.32em;line-height:1.9;text-transform:uppercase;z-index:5}
+.vacio::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:21;box-shadow:inset 0 8vh 0 #000,inset 0 -8vh 0 #000,inset 0 0 120px rgba(0,0,0,.9);
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.vacio.pulso::after{box-shadow:inset 0 8vh 0 #000,inset 0 -8vh 0 #000,inset 0 0 160px rgba(255,40,80,.45)}
+/* carteles gigantes a golpe de bombo */
+.v-card{position:absolute;inset:0;z-index:15;display:none;place-items:center;text-align:center;padding:0 10px;background:#000;color:#fff}
+.v-card.on{display:grid}
+.v-card.inv{background:#f2f2f2;color:#000}
+.v-card b{display:block;font:900 clamp(58px,21vw,150px)/.82 Figtree,sans-serif;letter-spacing:-.05em;text-transform:uppercase;text-shadow:4px 0 #ff2a55,-4px 0 #22e6ff;word-break:break-word}
+.v-card.inv b{text-shadow:4px 0 #ff2a55,-4px 0 #00b3ff}
+.v-card small{display:block;margin-top:22px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.32em;line-height:2;text-transform:uppercase;opacity:.8;padding:0 18px}
+.v-card i{position:absolute;left:0;right:0;height:14%;background:inherit;mix-blend-mode:difference;animation:corteH .18s steps(2) infinite}
+@keyframes corteH{0%{top:22%;transform:translateX(-12px)}50%{top:61%;transform:translateX(16px)}}
+/* HUD: grabando, batería, contador */
+.v-hud{position:absolute;left:0;right:0;top:calc(8vh + 12px);z-index:16;display:flex;justify-content:space-between;padding:0 18px;font-size:11px;letter-spacing:.2em;opacity:0;transition:opacity .5s}
+.vacio.rec .v-hud{opacity:.9}
+.v-rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2a55;margin-right:7px;vertical-align:1px;animation:cursor 1s steps(1) infinite}
+.v-bat{position:absolute;left:50%;bottom:calc(8vh + 44px);transform:translateX(-50%);z-index:16;width:120px;height:14px;border:1.5px solid rgba(255,255,255,.7);border-radius:3px;padding:2px;opacity:0;transition:opacity .4s}
+.v-bat::after{content:"";position:absolute;right:-6px;top:3px;width:3px;height:5px;background:rgba(255,255,255,.7);border-radius:0 2px 2px 0}
+.v-bat i{display:block;height:100%;width:var(--b,100%);background:#f2f2f2;transition:width .1s}
+.v-bat.baja i{background:#ff2a55;animation:cursor .5s steps(1) infinite}
+.vacio.fase1 .v-bat{opacity:1}
+.v-txt{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;letter-spacing:.32em;line-height:1.9;text-transform:uppercase;z-index:14}
 .v-txt .cur{display:inline-block;width:.6em;height:1.1em;margin-left:.15em;vertical-align:-.2em;background:#f2f2f2;animation:cursor .8s steps(1) infinite}
 @keyframes cursor{50%{opacity:0}}
-.v-txt.glitch{animation:vglitch .22s steps(2) 2}
-@keyframes vglitch{0%{transform:translate(-50%,-50%);text-shadow:2px 0 #ff2a55,-2px 0 #22e6ff}50%{transform:translate(calc(-50% + 3px),calc(-50% - 1px)) skewX(6deg)}100%{transform:translateY(-50%)}}
-.v-txt{left:24px}
-.v-sig{position:absolute;left:0;right:0;bottom:calc(9vh + 18px);text-align:center;font-size:10px;letter-spacing:.4em;color:rgba(242,242,242,.4);z-index:8;text-transform:uppercase;animation:titila 1.1s ease-in-out infinite alternate}
-.v-cont{position:absolute;left:0;right:0;top:calc(9vh + 16px);text-align:center;font-size:11px;letter-spacing:.4em;z-index:8;opacity:0;transition:opacity .6s}
-.vacio.linterna .v-cont{opacity:.85}
-.v-items{position:absolute;inset:0;z-index:2}
-.v-item{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;font-size:30px;line-height:56px;padding:0;cursor:pointer;filter:grayscale(.3) brightness(.85);transition:transform .25s;-webkit-tap-highlight-color:transparent}
-.v-item.nuevo{animation:aparecer 1.4s ease-out}
-@keyframes aparecer{from{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.3)}}
+.v-txt.vg{animation:vglitch .2s steps(2) 3}
+@keyframes vglitch{0%{text-shadow:3px 0 #ff2a55,-3px 0 #22e6ff;transform:translateY(-50%) translateX(-4px)}50%{transform:translateY(-50%) translateX(5px) skewX(8deg)}100%{transform:translateY(-50%)}}
+.v-sig{position:absolute;left:0;right:0;bottom:calc(8vh + 14px);text-align:center;font-size:10px;letter-spacing:.4em;color:rgba(242,242,242,.45);z-index:16;text-transform:uppercase;animation:titila 1.1s ease-in-out infinite alternate}
+.v-aviso{position:absolute;left:0;right:0;top:calc(8vh + 40px);text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;z-index:16;color:#fff1b8;opacity:0;transition:opacity .3s}
+.v-aviso.on{opacity:1}.v-aviso.mal{color:#ff2a55}
+/* misión 1: linterna, piezas que flotan y ojos que vigilan */
+.v-items{position:absolute;inset:0;z-index:2;display:none}
+.vacio.fase1 .v-items{display:block}
+.v-item{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border:0;background:none;font-size:30px;line-height:56px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:flota var(--fd,6s) ease-in-out infinite alternate}
+@keyframes flota{from{translate:-18px -14px}to{translate:18px 16px}}
+.v-item.ojo{font-size:26px;animation-duration:3s}
 .v-item.cogido{pointer-events:none}
-.v-osc{position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(circle var(--r,95px) at var(--x,50%) var(--y,50%),rgba(255,240,205,.07) 0,rgba(255,240,205,.03) 55%,rgba(0,0,0,.985) 100%)}
-.vacio.final .v-osc{transition:--r 0s}
-.v-aviso{position:absolute;left:0;right:0;top:calc(9vh + 44px);text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;z-index:8;color:#fff1b8;opacity:0;transition:opacity .4s}
-.v-aviso.on{opacity:1}
+.v-pila{position:absolute;z-index:6;width:60px;height:60px;margin:-30px 0 0 -30px;border:0;background:none;font-size:30px;cursor:pointer;filter:drop-shadow(0 0 12px #9be36b);animation:latido 1s ease-in-out infinite}
+.v-osc{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;
+  background:radial-gradient(circle var(--r,95px) at var(--x,50%) var(--y,50%),rgba(255,240,205,.08) 0,rgba(255,240,205,.03) 55%,rgba(0,0,0,.985) 100%)}
+.vacio.fase1 .v-osc,.vacio.final .v-osc{display:block}
+.vacio.susto{animation:susto .4s steps(2)}
+@keyframes susto{0%,100%{background:#000}50%{background:#600}}
+/* misión 2: la secuencia */
+.v-simon{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:10;display:none;grid-template-columns:1fr 1fr;gap:16px}
+.vacio.fase2 .v-simon{display:grid}
+.v-pad{width:min(36vw,150px);aspect-ratio:1;border-radius:50%;border:2px solid var(--c);background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 30%,#000),#000 75%);font-size:34px;cursor:pointer;opacity:.45;transition:opacity .12s,transform .12s,box-shadow .12s}
+.v-pad.on{opacity:1;transform:scale(1.07);box-shadow:0 0 40px var(--c),0 0 90px var(--c),inset 0 0 30px var(--c)}
+.vacio.fase2 .v-txt{top:calc(8vh + 90px);transform:none}
+/* misión 3: mantener hasta el máximo */
+.v-carga{position:absolute;left:50%;top:50%;z-index:10;display:none;width:min(62vw,250px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;cursor:pointer;touch-action:none;
+  background:conic-gradient(var(--cc,#fff1b8) calc(var(--p,0) * 1%),rgba(255,255,255,.08) 0);-webkit-mask:radial-gradient(circle,#0000 58%,#000 59%);mask:radial-gradient(circle,#0000 58%,#000 59%)}
+.v-carga-txt{position:absolute;left:50%;top:50%;z-index:11;transform:translate(-50%,-50%);display:none;text-align:center;pointer-events:none;font:900 clamp(30px,10vw,48px)/1 Figtree,sans-serif;letter-spacing:-.03em}
+.v-carga-txt small{display:block;font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.3em;margin-top:8px;opacity:.7}
+.vacio.fase3 .v-carga,.vacio.fase3 .v-carga-txt{display:block}
+.v-zona{position:absolute;left:50%;top:50%;z-index:9;display:none;width:min(62vw,250px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(316.8deg);border-radius:50%;pointer-events:none;
+  background:conic-gradient(rgba(255,42,85,.55) 0 72deg,transparent 0);-webkit-mask:radial-gradient(circle,#0000 52%,#000 53% 62%,#0000 63%);mask:radial-gradient(circle,#0000 52%,#000 53% 62%,#0000 63%)}
+.vacio.fase3 .v-zona{display:block}
 /* la Navidad vuelve: las luces parpadean y el calendario cae en su sitio */
 body.vuelve .lights{animation:enciende 1.6s steps(1) both}
 @keyframes enciende{0%,20%,45%{opacity:0}10%,30%,60%,100%{opacity:1}}
@@ -1652,65 +1689,152 @@ const NAV2 = 'adviento-navidad2';
 let navidadOk = false; try { navidadOk = localStorage.getItem(NAV2) === '1'; } catch {}
 // la primera vez que entra a partir del 2 de diciembre sin haber abierto aún la escena 2
 const misterio2 = () => (PRUEBA && params.get('misterio')) || (!navidadOk && !abiertas.has(2) && !(PRUEBA && !params.get('fecha')) && HN >= fechaDe(2));
-const COSAS2 = [['💡','las luces'],['❄️','la nieve'],['🌙','la luna'],['⭐','la estrella'],['🎟️','la escena 2']];
+const PIEZAS2 = [['💡','las luces','#ffd84a'],['❄️','la nieve','#7fd7ff'],['🌙','la luna','#c9b6ff'],['⭐','la estrella','#fff1b8']];
 async function navidad2(th){
   const v = document.createElement('div'); v.className = 'vacio';
-  v.innerHTML = `<div class="v-items"></div><div class="v-osc"></div><div class="v-txt"></div><div class="v-cont"></div><div class="v-aviso"></div><div class="v-sig"></div>`;
+  v.innerHTML = `<div class="v-items"></div><div class="v-osc"></div>
+    <div class="v-simon">${PIEZAS2.map(([ico, nom, c], i) => `<button class="v-pad" style="--c:${c}" data-i="${i}" aria-label="${nom}">${ico}</button>`).join('')}</div>
+    <div class="v-zona"></div><button class="v-carga" aria-label="Mantén pulsado"></button><div class="v-carga-txt"></div>
+    <div class="v-txt"></div><div class="v-card"><div><b></b><small></small></div><i></i></div>
+    <div class="v-hud"><span class="v-rec">REC</span><span class="v-tc">00:00:00</span></div>
+    <div class="v-bat"><i></i></div><div class="v-aviso"></div><div class="v-sig"></div>`;
   document.body.appendChild(v);
-  const txt = v.querySelector('.v-txt'), sig = v.querySelector('.v-sig');
+  const q = s => v.querySelector(s), txt = q('.v-txt'), sig = q('.v-sig'), aviso = q('.v-aviso'), card = q('.v-card'), osc = q('.v-osc');
   setTimeout(() => th.classList.add('gone'), 1800);
+  // efectos: temblor, golpe, carteles a pantalla completa
+  const sacude = (f = 1) => { if (!reduce) v.animate([0, 1, 2, 3, 4].map(k => ({transform: k === 4 ? 'none' : `translate(${(Math.random() - .5) * 26 * f}px,${(Math.random() - .5) * 20 * f}px)`})), {duration: 280}); };
+  const golpe = (f = 1) => { sonido.boom(); sacude(f); navigator.vibrate?.(60); };
+  const carta = async (t, inv, sub = '', ms = 650, gap = 120) => {
+    card.querySelector('b').textContent = t; card.querySelector('small').textContent = sub;
+    card.classList.toggle('inv', !!inv); card.classList.add('on'); golpe(1.4);
+    await espera(ms); card.classList.remove('on'); await espera(gap);
+  };
+  const avisa = (t, mal) => { aviso.textContent = t; aviso.classList.toggle('mal', !!mal); aviso.classList.add('on'); clearTimeout(avisa.t); avisa.t = setTimeout(() => aviso.classList.remove('on'), 1700); };
+  const glitch = () => { txt.classList.remove('vg'); void txt.offsetWidth; txt.classList.add('vg'); };
+  const susto = () => { v.classList.remove('susto'); void v.offsetWidth; v.classList.add('susto'); golpe(2); };
   // escribe letra a letra; toca para seguir
   let salto = null; v.addEventListener('click', () => salto?.());
-  const escribe = async (t, pausa = 2300) => {
+  const escribe = async (t, pausa = 2000) => {
     txt.innerHTML = '<span></span><i class="cur"></i>'; const sp = txt.firstChild;
-    for (const ch of t) { sp.textContent += ch; if (ch !== ' ') sonido.tecla(); await espera(55); }
-    if (Math.random() < .5) { txt.classList.remove('glitch'); void txt.offsetWidth; txt.classList.add('glitch'); }
+    for (const ch of t) { sp.textContent += ch; if (ch !== ' ') sonido.tecla(); await espera(45); }
+    if (Math.random() < .6) glitch();
     await new Promise(r => { salto = r; setTimeout(r, pausa); }); salto = null;
   };
-  await espera(3200); // silencio: solo negro
-  txt.innerHTML = '<i class="cur"></i>'; await espera(2200);
-  sig.textContent = 'toca para seguir';
-  for (const t of ['¿Hola?', 'Aquí debería haber un calendario', 'Y una Navidad entera', 'Alguien se la ha llevado', 'Pero se le han caído cosas por el camino', 'Coge la linterna 🔦']) await escribe(t);
-  txt.textContent = ''; sig.textContent = 'mueve el dedo para alumbrar';
-  // la linterna: la luz sigue el dedo y las cosas solo se ven al alumbrarlas
-  v.classList.add('linterna');
-  const osc = v.querySelector('.v-osc'), items = v.querySelector('.v-items'), cont = v.querySelector('.v-cont'), aviso = v.querySelector('.v-aviso');
-  const luz = e => { osc.style.setProperty('--x', e.clientX + 'px'); osc.style.setProperty('--y', e.clientY + 'px'); };
+  // el bombo: late de fondo y se acelera cuando hay tensión
+  let latido = null, golpes = 0;
+  const ritmo = ms => { clearInterval(latido); if (!ms) return; latido = setInterval(() => { golpes++; sonido.kick(); if (golpes % 2) sonido.hat(); v.classList.add('pulso'); setTimeout(() => v.classList.remove('pulso'), 120); }, ms); };
+  // REC
+  const t0rec = Date.now(), tc = q('.v-tc');
+  const reloj = setInterval(() => { const s = (Date.now() - t0rec) / 1000; tc.textContent = [s / 3600, s / 60 % 60, s % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':'); }, 500);
+
+  await espera(2600); // silencio: solo negro
+  await carta('02.12'); await espera(500);
+  await carta('SIN', true, '', 350, 60); await carta('NAVIDAD', false, '', 500);
+  await carta('SIN', true, '', 350, 60); await carta('CALENDARIO', false, '', 500);
+  await carta('SIN NADA', true, '', 900, 700);
+  v.classList.add('rec'); sig.textContent = 'toca para seguir';
+  for (const t of ['¿Hola?', 'Aquí debería haber un calendario', 'Alguien se ha llevado la Navidad entera', 'Pero no sabe con quién se ha metido', 'Tres misiones, Amor', 'Vamos a recuperarla']) await escribe(t);
+  txt.textContent = ''; sig.textContent = '';
+
+  // ---------- MISIÓN 01: linterna, piezas, ojos y batería ----------
+  await carta('MISIÓN 01', false, 'Alumbra la oscuridad · encuentra las 4 piezas · no mires a los ojos', 2600, 300);
+  ritmo(560); v.classList.add('fase1'); sig.textContent = 'mueve el dedo para alumbrar';
+  const items = q('.v-items'), bat = q('.v-bat');
+  let lx = innerWidth / 2, ly = innerHeight / 2, carga = 100, radio = 140, n = 0;
+  const luz = e => { lx = e.clientX; ly = e.clientY; osc.style.setProperty('--x', lx + 'px'); osc.style.setProperty('--y', ly + 'px'); };
   v.addEventListener('pointermove', luz); v.addEventListener('pointerdown', luz);
-  let n = 0; cont.textContent = `0 / ${COSAS2.length}`;
-  const sitios = [];
-  const poner = ([ico, nom], ultimo) => {
-    let x, y, k = 0;
-    do { x = 12 + Math.random() * 76; y = 22 + Math.random() * 56; k++; } while (k < 60 && sitios.some(([a, b]) => Math.hypot((a - x) * innerWidth / 100, (b - y) * innerHeight / 100) < 110));
-    sitios.push([x, y]);
-    const b = document.createElement('button'); b.className = 'v-item' + (ultimo ? ' nuevo' : ''); b.textContent = ico; b.setAttribute('aria-label', nom);
-    b.style.left = x + '%'; b.style.top = y + '%';
-    b.onclick = e => { e.stopPropagation(); coger(b, nom); };
-    items.appendChild(b);
+  const sitio = () => { let x, y, k = 0; const otros = [...items.children].map(b => [parseFloat(b.style.left), parseFloat(b.style.top)]);
+    do { x = 10 + Math.random() * 80; y = 20 + Math.random() * 60; k++; } while (k < 80 && otros.some(([a, b]) => Math.hypot((a - x) * innerWidth / 100, (b - y) * innerHeight / 100) < 100));
+    return [x, y]; };
+  const boton = (ico, cls, nom) => { const b = document.createElement('button'); b.className = 'v-item ' + cls; b.textContent = ico; b.setAttribute('aria-label', nom);
+    const [x, y] = sitio(); b.style.left = x + '%'; b.style.top = y + '%'; b.style.setProperty('--fd', (4 + Math.random() * 4) + 's'); items.appendChild(b); return b; };
+  let pila = null, ultimoSusto = 0;
+  const mision1 = new Promise(listo => {
+    PIEZAS2.forEach(([ico, nom]) => boton(ico, 'pieza', nom).onclick = e => {
+      e.stopPropagation(); const b = e.currentTarget; if (b.classList.contains('cogido')) return;
+      b.classList.add('cogido'); n++; sonido.ding(); navigator.vibrate?.(20);
+      const [x, y] = centro(b); burst(x, y, {n: 18, html: ['✦', '·', '✧'], spread: 80});
+      b.animate([{transform: 'scale(1)', opacity: 1}, {transform: 'scale(2.4)', offset: .4}, {transform: 'scale(.2) translateY(-220px)', opacity: 0}], {duration: 900, fill: 'forwards', easing: 'ease-in'});
+      avisa(`${nom} · ${n} / 4`); if (n === 4) listo();
+    });
+    for (let i = 0; i < 3; i++) boton('👁️', 'ojo', 'ojo').onclick = e => { e.stopPropagation(); pillado(e.currentTarget); };
+  });
+  const pillado = b => { // te ha visto: susto, pierdes batería y el ojo se esconde en otro sitio
+    if (Date.now() - ultimoSusto < 1200) return; ultimoSusto = Date.now();
+    susto(); carga = Math.max(0, carga - 25); avisa('TE HA VISTO', true);
+    const [x, y] = sitio(); b.style.left = x + '%'; b.style.top = y + '%';
   };
-  COSAS2.slice(0, -1).forEach(c => poner(c));
-  const coger = (b, nom) => {
-    b.classList.add('cogido'); n++; cont.textContent = `${n} / ${COSAS2.length}`; sonido.ding(); navigator.vibrate?.(20);
-    const [x, y] = centro(b); burst(x, y, {n:16, html:['✦','·','✧'], spread:70});
-    b.animate([{transform:'scale(1)',opacity:1},{transform:'scale(2.2)',opacity:1,offset:.4},{transform:'scale(.2) translateY(-200px)',opacity:0}], {duration:900, fill:'forwards', easing:'ease-in'});
-    aviso.textContent = `Has encontrado ${nom}`; aviso.classList.add('on'); clearTimeout(coger.t); coger.t = setTimeout(() => aviso.classList.remove('on'), 1600);
-    if (n === COSAS2.length - 1) setTimeout(() => { poner(COSAS2.at(-1), true); aviso.textContent = 'Algo más ha aparecido en la oscuridad…'; aviso.classList.add('on'); sonido.tecla(); }, 1300);
-    if (n === COSAS2.length) fin();
-  };
-  async function fin(){
-    sig.textContent = ''; await espera(1300);
-    aviso.classList.remove('on'); txt.style.zIndex = 9; await escribe('Lo tienes todo', 1500);
-    await escribe('Devuélvele la Navidad al calendario', 1600); txt.textContent = '';
-    // la luz se abre hasta llenarlo todo y aparece el calendario de vuelta
-    const t0 = performance.now();
-    await new Promise(r => { (function abre(t){ const p = Math.min(1, (t - t0) / 1400); osc.style.setProperty('--r', (95 + p * p * 1600) + 'px'); p < 1 ? requestAnimationFrame(abre) : r(); })(t0); });
-    try { localStorage.setItem(NAV2, '1'); } catch {} navidadOk = true;
-    document.querySelectorAll('#grid .door').forEach((d, i) => { d.style.setProperty('--i', i); d.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (4 + i % 5 * 3)) + 'deg'); });
-    document.body.classList.add('vuelve'); v.style.transition = 'opacity 1s'; v.style.opacity = 0; setTimeout(() => v.remove(), 1000);
-    sonido.ding(); sonido.musica(); scrollTo(0, 0);
-    setTimeout(() => { fuegos(6); toast('🎄 Has recuperado la Navidad, Amor 🫰🏼'); secreto('navidad'); }, 1400);
-    setTimeout(() => { document.body.classList.remove('vuelve'); const d2 = document.querySelector('.door[data-n="2"]'); if (d2) { d2.classList.add('recuperada'); d2.scrollIntoView({behavior:'smooth', block:'center'}); d2.addEventListener('click', () => d2.classList.remove('recuperada'), {once:true}); } }, 3200);
+  const bucle = setInterval(() => {
+    carga = Math.max(0, carga - .25); radio = 45 + carga * .95;
+    osc.style.setProperty('--r', radio + 'px'); bat.style.setProperty('--b', carga + '%'); bat.classList.toggle('baja', carga < 25);
+    items.querySelectorAll('.ojo').forEach(o => { const [x, y] = centro(o); if (Math.hypot(x - lx, y - ly) < radio * .45) pillado(o); });
+    if (carga < 15 && !pila) { // sin batería: aparece una pila brillando en la oscuridad
+      pila = document.createElement('button'); pila.className = 'v-pila'; pila.textContent = '🔋'; pila.setAttribute('aria-label', 'pila');
+      const [x, y] = sitio(); pila.style.left = x + '%'; pila.style.top = y + '%'; v.appendChild(pila); avisa('BATERÍA BAJA · BUSCA LA PILA', true);
+      pila.onclick = e => { e.stopPropagation(); carga = 100; sonido.ding(); pila.remove(); pila = null; avisa('BATERÍA AL 100 %'); };
+    }
+  }, 100);
+  await mision1; clearInterval(bucle); pila?.remove(); ritmo(0);
+  sig.textContent = ''; await espera(1100); v.classList.remove('fase1');
+
+  // ---------- MISIÓN 02: la secuencia ----------
+  await carta('MISIÓN 02', true, 'La escena 2 está bloqueada · repite la secuencia', 2600, 300);
+  ritmo(480); v.classList.add('fase2');
+  const pads = [...v.querySelectorAll('.v-pad')];
+  const enciende = async (i, ms = 380) => { pads[i].classList.add('on'); sonido.nota(i * 2); await espera(ms); pads[i].classList.remove('on'); };
+  const serie = Array.from({length: 6}, () => Math.floor(Math.random() * 4));
+  let turno = null;
+  pads.forEach((p, i) => p.onclick = e => { e.stopPropagation(); if (turno) { enciende(i, 200); turno(i); } });
+  for (let ronda = 0; ronda < 3; ) {
+    const largo = 3 + ronda, vel = 520 - ronda * 70;
+    txt.textContent = `Ronda ${ronda + 1} / 3 · mira`; await espera(900);
+    for (const i of serie.slice(0, largo)) { await enciende(i, vel * .7); await espera(vel * .3); }
+    txt.textContent = 'Tu turno';
+    const bien = await new Promise(r => { let k = 0; turno = i => { if (i !== serie[k]) { turno = null; r(false); } else if (++k === largo) { turno = null; r(true); } }; });
+    if (bien) { ronda++; sonido.ding(); sacude(.6); await espera(600); }
+    else { susto(); txt.textContent = 'OTRA VEZ'; glitch(); await espera(1300); }
   }
+  ritmo(0); txt.textContent = ''; await espera(400); v.classList.remove('fase2');
+
+  // ---------- MISIÓN 03: mantén pulsado y suelta en el máximo ----------
+  await carta('MISIÓN 03', false, 'Mantén pulsado · sube el volumen · suelta en la zona roja', 2600, 300);
+  v.classList.add('fase3');
+  const anillo = q('.v-carga'), num = q('.v-carga-txt');
+  let p = 0, pulsando = false, aciertos = 0, ultimo = performance.now();
+  const pinta = () => { anillo.style.setProperty('--p', Math.min(p, 100)); anillo.style.setProperty('--cc', p > 108 ? '#ff2a55' : p >= 88 ? '#22e6ff' : '#fff1b8');
+    num.innerHTML = `${Math.round(p)}%<small>${aciertos} / 2</small>`; };
+  pinta(); ritmo(620);
+  await new Promise(listo => {
+    const suelta = () => {
+      if (!pulsando) return; pulsando = false;
+      if (p >= 88 && p <= 108) { aciertos++; golpe(1.6); fuego(innerWidth / 2, innerHeight / 2, '#22e6ff'); avisa(aciertos < 2 ? '¡EXACTO! OTRA MÁS, MÁS RÁPIDO' : '¡EXACTO!'); p = 0; if (aciertos === 2) return listo(); }
+      else { avisa('MÁS, MÁS…', true); }
+    };
+    anillo.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); pulsando = true; anillo.setPointerCapture?.(e.pointerId); };
+    anillo.onpointerup = anillo.onpointercancel = suelta;
+    (function tic(t){
+      const dt = Math.min(50, t - ultimo); ultimo = t;
+      if (pulsando) { p += dt / (aciertos ? 24 : 35); sacude.t = (sacude.t || 0) + dt; if (sacude.t > 140) { sacude.t = 0; sacude(p / 120); }
+        if (p > 115) { pulsando = false; p = 0; susto(); avisa('DEMASIADO', true); } }
+      else if (p > 0) p = Math.max(0, p - dt / 12);
+      const ms = 620 - Math.min(p, 100) * 4.4; if (Math.abs(ms - (tic.ms || 0)) > 40) { tic.ms = ms; ritmo(ms); }
+      pinta(); if (aciertos < 2) requestAnimationFrame(tic);
+    })(ultimo);
+  });
+  ritmo(0); await espera(700); v.classList.remove('fase3');
+
+  // ---------- final: la Navidad vuelve ----------
+  for (const [t, inv] of [['LA', 1], ['NAVIDAD', 0], ['HA', 1], ['VUELTO', 0]]) await carta(t, inv, '', 300, 40);
+  v.classList.remove('rec'); clearInterval(reloj); v.classList.add('final');
+  osc.style.setProperty('--x', '50%'); osc.style.setProperty('--y', '50%');
+  const t0 = performance.now();
+  await new Promise(r => { (function abre(t){ const k = Math.min(1, (t - t0) / 1400); osc.style.setProperty('--r', (60 + k * k * 1600) + 'px'); k < 1 ? requestAnimationFrame(abre) : r(); })(t0); });
+  try { localStorage.setItem(NAV2, '1'); } catch {} navidadOk = true;
+  document.querySelectorAll('#grid .door').forEach((d, i) => { d.style.setProperty('--i', i); d.style.setProperty('--rot', ((i % 2 ? 1 : -1) * (4 + i % 5 * 3)) + 'deg'); });
+  document.body.classList.add('vuelve'); v.style.transition = 'opacity 1s'; v.style.opacity = 0; setTimeout(() => v.remove(), 1000);
+  sonido.ding(); sonido.musica(); scrollTo(0, 0);
+  setTimeout(() => { fuegos(8); toast('🎄 Has recuperado la Navidad, Amor 🫰🏼'); secreto('navidad'); }, 1400);
+  setTimeout(() => { document.body.classList.remove('vuelve'); const d2 = document.querySelector('.door[data-n="2"]'); if (d2) { d2.classList.add('recuperada'); d2.scrollIntoView({behavior: 'smooth', block: 'center'}); d2.addEventListener('click', () => d2.classList.remove('recuperada'), {once: true}); } }, 3200);
 }
 
 // 7. Claqueta: toca la claqueta de cualquier escena
@@ -2434,6 +2558,14 @@ const sonido = (function(){
         env(g, tk, .004, .32, .14); s.connect(bp); bp.connect(g); g.connect(master); s.start(tk, Math.random() * .5); s.stop(tk + .25); } },
     nota(k){ if (!ac) return; tono(f([72, 74, 76, 79, 81, 84, 86, 88, 91][k % 9]), ac.currentTime, 1.4, .07, 'sine'); },
     pop(){ if (!ac) return; tono(480 + Math.random() * 260, ac.currentTime, .07, .08, 'triangle'); },
+    boom(){ if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); // golpe de cine
+      o.type = 'sine'; o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(30, t + .6); env(g, t, .005, .6, .7); o.connect(g); g.connect(master); o.start(t); o.stop(t + .8);
+      const s = ac.createBufferSource(), lp = ac.createBiquadFilter(), g2 = ac.createGain(); s.buffer = ruido(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+      env(g2, t, .002, .35, .35); s.connect(lp); lp.connect(g2); g2.connect(master); s.start(t, Math.random() * .5); s.stop(t + .45); },
+    kick(){ if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); env(g, t, .002, .45, .22); o.connect(g); g.connect(master); o.start(t); o.stop(t + .3); },
+    hat(){ if (!ac) return; const t = ac.currentTime, s = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain();
+      s.buffer = ruido(); hp.type = 'highpass'; hp.frequency.value = 8000; env(g, t, .001, .06, .04); s.connect(hp); hp.connect(g); g.connect(master); s.start(t, Math.random() * .5); s.stop(t + .07); },
     proyector(seg){ if (!ac) return; const t = ac.currentTime; // traqueteo del proyector
       for (let k = 0; k < seg * 18; k++) { const s = ac.createBufferSource(), g = ac.createGain(), bp = ac.createBiquadFilter(), tk = t + k / 18;
         s.buffer = ruido(); bp.type = 'bandpass'; bp.frequency.value = 1800; env(g, tk, .001, .05, .025); s.connect(bp); bp.connect(g); g.connect(master); s.start(tk, Math.random() * .5); s.stop(tk + .04); } },
