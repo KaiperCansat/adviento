@@ -94,6 +94,9 @@ const DIAS = [
   { dia: 32, foto: "", mensaje: "", cancion: "", tema: "corazon", especial: true },  // 1 de enero
   { dia: 24, foto: "fotos/24.jpg", mensaje: "Día 24, se acaba el calendario pero no lo nuestro, 272 días desde aquel \"Holii\", 272 días en los que me has enseñado lo que es querer de verdad, con todo, con lo bonito y con lo difícil, hemos tenido días preciosos y días muy difíciles, y en todos, en TODOS, te he elegido a ti, y te sigo eligiendo, a la que ama Miffy, a la de los atardeceres, a la que me dedicó Purple Rain, a la que quiere ser directora, cantante, ir a Corea, a la que me dijo que yo era el primero hasta llegar al último, mira esta foto, los dos arreglados, yo al lado de la chica más guapa, y no me lo creo todavía, y suena \"All I Want for Christmas Is You\", en la versión con Stray Kids y todos los grupos, porque es justo eso, no quiero nada más esta Navidad, ni regalos ni nada, solo a ti, y abajo tienes el último cupón, el comodín, para lo que tú quieras, gracias por estos 24 días y por todos los que vienen, porque vienen muchísimos Amor, feliz Navidad, te amo con toda mi alma ❤️", cancion: "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn", tema: "arbol", especial: true },
 ];
+// versión de la web: se cambia en cada publicación, así las fotos y la página nuevas se ven sin borrar datos
+const VER = '20261202-0016';
+DIAS.forEach(d => { if (d.foto) d.foto += '?v=' + VER; });
 
 /* CUPONES: entradas que salen en ese día y se guardan en "🎟 Cupones".
    [título, detalle, válido]. Al canjear, ella te lo manda por WhatsApp. */
@@ -3170,6 +3173,17 @@ if (PRUEBA) {
 puntos(); pintar();
 // easter eggs con fecha: nota del 1 de diciembre y globos del 7
 if (esHoy(7) || (PRUEBA && params.get('globos'))) { const t = setInterval(() => { if ($('theater').classList.contains('gone')) { clearInterval(t); globos(); } }, 600); }
+
+// si hay una versión nueva publicada, la página se recarga sola (al abrir y al volver a la pestaña), sin perder nada guardado
+async function nuevaVersion(){
+  if (document.querySelector('.wr, .vacio, .spgate') || !$('sheet').classList.contains('hidden')) return; // nunca a mitad de una escena
+  try {
+    const t = await (await fetch(location.pathname + '?nv=' + Date.now(), {cache: 'no-store'})).text();
+    const m = t.match(/const VER = '([^']+)'/);
+    if (m && m[1] !== VER && sessionStorage.getItem('adviento-nv') !== m[1]) { sessionStorage.setItem('adviento-nv', m[1]); location.reload(); }
+  } catch {}
+}
+nuevaVersion(); document.addEventListener('visibilitychange', () => { if (!document.hidden) nuevaVersion(); });
 </script>
 </body>
 </html>
